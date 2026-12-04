@@ -802,19 +802,12 @@ $rap-line: #6b6b6b;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.5em 0.6em;
-  font-size: 0.63em;
+  font-size: 0.72em;
 }
 .dsl-card { margin: 0; display: flex; flex-direction: column; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12); }
 .dsl-card > div:last-child { flex-grow: 1; padding-bottom: 0.4em; }
 .dsl-card [class$="-title"] { font-weight: 700; font-size: 1.15em; padding: 0.2em 12px; }
 .dsl-card [class$="-title"] p { margin: 0; }
 .dsl-card .RAP3-title { color: #24400a; }
-.dsl-card p { margin: 0.45em 0 0.1em; }
-.dsl-card ul { margin: 0 0 0 0.2em; padding-left: 1em; }
+.dsl-card ul { margin: 0.3em 0 0 0.2em; padding-left: 1em; }
 .dsl-card li { margin: 0.05em 0; font-weight: 600; }
-.dsl-chip {
-  display: inline-block;
-  background: #07476F; color: #fff;
-  font-size: 0.78em; font-weight: 700;
-  padding: 0.05em 0.6em; border-radius: 20px;
-}

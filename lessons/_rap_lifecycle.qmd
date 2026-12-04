@@ -76,16 +76,8 @@
 :::
 
 ::: RAP1-cont
-[Motivation & design]{.dsl-chip}
-
 -   Prediction vs interpretation
-
-[Exploration & visualization]{.dsl-chip}
-
 -   Selecting variables
-
-[Modeling]{.dsl-chip}
-
 -   Building a model
 -   Comparing potential models
 
@@ -98,8 +90,6 @@
 :::
 
 ::: RAP2-cont
-[Modeling]{.dsl-chip}
-
 -   Find best fit line (OLS)
 -   Parameter estimation
 -   Categorical covariates
@@ -114,16 +104,8 @@
 :::
 
 ::: RAP3-cont
-[Cleaning & preparation]{.dsl-chip}
-
 -   Transformations
-
-[Exploration & visualization]{.dsl-chip}
-
 -   Residuals
-
-[Modeling]{.dsl-chip}
-
 -   Model fit and assumptions
 -   Influential points
 -   Multicollinearity
@@ -137,15 +119,10 @@
 :::
 
 ::: RAP4-cont
-[Modeling]{.dsl-chip}
-
 -   Inference for coefficients
 -   Hypothesis tests for coefficients
 -   Inference for expected $Y$ given $X$
 -   Prediction of new $Y$ given $X$
-
-[Dissemination]{.dsl-chip}
-
 -   Interpreting and communicating results
 
 :::
