@@ -1,52 +1,155 @@
-<!-- Regression analysis process, shown as the "Modeling" stage of the data science lifecycle.
-     Lifecycle stages and BSTA 512 coverage follow https://nwakim.github.io/sph-bsta-curric/ds-lifecycle.html
+<!-- Regression analysis process placed around the data science lifecycle.
+     Lifecycle stages follow https://nwakim.github.io/sph-bsta-curric/ds-lifecycle.html
      Use in a slide with:   {{< include ../_rap_lifecycle.qmd >}}
-     The regression process itself comes from _rap_process.qmd, so edit that file for the four steps.
+     Cards (right): edit the subtopics here. Wheel (left): generated SVG; if a step's stages
+     change, edit MAP in _rap_lifecycle_wheel.py, rerun it, and paste the SVG in below.
 -->
 
-:::::::::: dsl
-::: dsl-loop
-[The lifecycle repeats: feedback shapes the next project]{.dsl-loop-label}
+::::::::::: dsl
+```{=html}
+<svg class="dsl-wheel" viewBox="0 0 940 940" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Data science lifecycle with the four steps of the regression analysis process marked around it">
+<defs><marker id="dsl-ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#fff"/></marker></defs>
+<circle cx="470" cy="470" r="310" fill="#54A4DB"/>
+<circle cx="470" cy="470" r="165" fill="#ffffff" opacity="0.16"/>
+<text x="470" y="462" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">Data science</text>
+<text x="470" y="500" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">lifecycle</text>
+<path d="M547.7,188.5 A292,292 0 0 1 641.6,233.8" stroke="#fff" stroke-width="5" fill="none" marker-end="url(#dsl-ah)"/>
+<rect x="378.0" y="194.0" width="184" height="72" rx="14" fill="#07476F"/>
+<text x="470.0" y="224.0" text-anchor="middle" font-size="23" font-weight="700" fill="#fff">Motivation &amp;</text>
+<text x="470.0" y="251.0" text-anchor="middle" font-size="23" font-weight="700" fill="#fff">design</text>
+<path d="M738.5,355.2 A292,292 0 0 1 761.7,456.9" stroke="#fff" stroke-width="5" fill="none" marker-end="url(#dsl-ah)"/>
+<rect x="565.6" y="284.4" width="184" height="72" rx="14" fill="#07476F"/>
+<text x="657.6" y="314.4" text-anchor="middle" font-size="23" font-weight="700" fill="#fff">Collection &amp;</text>
+<text x="657.6" y="341.4" text-anchor="middle" font-size="23" font-weight="700" fill="#fff">sourcing</text>
+<path d="M727.1,608.4 A292,292 0 0 1 662.1,689.9" stroke="#fff" stroke-width="5" fill="none" marker-end="url(#dsl-ah)"/>
+<rect x="612.0" y="487.4" width="184" height="72" rx="14" fill="#07476F"/>
+<text x="704.0" y="517.4" text-anchor="middle" font-size="23" font-weight="700" fill="#fff">Cleaning &amp;</text>
+<text x="704.0" y="544.4" text-anchor="middle" font-size="23" font-weight="700" fill="#fff">preparation</text>
+<path d="M522.1,757.3 A292,292 0 0 1 417.9,757.3" stroke="#fff" stroke-width="5" fill="none" marker-end="url(#dsl-ah)"/>
+<rect x="482.1" y="650.2" width="184" height="72" rx="14" fill="#07476F"/>
+<text x="574.1" y="680.2" text-anchor="middle" font-size="23" font-weight="700" fill="#fff">Exploration &amp;</text>
+<text x="574.1" y="707.2" text-anchor="middle" font-size="23" font-weight="700" fill="#fff">visualization</text>
+<path d="M277.9,689.9 A292,292 0 0 1 212.9,608.4" stroke="#fff" stroke-width="5" fill="none" marker-end="url(#dsl-ah)"/>
+<rect x="273.9" y="650.2" width="184" height="72" rx="14" fill="#07476F"/>
+<text x="365.9" y="694.2" text-anchor="middle" font-size="23" font-weight="700" fill="#fff">Modeling</text>
+<path d="M178.3,456.9 A292,292 0 0 1 201.5,355.2" stroke="#fff" stroke-width="5" fill="none" marker-end="url(#dsl-ah)"/>
+<rect x="144.0" y="487.4" width="184" height="72" rx="14" fill="#07476F"/>
+<text x="236.0" y="531.4" text-anchor="middle" font-size="23" font-weight="700" fill="#fff">Dissemination</text>
+<path d="M298.4,233.8 A292,292 0 0 1 392.3,188.5" stroke="#fff" stroke-width="5" fill="none" marker-end="url(#dsl-ah)"/>
+<rect x="190.4" y="284.4" width="184" height="72" rx="14" fill="#07476F"/>
+<text x="282.4" y="314.4" text-anchor="middle" font-size="23" font-weight="700" fill="#fff">Monitoring &amp;</text>
+<text x="282.4" y="341.4" text-anchor="middle" font-size="23" font-weight="700" fill="#fff">feedback</text>
+<path d="M351.2,153.6 A338,338 0 0 1 588.8,153.6" stroke="#FF8021" stroke-width="26" stroke-linecap="round" fill="none"/>
+<circle cx="470.0" cy="132.0" r="15" fill="#fff" stroke="#FF8021" stroke-width="4"/>
+<text x="470.0" y="139.0" text-anchor="middle" font-size="20" font-weight="800" fill="#333">1</text>
+<path d="M714.3,703.6 A338,338 0 0 1 500.3,806.6" stroke="#FF8021" stroke-width="26" stroke-linecap="round" fill="none"/>
+<circle cx="616.7" cy="774.5" r="15" fill="#fff" stroke="#FF8021" stroke-width="4"/>
+<text x="616.7" y="781.5" text-anchor="middle" font-size="20" font-weight="800" fill="#333">1</text>
+<path d="M439.7,806.6 A338,338 0 0 1 225.7,703.6" stroke="#FF8021" stroke-width="26" stroke-linecap="round" fill="none"/>
+<circle cx="323.3" cy="774.5" r="15" fill="#fff" stroke="#FF8021" stroke-width="4"/>
+<text x="323.3" y="781.5" text-anchor="middle" font-size="20" font-weight="800" fill="#333">1</text>
+<path d="M436.8,838.5 A370,370 0 0 1 202.6,725.7" stroke="#34AC8B" stroke-width="26" stroke-linecap="round" fill="none"/>
+<circle cx="309.5" cy="803.4" r="15" fill="#fff" stroke="#34AC8B" stroke-width="4"/>
+<text x="309.5" y="810.4" text-anchor="middle" font-size="20" font-weight="800" fill="#333">2</text>
+<path d="M868.4,416.0 A402,402 0 0 1 805.5,691.5" stroke="#A7EA52" stroke-width="26" stroke-linecap="round" fill="none"/>
+<circle cx="861.9" cy="559.5" r="15" fill="#fff" stroke="#A7EA52" stroke-width="4"/>
+<text x="861.9" y="566.5" text-anchor="middle" font-size="20" font-weight="800" fill="#333">3</text>
+<path d="M760.6,747.8 A402,402 0 0 1 506.0,870.4" stroke="#A7EA52" stroke-width="26" stroke-linecap="round" fill="none"/>
+<circle cx="644.4" cy="832.2" r="15" fill="#fff" stroke="#A7EA52" stroke-width="4"/>
+<text x="644.4" y="839.2" text-anchor="middle" font-size="20" font-weight="800" fill="#333">3</text>
+<path d="M434.0,870.4 A402,402 0 0 1 179.4,747.8" stroke="#A7EA52" stroke-width="26" stroke-linecap="round" fill="none"/>
+<circle cx="295.6" cy="832.2" r="15" fill="#fff" stroke="#A7EA52" stroke-width="4"/>
+<text x="295.6" y="839.2" text-anchor="middle" font-size="20" font-weight="800" fill="#333">3</text>
+<path d="M431.1,902.3 A434,434 0 0 1 156.3,769.9" stroke="#4FADF3" stroke-width="26" stroke-linecap="round" fill="none"/>
+<circle cx="281.7" cy="861.0" r="15" fill="#fff" stroke="#4FADF3" stroke-width="4"/>
+<text x="281.7" y="868.0" text-anchor="middle" font-size="20" font-weight="800" fill="#333">4</text>
+<path d="M107.8,709.1 A434,434 0 0 1 39.9,411.7" stroke="#4FADF3" stroke-width="26" stroke-linecap="round" fill="none"/>
+<circle cx="46.9" cy="566.6" r="15" fill="#fff" stroke="#4FADF3" stroke-width="4"/>
+<text x="46.9" y="573.6" text-anchor="middle" font-size="20" font-weight="800" fill="#333">4</text>
+</svg>
+```
+
+:::::::::: dsl-cards
+::: {.RAP1 .dsl-card}
+::: RAP1-title
+1 · Model Selection
 :::
 
-:::::::: dsl-strip
-::: {.dsl-stage .dsl-related}
-Motivation & design
+::: RAP1-cont
+[Motivation & design]{.dsl-chip}
+
+-   Prediction vs interpretation
+
+[Exploration & visualization]{.dsl-chip}
+
+-   Selecting variables
+
+[Modeling]{.dsl-chip}
+
+-   Building a model
+-   Comparing potential models
+
+:::
 :::
 
-::: {.dsl-stage .dsl-primary}
-Collection & sourcing
+::: {.RAP2 .dsl-card}
+::: RAP2-title
+2 · Model Fitting
 :::
 
-::: {.dsl-stage .dsl-primary}
-Cleaning & preparation
+::: RAP2-cont
+[Modeling]{.dsl-chip}
+
+-   Find best fit line (OLS)
+-   Parameter estimation
+-   Categorical covariates
+-   Interactions
+
+:::
 :::
 
-::: {.dsl-stage .dsl-primary}
-Exploration & visualization
+::: {.RAP3 .dsl-card}
+::: RAP3-title
+3 · Model Evaluation
 :::
 
-::: {.dsl-stage .dsl-primary .dsl-zoom}
-**Modeling**
+::: RAP3-cont
+[Cleaning & preparation]{.dsl-chip}
+
+-   Transformations
+
+[Exploration & visualization]{.dsl-chip}
+
+-   Residuals
+
+[Modeling]{.dsl-chip}
+
+-   Model fit and assumptions
+-   Influential points
+-   Multicollinearity
+
+:::
 :::
 
-::: {.dsl-stage .dsl-related}
-Dissemination
+::: {.RAP4 .dsl-card}
+::: RAP4-title
+4 · Model Use (Inference)
 :::
 
-::: {.dsl-stage .dsl-none}
-Monitoring & feedback
-:::
-::::::::
+::: RAP4-cont
+[Modeling]{.dsl-chip}
 
-::: dsl-zoom-band
+-   Inference for coefficients
+-   Hypothesis tests for coefficients
+-   Inference for expected $Y$ given $X$
+-   Prediction of new $Y$ given $X$
+
+[Dissemination]{.dsl-chip}
+
+-   Interpreting and communicating results
+
+:::
 :::
 
-::: rap-compact
-{{< include /lessons/_rap_process.qmd >}}
-:::
-
-::: dsl-legend
-[BSTA 512 focus]{.dsl-key .dsl-primary} [Touched on]{.dsl-key .dsl-related} [Not covered]{.dsl-key .dsl-none}
-:::
 ::::::::::
+:::::::::::
