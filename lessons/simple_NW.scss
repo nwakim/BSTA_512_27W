@@ -707,3 +707,85 @@ div.cell-output-stdout {
 
 
 
+
+// ---- Regression analysis process diagram (lessons/_rap_process.qmd) ----
+// Arrows are drawn with CSS so they always line up with the boxes.
+$rap-arrow-w: 90px;
+$rap-line: #6b6b6b;
+
+.rap {
+  background-color: #F2F1EF;
+  border-radius: 18px;
+  padding: 0.4em 0.8em 0.6em;
+  font-size: 0.85em;
+}
+.rap .rap-step {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+.rap .rap-step > div:last-child { flex-grow: 1; padding-bottom: 0.3em; }
+.rap .rap-step ul { margin: 0.2em 0 0 0; }
+.rap .rap-step li { margin: 0.1em 0; }
+.rap [class$="-title"] { font-weight: 700; padding: 0.2em 15px; }
+.rap [class$="-title"] p { margin: 0; }
+.rap .RAP3-title { color: #24400a; }   // white text was hard to read on light green
+
+.rap-row {
+  display: grid;
+  grid-template-columns: 1fr $rap-arrow-w 1fr $rap-arrow-w 1fr;
+  align-items: stretch;
+}
+
+// right-pointing arrow between steps
+.rap-arrow { position: relative; }
+.rap-arrow::before {            // shaft
+  content: ""; position: absolute; top: 50%; left: 12px; right: 26px;
+  height: 8px; margin-top: -4px; background: $rap-line; border-radius: 4px;
+}
+.rap-arrow::after {             // head
+  content: ""; position: absolute; top: 50%; right: 8px; margin-top: -18px;
+  border-style: solid; border-width: 18px 0 18px 26px;
+  border-color: transparent transparent transparent $rap-line;
+}
+
+// feedback loop: from Evaluation back to Selection
+.rap-loop {
+  position: relative;
+  height: 1.5em;
+  margin: 0.3em calc((100% - 2 * #{$rap-arrow-w}) / 6) 0;
+  border: 7px solid $rap-line;
+  border-bottom: none;
+  border-radius: 22px 22px 0 0;
+  text-align: center;
+}
+.rap-loop::after {              // arrowhead pointing down into Selection
+  content: ""; position: absolute; left: -22px; bottom: -14px;
+  border-style: solid; border-width: 26px 18px 0 18px;
+  border-color: $rap-line transparent transparent transparent;
+}
+.rap-loop-label {
+  position: relative; top: -0.8em;
+  background-color: #F2F1EF; padding: 0 0.5em;
+  font-size: 0.8em; font-style: italic; color: #444;
+}
+
+// down arrow into Model Use
+.rap-down { position: relative; height: 1.6em; }
+.rap-down::before {
+  content: ""; position: absolute; left: 50%; top: 0.2em; bottom: 24px;
+  width: 8px; margin-left: -4px; background: $rap-line; border-radius: 4px;
+}
+.rap-down::after {
+  content: ""; position: absolute; left: 50%; bottom: 0; margin-left: -18px;
+  border-style: solid; border-width: 26px 18px 0 18px;
+  border-color: $rap-line transparent transparent transparent;
+}
+.rap-use-cont ul { columns: 2; column-gap: 2em; }
+
+// optional: highlight the step a lesson is about
+.rap-focus-select .rap-step:not(.rap-select),
+.rap-focus-fit .rap-step:not(.rap-fit),
+.rap-focus-eval .rap-step:not(.rap-eval),
+.rap-focus-use .rap-step:not(.rap-use) { opacity: 0.35; }
