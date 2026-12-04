@@ -174,18 +174,20 @@ First, load the packages that you will need in the remainder of this lab. You ca
 ```{r}
 #| message: false
 
-library(tidyverse)
-library(gtsummary)
-library(here)
-library(haven)
-if(!require(lubridate)) { install.packages("lubridate"); library(lubridate) }
+pacman::p_load(
+  tidyverse,
+  gtsummary,
+  here,
+  haven,
+  lubridate
+)
 ```
 
 Using the `haven` and `here` package, load the data (`sav` file) into this document. (Hint: the function needed in `haven` is `read_sav()`. Name your dataset something that feels intuitive to you and will distinguish it from other datasets that you work with.
 
 ```{r}
 #| eval: false
-iat_2024_raw = read_sav(file = here("../TA_files_BSTA_512/Project/data/Weight IAT.public.2024.sav"))
+iat_2024_raw <- read_sav(file = here("../TA_files_BSTA_512/Project/data/Weight IAT.public.2024.sav"))
 ```
 
 Loading the `sav` file every time you render will take a long time. One way to speed this up is by saving the data as an `rda` file (R data file). Change the following R code to save the `rda` file. You will also need to remove the `#| eval: false` at the top of the code chunk once you have corrected the code. If you are confused on the syntax, don't forget that you can use `?save` for more information.
@@ -323,7 +325,7 @@ Using R, select your identified variables from your dataset.
 ```{r}
 #| echo: false
 #| eval: false
-iat_2024 = iat_2024_raw %>% 
+iat_2024 <- iat_2024_raw |> 
   select(IAT_score = D_biep.Thin_Good_all, 
          att7, iam_001, identfat_001, 
          myweight_002, myheight_002,
@@ -345,7 +347,7 @@ For example:
 
 ```{r}
 #| eval: false
-new_df = old_df %>% drop_na()
+new_df <- old_df |> drop_na()
 ```
 
 You will also need to save the new dataset so that you can load it in future labs/work. 
@@ -391,8 +393,8 @@ If I look at the data as is, I see that the variable is numeric.
 
 ```{r}
 #| eval: false
-iat_2024 %>%
-  dplyr::select(iam_001) %>%
+iat_2024 |>
+  dplyr::select(iam_001) |>
   tbl_summary()
 ```
 
@@ -401,7 +403,7 @@ Again, I want to create a variable with the answers instead of numbers, so I wil
 ```{r}
 #| eval: false
 
-iat_2024 = iat_2024 %>%
+iat_2024 <- iat_2024 |>
   mutate(iam_001_f = case_match(iam_001,
                              7 ~ "Very overweight",
                              6 ~ "Moderately overweight",
@@ -411,9 +413,9 @@ iat_2024 = iat_2024 %>%
                              2 ~ "Moderately underweight",
                              1 ~ "Very underweight",
                              .default = NA # to add NA if unknown
-                             ) %>% factor())
-iat_2024 %>%
-  dplyr::select(iam_001_f) %>%
+                             ) |> factor())
+iat_2024 |>
+  dplyr::select(iam_001_f) |>
   tbl_summary()
 
 ggplot(data=iat_2024) +
@@ -444,7 +446,7 @@ From the codebook, find the variables that we can use to construct the test date
 ```{r}
 #| eval: false
 
-iat_2024 = iat_2024 %>%
+iat_2024 <- iat_2024 |>
   mutate(birthdate = make_date(month = birthmonth, year = birthyear), 
          testdate = make_date(month = month, year = year))
 ```
@@ -454,9 +456,9 @@ Once the two dates are created, we can use further use `lubridate` to calculate 
 ```{r}
 #| eval: false
 
-iat_2024 = iat_2024 %>%
-  mutate(age = interval(start = birthdate, end = testdate) %>%
-          as.period() %>% year()) %>%
+iat_2024 <- iat_2024 |>
+  mutate(age = interval(start = birthdate, end = testdate) |>
+          as.period() |> year()) |>
   select(-birthmonth, -birthyear, -year, -month, 
          -testdate, -birthdate)
 ```

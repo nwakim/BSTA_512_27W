@@ -25,29 +25,32 @@ execute:
 #| message: false
 #| warning: false
 
-library(tidyverse)
-library(lubridate)
-library(janitor)
-library(here)
-library(broom)
-library(knitr)
-library(readxl)
-library(gt)
+pacman::p_load(
+  tidyverse,
+  lubridate,
+  janitor,
+  here,
+  broom,
+  knitr,
+  readxl,
+  gt,
+  rio
+)
 
 theme_set(theme_bw(base_size = 22))
 ```
 
 ```{r echo=FALSE}
-load(here("data", "gapminder2022.RData"))
-gapm = gapm %>%
+gapm <- import(here("data", "gapminder2022.RData")) |>
+  clean_names()
+gapm <- gapm |>
   mutate(fs_order = case_when(freedom_status == "F" ~ 3,
                                 freedom_status == "PF" ~ 2,
                                 freedom_status == "NF" ~ 1), 
-         freedom_status = fct_relevel(freedom_status, "NF", "PF", "F")) %>%
+         freedom_status = fct_relevel(freedom_status, "NF", "PF", "F")) |>
   # World region (continent) for each country: a nominal variable
-  left_join(read_csv(here("data", "gapminder2022_continent.csv"), 
-                     show_col_types = FALSE) %>% select(geo, continent), 
-            by = "geo") %>%
+  left_join(import(here("data", "gapminder2022_continent.csv")) |> select(geo, continent), 
+            by = "geo") |>
   mutate(continent = factor(continent))
 ```
 
@@ -374,8 +377,8 @@ Or, with our variables: $$\widehat{\textrm{LE}} = \widehat{\beta}_0 + \widehat{\
 ::::: columns
 ::: {.column width="50%"}
 ```{r}
-means_LE = gapm %>%
-  group_by(freedom_status) %>% 
+means_LE <- gapm |>
+  group_by(freedom_status) |> 
   summarise(mean = mean(life_exp))
 ```
 
@@ -566,17 +569,17 @@ Remember: expected, mean, and average are interchangeable
 ```{r}
 #| echo: true
 
-model1 = gapm %>%
+model1 <- gapm |>
   lm(formula = life_exp ~ freedom_status)
 
-tidy(model1, conf.int=T) %>% gt() %>% tab_options(table.font.size = 38) %>% 
+tidy(model1, conf.int=T) |> gt() |> tab_options(table.font.size = 38) |> 
   fmt_number(decimals = 2)
 ```
 
 ```{r}
 #| echo: false
 
-tidy_mod = tidy(model1, conf.int=T)
+tidy_mod <- tidy(model1, conf.int=T)
 
 ```
 
@@ -605,14 +608,14 @@ $$\widehat{\textrm{LE}} = `r round(tidy_mod$estimate[1], 2)` + `r round(tidy_mod
 
 ```{r}
 #| echo: true
-newdata = data.frame(freedom_status = c("NF", "PF", "F")) 
+newdata <- data.frame(freedom_status = c("NF", "PF", "F")) 
 ```
 
 :::::::: columns
 ::: {.column width="50%"}
 ```{r}
 #| echo: true
-(pred = predict(model1, 
+(pred <- predict(model1, 
                 newdata=newdata, 
                 interval="confidence"))
 ```
@@ -641,24 +644,24 @@ $$\widehat{\textrm{LE}} =  \widehat\beta_0 + \widehat\beta_1 \cdot I(\text{PF}) 
 #| code-fold: true
 
 # means of each level of `freedom_status`
-gapm2_ave <- gapm %>% 
-  group_by(freedom_status) %>% 
+gapm2_ave <- gapm |> 
+  group_by(freedom_status) |> 
   summarise(life_ave = mean(life_exp))
 
 # mean of `africa`
-mean_NF <- gapm2_ave %>% 
-  filter(freedom_status == "NF") %>% 
+mean_NF <- gapm2_ave |> 
+  filter(freedom_status == "NF") |> 
   pull(life_ave)
 
 # differences in means between levels of `freedom_status` and `africa`
-gapm2_ave_diff <- gapm2_ave %>% 
-  mutate(`Difference with NF` = life_ave - mean_NF) %>%
+gapm2_ave_diff <- gapm2_ave |> 
+  mutate(`Difference with NF` = life_ave - mean_NF) |>
   rename(`Freedom status` = freedom_status, 
          `Average life expectancy` = life_ave)
 
 # At the beginning of the Rmd we loaded knitr, which is where the kable command is from
 # library(knitr)
-gapm2_ave_diff %>% kable(
+gapm2_ave_diff |> kable(
   digits = 1,
   format = "markdown"
   ) 
@@ -721,22 +724,22 @@ $$\widehat{\textrm{LE}} =  \widehat\beta_0 + \widehat\beta_1 \cdot I(\text{NF}) 
 -   Now update the coefficients of the regression equation using the output below.
 
 ```{r echo=FALSE}
-mean_PF <- gapm2_ave %>% 
-  filter(freedom_status == "PF") %>% 
+mean_PF <- gapm2_ave |> 
+  filter(freedom_status == "PF") |> 
   pull(life_ave)
 
 # mean_PF
 
-gapm2_ave_diff2 <- gapm2_ave %>% 
+gapm2_ave_diff2 <- gapm2_ave |> 
   mutate(
     `Difference with PF` = life_ave - mean_PF
-  ) %>%
+  ) |>
   rename(`Freedom status` = freedom_status, 
          `Average life expectancy` = life_ave)
 
 # At the beginning of the Rmd I loaded knitr, which is where the kable command is from
 # library(knitr)
-gapm2_ave_diff2 %>% kable(
+gapm2_ave_diff2 |> kable(
   digits = 2,
   format = "markdown"
   ) 
@@ -771,7 +774,7 @@ str(gapm$freedom_status)
 ```{r}
 #| echo: true
 
-gapm2 = gapm %>% 
+gapm2 <- gapm |> 
  mutate(
    freedom_status = fct_relevel(freedom_status, "PF")
      )
@@ -790,8 +793,8 @@ levels(gapm2$freedom_status)
 ```{r}
 #| echo: true
 levels(gapm2$freedom_status)
-model2 = gapm2 %>% lm(formula = life_exp ~ freedom_status)
-tidy(model2) %>% gt() %>% tab_options(table.font.size = 35) %>% 
+model2 <- gapm2 |> lm(formula = life_exp ~ freedom_status)
+tidy(model2) |> gt() |> tab_options(table.font.size = 35) |> 
   fmt_number(decimals = 2)
 ```
 
@@ -871,7 +874,7 @@ ggplot(gapm, aes(x = continent, y = life_exp)) +
 ::: {.column width="45%"}
 ```{r}
 #| echo: true
-gapm %>% count(continent)
+gapm |> count(continent)
 ```
 
 -   Reference cell coding works **exactly the same way** for nominal variables
@@ -882,13 +885,13 @@ gapm %>% count(continent)
 
 ```{r}
 #| echo: true
-m_region = lm(life_exp ~ continent, data = gapm)
+m_region <- gapm |> lm(formula = life_exp ~ continent)
 ```
 
 ```{r}
 #| echo: false
-m_region_tidy = tidy(m_region, conf.int = T)
-m_region_tidy %>% gt() %>% tab_options(table.font.size = 35) %>% fmt_number(decimals = 2)
+m_region_tidy <- tidy(m_region, conf.int = T)
+m_region_tidy |> gt() |> tab_options(table.font.size = 35) |> fmt_number(decimals = 2)
 ```
 
 -   R picked **Africa** as the reference (first alphabetically)
@@ -937,7 +940,7 @@ Countries in Europe have a mean life expectancy `r round(m_region_tidy$estimate[
 ```{r fig.height=8, fig.width=8, warning=F, fig.align='center'}
 #| echo: false
 
-gapm2 = gapm2 %>%
+gapm2 <- gapm2 |>
  mutate(income_level_4 = fct_relevel(
           income_level_4, 
             "Low income", 
@@ -966,7 +969,7 @@ A few changes needed:
 
 ```{r}
 #| echo: true
-gapm2 = gapm2 %>%
+gapm2 <- gapm2 |>
  mutate(income_level_4 = fct_relevel(
           income_level_4, 
             "Low income", 
@@ -1131,14 +1134,14 @@ ggplot(gapm2, aes(x = as.numeric(income_level_4), y = life_exp)) +
 ::: {.column width="60%"}
 ```{r}
 #| echo: true
-gapm2 = gapm2 %>%
+gapm2 <- gapm2 |>
   mutate(income_num = case_when(
     income_level_4 == "Low income" ~ 1,
     income_level_4 == "Lower middle income" ~ 2,
     income_level_4 == "Upper middle income" ~ 3,
     income_level_4 == "High income" ~ 4
   ))
-gapm2 %>% select(income_level_4, income_num) %>% 
+gapm2 |> select(income_level_4, income_num) |> 
   head(6)
 ```
 
@@ -1150,8 +1153,8 @@ gapm2 %>% select(income_level_4, income_num) %>%
 ```{r}
 #| echo: true
 
-mod_inc2 = gapm2 %>% lm(formula = life_exp ~ income_num)
-tidy(mod_inc2) %>% gt() %>% tab_options(table.font.size = 37) %>%
+mod_inc2 <- gapm2 |> lm(formula = life_exp ~ income_num)
+tidy(mod_inc2) |> gt() |> tab_options(table.font.size = 37) |>
   fmt_number(decimals = 2)
 ```
 
@@ -1167,8 +1170,8 @@ $$\begin{aligned}
 ## Interpreting the model
 
 ```{r}
-tidy_mod_inc2 = tidy(mod_inc2, conf.int=T)
-tidy_mod_inc2 %>% gt() %>% tab_options(table.font.size = 37) %>%
+tidy_mod_inc2 <- tidy(mod_inc2, conf.int=T)
+tidy_mod_inc2 |> gt() |> tab_options(table.font.size = 37) |>
   fmt_number(decimals = 2)
 ```
 
@@ -1186,7 +1189,7 @@ $$\widehat{\textrm{LE}} =  54.01 + 6.25 \cdot \text{Income level}$$
 ::: {.column width="50%"}
 ```{r}
 set.seed(40)
-gapm2 = gapm2 %>% rowwise() %>% 
+gapm2 <- gapm2 |> rowwise() |> 
   mutate(life_exp_sim = rnorm(1, mean = 23*log(8*(income_num-0.7)), sd=5))
 ```
 

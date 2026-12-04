@@ -25,14 +25,18 @@ format:
 #| message: false
 #| warning: false
 
-library(tidyverse)
-library(here)
-library(gtsummary)
-library(gt)
-library(broom)
+pacman::p_load(
+  tidyverse,
+  here,
+  gtsummary,
+  gt,
+  broom,
+  rio,
+  janitor
+)
 
-load(here("data", "dds.discr.rda"))  # dds.discr data from the oibiostat package
-BodyTemps = read.csv(here("data", "BodyTemperatures.csv"))
+dds.discr <- import(here("data", "dds.discr.rda"))  # dds.discr data from the oibiostat package
+BodyTemps <- import(here("data", "BodyTemperatures.csv"))
 
 set.seed(456)
 ```
@@ -191,8 +195,8 @@ $H_0: \mu = 98.6$ vs. $H_A: \mu \neq 98.6$, with $\alpha = 0.05$
 ```{r}
 #| echo: true
 
-temps_ttest = t.test(x = BodyTemps$Temperature, mu = 98.6)
-tidy(temps_ttest) %>% gt() %>% tab_options(table.font.size = 36)
+temps_ttest <- t.test(x = BodyTemps$Temperature, mu = 98.6)
+tidy(temps_ttest) |> gt() |> tab_options(table.font.size = 36)
 ```
 
 
@@ -292,7 +296,7 @@ tidy(temps_ttest) %>% gt() %>% tab_options(table.font.size = 36)
 ```{r}
 #| echo: true
 #| eval: false
-library(here)
+pacman::p_load(here)
 here()   # shows your project folder
 ```
 :::
@@ -308,20 +312,22 @@ here()   # shows your project folder
 #| echo: true
 #| eval: false
 
-library(readxl)
-ch05q01 = read_excel(here("data", "CH05Q01.xls"))
-BodyTemps = read.csv(here("data", "BodyTemperatures.csv"))
-load(here("data", "dds.discr.rda"))
+pacman::p_load(
+  rio,
+  here,
+  janitor
+)
+
+ch05q01 <- import(here("data", "CH05Q01.xls"))
+body_temps <- import(here("data", "BodyTemperatures.csv")) |>
+  clean_names()
+dds_discr <- import(here("data", "dds.discr.rda"))
 ```
 
 
 
-| Function       | Data file type    | Package needed |
-|----------------|-------------------|----------------|
-| `read_excel()` | `.xls`, `.xlsx`   | `readxl`       |
-| `read.csv()`   | `.csv`            | Built in       |
-| `load()`       | `.rda`, `.Rdata`  | Built in       |
-| `read_sas()`   | `.sas7bdat`       | `haven`        |
+-   `import()` from `rio` reads `.csv`, `.xls`/`.xlsx`, `.rda`/`.RData`, `.rds`, `.sas7bdat`, and `.sav`: it picks the right reader from the file extension
+-   `clean_names()` from `janitor` makes every column name lowercase `snake_case` (`HeartRate` becomes `heart_rate`)
 
 # Learning Objectives
 
@@ -333,7 +339,7 @@ load(here("data", "dds.discr.rda"))
 3.  Use the core R functions we will need for homework and labs
 :::
 
-## The pipe operator: `%>%`
+## The pipe operator: `|>`
 
 -   The pipe lets us write steps in order: "take this, *then* do this, *then* do this"
 
@@ -359,9 +365,9 @@ park(drive(start_car(find("keys")),
 ```{r}
 #| echo: true
 #| eval: false
-find("keys") %>%
-  start_car() %>%
-  drive(to = "work") %>%
+find("keys") |>
+  start_car() |>
+  drive(to = "work") |>
   park()
 ```
 :::
@@ -382,8 +388,8 @@ glimpse(dds.discr)
 
 ```{r}
 #| echo: true
-dds = dds.discr %>%
-  rename(sex = gender, R_E = ethnicity) %>%           # new name = old name
+dds <- dds.discr |>
+  rename(sex = gender, R_E = ethnicity) |>           # new name = old name
   mutate(exp_1000 = expenditures / 1000,              # new variable from old
          age_sq = age^2)
 glimpse(dds)
@@ -399,11 +405,11 @@ In `mtcars`, `am` is `0` for automatic and `1` for manual. I want a variable wit
 
 ```{r}
 #| echo: true
-mtcars = mtcars %>%
+mtcars <- mtcars |>
   mutate(transmission = case_match(am,
                                    0 ~ "automatic",
                                    1 ~ "manual"))
-mtcars %>% select(am, transmission) %>% head(4)
+mtcars |> select(am, transmission) |> head(4)
 ```
 
 -   **Always make a new variable name** so you keep the original
@@ -419,7 +425,7 @@ mtcars %>% select(am, transmission) %>% head(4)
 ```{r}
 #| echo: true
 levels(dds$sex)
-dds = dds %>% mutate(sex = fct_relevel(sex, "Male"))
+dds <- dds |> mutate(sex = fct_relevel(sex, "Male"))
 levels(dds$sex)
 ```
 
@@ -435,8 +441,8 @@ levels(dds$sex)
 
 ```{r}
 #| echo: true
-dds %>%
-  filter(age >= 50 & age <= 60) %>%
+dds |>
+  filter(age >= 50 & age <= 60) |>
   nrow()
 ```
 
@@ -447,7 +453,7 @@ dds %>%
 ```{r}
 #| echo: true
 #| eval: false
-dds %>% drop_na(age, expenditures)
+dds |> drop_na(age, expenditures)
 ```
 :::
 
@@ -456,8 +462,8 @@ dds %>% drop_na(age, expenditures)
 
 ```{r}
 #| echo: true
-dds %>%
-  select(age, sex, expenditures) %>%
+dds |>
+  select(age, sex, expenditures) |>
   head(4)
 ```
 :::
@@ -475,8 +481,8 @@ dds %>%
 #| echo: true
 #| eval: false
 
-dds %>%
-  select(age, sex, R_E, expenditures) %>%
+dds |>
+  select(age, sex, R_E, expenditures) |>
   tbl_summary(
     label = list(age ~ "Age",
                  sex ~ "Sex",
@@ -490,8 +496,8 @@ dds %>%
 ```{r}
 #| echo: false
 
-dds %>%
-  select(age, sex, R_E, expenditures) %>%
+dds |>
+  select(age, sex, R_E, expenditures) |>
   tbl_summary(
     label = list(age ~ "Age",
                  sex ~ "Sex",
@@ -540,7 +546,8 @@ ggplot(data = dds, aes(x = age, y = exp_1000)) +
 | Function                          | Package      | What it does                                     |
 |-----------------------------------|--------------|--------------------------------------------------|
 | `here()`                          | `here`       | Builds file paths from your project folder       |
-| `read_excel()`, `read.csv()`, `load()` | `readxl`, base | Loads data                                |
+| `import()`                        | `rio`        | Loads data of any common file type               |
+| `clean_names()`                   | `janitor`    | Makes column names `snake_case`                  |
 | `glimpse()`                       | `dplyr`      | Quick look at variables and types                |
 | `rename()`, `mutate()`            | `dplyr`      | Rename and create variables                      |
 | `case_match()`, `case_when()`     | `dplyr`      | Recode values into categories                    |

@@ -81,7 +81,7 @@ Otherwise R will treat income as non-ordinal, and use the default reference cell
 
     ```{r}
     #| eval: false
-    gapm2 = gapm2 %>%
+    gapm2 <- gapm2 |>
      mutate(income_levels = factor(income_levels, 
                 ordered = T, 
                 levels = c("High income", 

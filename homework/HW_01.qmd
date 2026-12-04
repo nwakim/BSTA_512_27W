@@ -11,12 +11,15 @@ format:
 ---
 
 ```{r setup, include=FALSE}
-library(tidyverse)
-library(rstatix)
-library(broom)
-library(gt)
-library(janitor)
-library(here)
+pacman::p_load(
+  tidyverse,
+  rstatix,
+  broom,
+  gt,
+  janitor,
+  here,
+  rio
+)
 ```
 
 ## Directions
@@ -92,8 +95,8 @@ You may assume that the populations from which the data come are each normally d
 :::
 
 ```{r}
-grp1 = c(69.25, 72.80, 68.73, 72.01, 70.36, 71.49, 72.73)
-grp2 = c(67.54, 68.51, 71.84, 70.59, 71.52, 71.50)
+grp1 <- c(69.25, 72.80, 68.73, 72.01, 70.36, 71.49, 72.73)
+grp2 <- c(67.54, 68.51, 71.84, 70.59, 71.52, 71.50)
 ```
 
 ### Question 4
@@ -116,21 +119,19 @@ e.  the power of the test.
 
 For one of the functions that we have not discussed in class, please use it on the `dds.discr` dataset. Please write in words what you would like to perform, then write the code.
 
-Note: the `dds.discr` dataset is an `.Rda` file. Instead of using `read_csv()` or `read_excel()`, you can use `load()`.
+Note: the `dds.discr` dataset is an `.rda` file. You can load it with `import()` from the `rio` package, just like any other data file.
 
 ### Question 6
 
 The accompanying data `CH05Q01` gives the dry weights (Y) of 11 chick embryos ranging in age from 6 to 16 days (X ). Also given in the data are the values of the common logarithms of the weights (Z).
 
--   Load the dataset using the `readxl` package.
-    -   This `readxl` package was installed as a part of the tidyverse, however it does not get loaded when you load the tidyverse package and thus you need to do that separately.
-    -   Use the command `read_excel()`, as shown below
+-   Load the dataset using `import()` from the `rio` package, as shown below
 
 ```{r}
-library(readxl)
+pacman::p_load(rio, here)
 # you might need to update the location of the data file
 # you can choose whatever name you like for the tibble when loading it into R's workspace 
-ch05q01 <- read_excel("./data/CH05Q01.xls")
+ch05q01 <- import(here("data", "CH05Q01.xls"))
 ```
 
 #### Part a

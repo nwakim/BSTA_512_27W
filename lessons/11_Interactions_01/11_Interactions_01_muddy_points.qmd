@@ -88,5 +88,5 @@ The lines should not be parallel if there is an interaction. Let me show the equ
 ```{r}
 #| echo: false
 
-g=3
+g<-3
 ```

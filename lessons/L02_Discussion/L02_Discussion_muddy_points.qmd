@@ -16,9 +16,9 @@ I would do something like the following. It won't be exactly what you did, but I
 ```{r}
 #| eval: false
 
-iat_filtered = iat_data %>%
-  filter(edu > 13) %>%
-  filter(age < 15) %>%
+iat_filtered <- iat_data |>
+  filter(edu > 13) |>
+  filter(age < 15) |>
   filter(re_asian == 1 & re_black == 1 & re_hispanic == 1 & re_white == 1)
 ```
 

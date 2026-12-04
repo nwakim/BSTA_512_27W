@@ -14,18 +14,20 @@ format:
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE, fig.height = 4, fig.width = 6, fig.align = "center")
 
-library(tidyverse)
-library(rstatix)
-library(broom)
-library(gt)
-library(janitor)
-library(readxl)
-library(gridExtra)
-library(ggfortify)  # autoplot(model)
-library(gtsummary)
-library(describedata) # gladder()
-library(haven)
-library(here)
+pacman::p_load(
+  tidyverse,
+  rstatix,
+  broom,
+  gt,
+  janitor,
+  readxl,
+  gridExtra,
+  ggfortify, # autoplot(model)
+  gtsummary,
+  describedata, # gladder()
+  haven,
+  here
+)
 ```
 
 
@@ -71,7 +73,7 @@ Description from help file:
 ```{r}
 # first install the palmerpenguins package
 # install.packages("palmerpenguins")
-library(palmerpenguins)
+pacman::p_load(palmerpenguins)
 data(penguins)
 
 # run the command below to learn more about the variables in the penguins dataset

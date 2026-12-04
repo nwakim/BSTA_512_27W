@@ -21,10 +21,12 @@ editor_options:
 ```{r}
 #| message: false
 
-library(tidyverse)
-library(gtsummary)
-library(here)
-if(!require(lubridate)) { install.packages("lubridate"); library(lubridate) }
+pacman::p_load(
+  tidyverse,
+  gtsummary,
+  here,
+  lubridate
+)
 ```
 
 #### Loading my IAT dataset (as it's Rda file):
@@ -36,7 +38,7 @@ load(file = here("../TA_files/Project/data/IAT_data.rda"))
 #### Selecting the variables that I want to look at:
 
 ```{r}
-iat_prep = iat_2021_raw %>% 
+iat_prep <- iat_2021_raw |> 
   select(IAT_score = D_biep.Thin_Good_all, 
          att7, iam_001, identfat_001, 
          myweight_002, myheight_002,
@@ -79,8 +81,8 @@ I started investigating the BMI because I was curious how the paper [@elran-bara
 1.  I wanted to get a table of the counts within each weight group. I used the `gt` package to make a table of what I thought was a categorical variable. It looks like R interprets the numbered categories as numbers.
 
     ```{r}
-    iat_prep %>%
-      dplyr::select(myweight_002) %>%
+    iat_prep |>
+      dplyr::select(myweight_002) |>
       tbl_summary()
     ```
 
@@ -95,15 +97,15 @@ I started investigating the BMI because I was curious how the paper [@elran-bara
 3.  Let's make it a category:
 
     ```{r}
-    iat_prep2 = iat_prep %>% 
+    iat_prep2 <- iat_prep |> 
       mutate(myweight = as.factor(myweight_002))
     ```
 
 4.  Now we make the table:
 
     ```{r}
-    iat_prep2 %>%
-      dplyr::select(myweight) %>%
+    iat_prep2 |>
+      dplyr::select(myweight) |>
       tbl_summary()
     ```
 
@@ -143,13 +145,13 @@ $$
 $$
 
 ```{r}
-iat_prep$myheight_in = 1*iat_prep$myheight_002 + 35
+iat_prep$myheight_in <- 1*iat_prep$myheight_002 + 35
 ```
 
 Then we need to convert height to meters since BMI is in $kg/m^2$.
 
 ```{r}
-iat_prep$myheight_m = 0.0254*iat_prep$myheight_in
+iat_prep$myheight_m <- 0.0254*iat_prep$myheight_in
 ```
 
 Okay, now we need to do something similar for weight. Three more points to find the conversion: 10:90lb; 20:140lb; and 30: 190lb.
@@ -177,17 +179,17 @@ $$
 $$
 
 ```{r}
-iat_prep$myweight_lb = 5*iat_prep$myweight_002 + 40
+iat_prep$myweight_lb <- 5*iat_prep$myweight_002 + 40
 ```
 
 Then we need to convert height to meters since BMI is in $kg/m^2$.
 
 ```{r}
-iat_prep$myweight_kg = 0.453592*iat_prep$myweight_lb
+iat_prep$myweight_kg <- 0.453592*iat_prep$myweight_lb
 ```
 
 ```{r}
-iat_prep$bmi = iat_prep$myweight_kg/(iat_prep$myheight_m)^2
+iat_prep$bmi <- iat_prep$myweight_kg/(iat_prep$myheight_m)^2
 ```
 
 ```{r}
@@ -207,7 +209,7 @@ summary(iat_prep$bmi)
 Okay, so we now know the max is 241.41. I want to see the observations that have BMIs this large. I'll take a look at their other values to see if there are any other issues.
 
 ```{r}
-iat_prep_bmi = iat_prep %>% filter(bmi > 200)
+iat_prep_bmi <- iat_prep |> filter(bmi > 200)
 head(iat_prep_bmi, 10)
 ```
 

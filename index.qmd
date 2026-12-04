@@ -7,7 +7,7 @@ css: css/index.css
 ---
 
 ```{r setup, include=FALSE}
-library(here)
+pacman::p_load(here)
 source(here("class_dates.R"))
 ```
 
@@ -65,7 +65,7 @@ TA office hours will be posted here.
 
 [{{< iconify fa6-solid calendar-days size=24px >}}]{.icon} Mondays, Wednesdays
 
-[{{< iconify fa6-solid calendar size=24px >}}]{.icon} `{r} w1d1 %>% format("%m/%d")` - `{r} w11d1 %>% format("%m/%d")`
+[{{< iconify fa6-solid calendar size=24px >}}]{.icon} `{r} w1d1 |> format("%m/%d")` - `{r} w11d1 |> format("%m/%d")`
 
 [{{< iconify icon-park-solid time size=24px >}}]{.icon} 1:00 PM - 2:50 PM
 
