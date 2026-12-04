@@ -1,0 +1,52 @@
+<!-- Regression analysis process, shown as the "Modeling" stage of the data science lifecycle.
+     Lifecycle stages and BSTA 512 coverage follow https://nwakim.github.io/sph-bsta-curric/ds-lifecycle.html
+     Use in a slide with:   {{< include ../_rap_lifecycle.qmd >}}
+     The regression process itself comes from _rap_process.qmd, so edit that file for the four steps.
+-->
+
+:::::::::: dsl
+::: dsl-loop
+[The lifecycle repeats: feedback shapes the next project]{.dsl-loop-label}
+:::
+
+:::::::: dsl-strip
+::: {.dsl-stage .dsl-related}
+Motivation & design
+:::
+
+::: {.dsl-stage .dsl-primary}
+Collection & sourcing
+:::
+
+::: {.dsl-stage .dsl-primary}
+Cleaning & preparation
+:::
+
+::: {.dsl-stage .dsl-primary}
+Exploration & visualization
+:::
+
+::: {.dsl-stage .dsl-primary .dsl-zoom}
+**Modeling**
+:::
+
+::: {.dsl-stage .dsl-related}
+Dissemination
+:::
+
+::: {.dsl-stage .dsl-none}
+Monitoring & feedback
+:::
+::::::::
+
+::: dsl-zoom-band
+:::
+
+::: rap-compact
+{{< include /lessons/_rap_process.qmd >}}
+:::
+
+::: dsl-legend
+[BSTA 512 focus]{.dsl-key .dsl-primary} [Touched on]{.dsl-key .dsl-related} [Not covered]{.dsl-key .dsl-none}
+:::
+::::::::::

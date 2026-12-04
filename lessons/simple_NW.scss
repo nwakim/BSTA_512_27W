@@ -789,3 +789,57 @@ $rap-line: #6b6b6b;
 .rap-focus-fit .rap-step:not(.rap-fit),
 .rap-focus-eval .rap-step:not(.rap-eval),
 .rap-focus-use .rap-step:not(.rap-use) { opacity: 0.35; }
+
+// ---- Data science lifecycle wrapper (lessons/_rap_lifecycle.qmd) ----
+// Colors follow the BSTA curriculum lifecycle page.
+$dsl-navy: #07476F;
+$dsl-blue: #54A4DB;
+$dsl-gray: #B9BBBD;
+
+.dsl { font-size: 0.9em; }
+.dsl-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0;
+}
+.dsl-stage {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  height: 2.6em; padding: 0 1.1em 0 1.5em; margin-right: -0.55em;
+  font-size: 0.72em; line-height: 1.1; font-weight: 600;
+  clip-path: polygon(0 0, calc(100% - 0.9em) 0, 100% 50%, calc(100% - 0.9em) 100%, 0 100%, 0.9em 50%);
+}
+.dsl-stage p { margin: 0; }
+.dsl-stage:first-child { clip-path: polygon(0 0, calc(100% - 0.9em) 0, 100% 50%, calc(100% - 0.9em) 100%, 0 100%); padding-left: 0.8em; }
+.dsl-primary { background: $dsl-navy; color: #fff; }
+.dsl-related { background: #D6E8F5; color: $dsl-navy; }
+.dsl-none    { background: #ECEDEE; color: #8a8c8e; }
+.dsl-stage.dsl-zoom { background: #FFCB37; color: $dsl-navy; font-size: 0.85em; }
+.dsl-stage:last-child { margin-right: 0; }
+
+// return arrow above the strip: last stage back to first
+.dsl-loop {
+  position: relative; height: 0.9em;
+  margin: 0.6em calc(100% / 14) 0.25em;
+  border: 5px solid $dsl-blue; border-bottom: none; border-radius: 16px 16px 0 0;
+  text-align: center;
+}
+.dsl-loop::after {
+  content: ""; position: absolute; left: -16px; bottom: -12px;
+  border-style: solid; border-width: 18px 13px 0 13px;
+  border-color: $dsl-blue transparent transparent transparent;
+}
+.dsl-loop-label {
+  position: relative; top: -1.05em; background: #fff; padding: 0 0.5em;
+  font-size: 0.7em; font-style: italic; color: #555;
+}
+
+// "zoom" from the Modeling stage out to the full regression process
+.dsl-zoom-band {
+  height: 1.3em;
+  background: linear-gradient(to bottom, rgba(255, 203, 55, 0.75), rgba(255, 203, 55, 0.15));
+  clip-path: polygon(calc(400% / 7) 0, calc(500% / 7) 0, 100% 100%, 0 100%);
+}
+.rap-compact .rap { font-size: 0.8em; border-radius: 0 0 18px 18px; padding-top: 0.1em; }
+
+.dsl-legend { margin-top: 0.3em; font-size: 0.62em; text-align: right; }
+.dsl-key { display: inline-block; padding: 0.05em 0.6em; margin-left: 0.4em; border-radius: 6px; }

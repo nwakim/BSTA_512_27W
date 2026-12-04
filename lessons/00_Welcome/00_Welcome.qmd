@@ -146,7 +146,7 @@ g<-3
 
 ## What we will cover: process for regression data analysis
 
-{{< include ../_rap_process.qmd >}}
+{{< include ../_rap_lifecycle.qmd >}}
 
 ## Let me know if you have questions
 
