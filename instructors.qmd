@@ -5,6 +5,7 @@ toc: false
 format: 
   html:
     link-external-newwindow: true
+    page-layout: full
 css: css/instructors.css
 ---
 
