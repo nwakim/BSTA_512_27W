@@ -4575,7 +4575,7 @@
     "href": "lessons/07b_Transformations/07b_Transformations.html#last-time-checking-the-line-assumptions",
     "title": "Lesson 7b: SLR: Transformations",
     "section": "Last time: checking the LINE assumptions",
-    "text": "Last time: checking the LINE assumptions\n\n\n\n\n[L] Linearity\n\n\nScatterplot (with a smoother)\n\n\n\n\n\n[I] Independence\n\n\nStudy design\n\n\n\n\n\n[N] Normality of residuals\n\n\nQQ plot, histogram of residuals\n\n\n\n\n\n[E] Equality of variance\n\n\nResidual plot\n\n\n\n\n\nBut what do we do when an assumption does not hold?\nToday: transformations can help with L, N, and E\n\nThey cannot fix a problem with I! That is about how the data were collected"
+    "text": "Last time: checking the LINE assumptions\n\n\n\n\n[L] Linearity\n\n\nScatterplot (with a smoother)\n\n\n\n\n\n[I] Independence\n\n\nStudy design\n\n\n\n\n\n[N] Normality of residuals\n\n\nQQ plot, histogram of residuals\n\n\n\n\n\n[E] Equality of variance\n\n\nResidual plot\n\n\n\n\nBut what do we do when an assumption does not hold?\nToday: transformations can help with L, N, and E\n\nThey cannot fix a problem with I! That is about how the data were collected"
   },
   {
     "objectID": "lessons/07b_Transformations/07b_Transformations.html#transformations",
@@ -4610,14 +4610,14 @@
     "href": "lessons/07b_Transformations/07b_Transformations.html#gladder-for-x-basic-sanitation",
     "title": "Lesson 7b: SLR: Transformations",
     "section": "gladder() for \\(X\\): basic sanitation",
-    "text": "gladder() for \\(X\\): basic sanitation\n\ngladder(gapm$basic_sani)\n\n\n\n\n\n\n\n\n\nBasic sanitation is skewed left, so powers &gt; 1 ( \\(X^2\\), \\(X^3\\) ) make it more symmetric"
+    "text": "gladder() for \\(X\\): basic sanitation\n\ngladder(gapm$basic_sani)\n\n\n\nBasic sanitation is skewed left, so powers &gt; 1 ( \\(X^2\\), \\(X^3\\) ) make it more symmetric"
   },
   {
     "objectID": "lessons/07b_Transformations/07b_Transformations.html#gladder-for-y-life-expectancy",
     "href": "lessons/07b_Transformations/07b_Transformations.html#gladder-for-y-life-expectancy",
     "title": "Lesson 7b: SLR: Transformations",
     "section": "gladder() for \\(Y\\): life expectancy",
-    "text": "gladder() for \\(Y\\): life expectancy\n\ngladder(gapm$life_exp)\n\n\n\n\n\n\n\n\n\nLife expectancy is a bit skewed left, so \\(Y^2\\) or \\(Y^3\\) might help"
+    "text": "gladder() for \\(Y\\): life expectancy\n\ngladder(gapm$life_exp)\n\n\n\nLife expectancy is a bit skewed left, so \\(Y^2\\) or \\(Y^3\\) might help"
   },
   {
     "objectID": "lessons/07b_Transformations/07b_Transformations.html#add-transformed-variables-to-the-dataset",
@@ -4645,14 +4645,14 @@
     "href": "lessons/07b_Transformations/07b_Transformations.html#does-linearity-improve-compare-fitted-curves",
     "title": "Lesson 7b: SLR: Transformations",
     "section": "Does linearity improve? Compare fitted curves",
-    "text": "Does linearity improve? Compare fitted curves\n\n\n\n\n\n\n\n\n\n\nBlue: fitted model; green: smoothed curve. Closer = better linearity"
+    "text": "Does linearity improve? Compare fitted curves\n\n\nBlue: fitted model; green: smoothed curve. Closer = better linearity"
   },
   {
     "objectID": "lessons/07b_Transformations/07b_Transformations.html#check-the-residuals-too",
     "href": "lessons/07b_Transformations/07b_Transformations.html#check-the-residuals-too",
     "title": "Lesson 7b: SLR: Transformations",
     "section": "Check the residuals too",
-    "text": "Check the residuals too\n\n\n\n\n\n\n\n\n\n\nWe want residuals scattered evenly around 0 with no curve"
+    "text": "Check the residuals too\n\n\nWe want residuals scattered evenly around 0 with no curve"
   },
   {
     "objectID": "lessons/07b_Transformations/07b_Transformations.html#polynomial-models-interpretation-changes",
@@ -4673,7 +4673,7 @@
     "href": "lessons/07b_Transformations/07b_Transformations.html#new-example-life-expectancy-and-co2-emissions",
     "title": "Lesson 7b: SLR: Transformations",
     "section": "New example: life expectancy and CO2 emissions",
-    "text": "New example: life expectancy and CO2 emissions\n\n\n\n\n\n\n\n\n\n\nCO2 emissions are extremely right skewed (a few very large countries)\nOn the log scale, the points spread out and the relationship looks much more linear\nNote: this is total CO2 emissions, so it partly reflects country size and industrialization"
+    "text": "New example: life expectancy and CO2 emissions\n\n\nCO2 emissions are extremely right skewed (a few very large countries)\nOn the log scale, the points spread out and the relationship looks much more linear\nNote: this is total CO2 emissions, so it partly reflects country size and industrialization"
   },
   {
     "objectID": "lessons/07b_Transformations/07b_Transformations.html#case-1-log-transform-x",
