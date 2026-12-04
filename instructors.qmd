@@ -1,12 +1,12 @@
 ---
-title: "Instructors"
+title: ""
+pagetitle: "Instructors"
+toc: false
 format: 
   html:
     link-external-newwindow: true
 css: css/instructors.css
 ---
-
-## Instructor
 
 :::::: profile-frame
 ::::: profile-card
@@ -32,20 +32,29 @@ css: css/instructors.css
 :::::
 ::::::
 
-## Teaching Assistants
+::: help-box
+## <i class="bi bi-people-fill"></i>Teaching Assistants {.box-title}
 
 TA names, emails, and office hours will be posted here before the quarter starts.
 
-## Academic Success Center Tutors
+::: ta-table
+| Name | Email | Office hours | Link |
+|------|-------|--------------|------|
+| TBA | TBA | TBA | TBA |
+| TBA | TBA | TBA | TBA |
+:::
 
-The Academic Success Center has biostatistics/epidemiology tutors available. Unlike TAs, tutors are not closely associated with any particular course sections or professors, nor do they have any grading responsibilities. Consider meeting with a tutor when you feel stuck on a project, need help with R coding, want to review course concepts, or simply complete assignments in a social learning environment. There is no cost to use tutoring.
+<!-- Example row once TAs are announced:
+| Jane Doe | [doej\@ohsu.edu](mailto:doej@ohsu.edu) | Tuesdays 2-3pm | [Zoom](https://pdx.zoom.us/j/...) |
+-->
+:::
 
-**Your tutor this year is Charles Parker** He is looking forward to working with you in a one-to-one or group setting, depending on your needs. Please schedule to meet with them at least 24 hours in advance. If you have questions about tutoring or need assistance with the schedule, contact one of the tutors or the Academic Success Center: [parkecha\@ohsu.edu](mailto:parkecha@ohsu.edu){.email} or [learningsupport\@ohsu.edu](mailto:learningsupport@ohsu.edu){.email}
+::::: scope-box
+## <i class="bi bi-compass-fill"></i>My scope of practice {.box-title}
 
-## My scope of practice
+If you are interested in what I consider my Scope of Practice, here is an adapted table from Dr. Costa's [An Educator's Scope of Practice](http://dx.doi.org/10.1007/978-3-030-92705-9_15):
 
-If you are interested in what I consider my Scope of Practice, here is an adapted table from Dr. Costa's [An Educator’s Scope of Practice](http://dx.doi.org/10.1007/978-3-030-92705-9_15):
-
+::: scope-table
 | What I do | What I do not do |
 |----|----|
 | Create positive learning conditions for all learners | Police my students’ attention |
@@ -59,3 +68,5 @@ If you are interested in what I consider my Scope of Practice, here is an adapte
 | Recognize and respond to impact of trauma on learning | Rigidity or over-reliance on what worked for me (or others in past) as a learner |
 | Refer you to resources in school, city, local government | Ignore your concerns nor tell you it's “not my problem” |
 | Scaffold work in the course to gradually build knowledge | Eliminate all struggle while learning |
+:::
+:::::

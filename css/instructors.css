@@ -79,3 +79,50 @@
   .profile-quote::before { top: -0.6rem; left: 0.8rem; }
   .chip { white-space: normal; }
 }
+
+/* ---- Box titles (headings that live inside the boxes) ---- */
+h2.box-title { color: var(--blue3); font-size: 1.6rem; font-weight: 700; border-bottom: none; margin-top: 0; margin-bottom: 1rem; }
+h2.box-title .bi { margin-right: 0.6rem; color: var(--orange); }
+
+/* ---- Teaching Assistants: ivory box with a white table ---- */
+.help-box {
+  background-color: var(--ivory);
+  border-radius: 16px;
+  padding: 1.75rem 2rem;
+  margin: 1rem 0 2rem 0;
+}
+.ta-table table {
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0;
+}
+.ta-table thead th { background-color: var(--blue3); color: white; border: none; font-weight: 700; padding: 0.7rem 1rem; }
+.ta-table td { border: none; padding: 0.6rem 1rem; }
+.ta-table tbody tr:nth-child(even) td { background-color: #faf8f5; }
+
+/* ---- Scope of practice: gradient frame (matches the instructor card) ---- */
+.scope-box {
+  border: 6px solid transparent;
+  border-radius: 20px;
+  background: linear-gradient(white, white) padding-box,
+              linear-gradient(120deg, var(--blue3), var(--blue2) 45%, var(--green) 75%, var(--yellow)) border-box;
+  padding: 1.75rem 2rem;
+  margin: 1rem 0 2rem 0;
+}
+
+/* Paired rows: green "do" next to pink "do not do" */
+.scope-table table { border-collapse: separate; border-spacing: 0 0.5rem; border: none; margin: 0; }
+.scope-table thead th { border: none; font-weight: 700; padding: 0.25rem 1rem; }
+.scope-table thead th:first-child { color: var(--green); }
+.scope-table thead th:last-child  { color: var(--pink); }
+.scope-table td { border: none; padding: 0.65rem 1rem; width: 50%; }
+.scope-table td:first-child { background-color: rgba(52, 172, 139, 0.12); border-radius: 10px 0 0 10px; border-left: 5px solid var(--green); }
+.scope-table td:last-child  { background-color: rgba(241, 65, 36, 0.08); border-radius: 0 10px 10px 0; border-right: 5px solid var(--pink); }
+
+@media (max-width: 576px) {
+  .help-box, .scope-box { padding: 1.25rem; }
+  .ta-table { overflow-x: auto; }
+}
