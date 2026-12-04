@@ -4072,7 +4072,7 @@ vertical-align: -.125em;
   <li><a href="#step-2-preliminary-variable-selection" id="toc-step-2-preliminary-variable-selection" class="nav-link" data-scroll-target="#step-2-preliminary-variable-selection"><span class="header-section-number">1.3</span> Step 2: Preliminary variable selection</a></li>
   <li><a href="#step-3-assess-change-in-coefficient" id="toc-step-3-assess-change-in-coefficient" class="nav-link" data-scroll-target="#step-3-assess-change-in-coefficient"><span class="header-section-number">1.4</span> Step 3: Assess change in coefficient</a></li>
   <li><a href="#step-4-assess-scale-for-continuous-variables" id="toc-step-4-assess-scale-for-continuous-variables" class="nav-link" data-scroll-target="#step-4-assess-scale-for-continuous-variables"><span class="header-section-number">1.5</span> Step 4: Assess scale for continuous variables</a></li>
-  <li><a href="#step-5-check-for-interactions" id="toc-step-5-check-for-interactions" class="nav-link" data-scroll-target="#step-5-check-for-interactions"><span class="header-section-number">1.6</span> Step 5: Check for interactions</a></li>
+  <li><a href="#step-5-check-for-an-interaction-subquestion-only" id="toc-step-5-check-for-an-interaction-subquestion-only" class="nav-link" data-scroll-target="#step-5-check-for-an-interaction-subquestion-only"><span class="header-section-number">1.6</span> Step 5: Check for an interaction (subquestion only)</a></li>
   <li><a href="#step-6-assess-model-fit" id="toc-step-6-assess-model-fit" class="nav-link" data-scroll-target="#step-6-assess-model-fit"><span class="header-section-number">1.7</span> Step 6: Assess model fit</a></li>
   <li><a href="#create-a-forest-plot-of-your-coefficient-estimates" id="toc-create-a-forest-plot-of-your-coefficient-estimates" class="nav-link" data-scroll-target="#create-a-forest-plot-of-your-coefficient-estimates"><span class="header-section-number">1.8</span> Create a forest plot of your coefficient estimates</a></li>
   </ul></li>
@@ -4114,6 +4114,19 @@ vertical-align: -.125em;
 </header>
 
 
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Explain your work
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Write a sentence or two with each code chunk explaining what you are doing and why. Someone else reading your lab (or you, a few weeks from now when you build your poster!) should be able to follow your steps without reading the code.</p>
+</div>
+</div>
 <section id="lab-activities" class="level2" data-number="1">
 <h2 data-number="1" class="anchored" data-anchor-id="lab-activities"><span class="header-section-number">1</span> Lab activities</h2>
 <p>Before starting this lab, you should go back to Lab 2, save a new <code>.rda</code> file that contains all the new variables from that Lab. Then you can load it here!</p>
@@ -4210,8 +4223,8 @@ vertical-align: -.125em;
 </div>
 </div>
 </section>
-<section id="step-5-check-for-interactions" class="level3" data-number="1.6">
-<h3 data-number="1.6" class="anchored" data-anchor-id="step-5-check-for-interactions"><span class="header-section-number">1.6</span> Step 5: Check for interactions</h3>
+<section id="step-5-check-for-an-interaction-subquestion-only" class="level3" data-number="1.6">
+<h3 data-number="1.6" class="anchored" data-anchor-id="step-5-check-for-an-interaction-subquestion-only"><span class="header-section-number">1.6</span> Step 5: Check for an interaction (subquestion only)</h3>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -4223,8 +4236,9 @@ vertical-align: -.125em;
 </div>
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li>Using <code>add1()</code>, determine what interactions you will include in your preliminary final model.</li>
-<li>Run the preliminary final model that includes the main effects and interactions.</li>
+<li>Test the interaction between your main variable and your subquestion variable using an F-test (<code>add1()</code> or <code>anova()</code>). Report the F-statistic and p-value.</li>
+<li>If the interaction is significant, add it to your preliminary final model. If it is not, keep the main effects model. Explain your decision in a sentence.</li>
+<li>Run the preliminary final model.</li>
 </ol>
 </div>
 </div>

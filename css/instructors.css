@@ -1,0 +1,133 @@
+/* Styles for instructors.qmd: instructor profile card */
+
+/* ---- BSTA 512 color palette (same as sandstone_NW.scss) ---- */
+:root {
+  --blue3:      #213c96;
+  --blue2:      #4FADF3;
+  --orange:     #FF8021;
+  --pink:       #F14124;
+  --yellow:     #A7EA52;
+  --green:      #34AC8B;
+  --slate-grey: #6C757D;
+  --ivory:      #F2EFEA;
+}
+
+/* Gradient frame: the outer div is the gradient, the inner div is the white box */
+.profile-frame {
+  padding: 6px;
+  border-radius: 20px;
+  background: linear-gradient(120deg, var(--blue3), var(--blue2) 45%, var(--green) 75%, var(--yellow));
+  margin: 1rem 0 2rem 0;
+}
+.profile-card {
+  background-color: white;
+  border-radius: 15px;
+  padding: 2rem 2.25rem;
+}
+.profile-card .grid { align-items: start; }
+
+.profile-name {
+  color: var(--blue3);
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+/* Colored outline pills for quick facts */
+.chip {
+  display: inline-block;
+  border: 2px solid var(--chip);
+  border-radius: 999px;
+  padding: 0.2em 0.85em;
+  margin: 0 0.4rem 0.5rem 0;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+.chip .bi { color: var(--chip); margin-right: 0.35rem; }
+.chip-orange { --chip: var(--orange); }
+.chip-blue   { --chip: var(--blue2); }
+.chip-green  { --chip: var(--green); }
+.chip-pink   { --chip: var(--pink); }
+
+.profile-photo img { border-radius: 14px; width: 100%; max-width: 260px; }
+.profile-photo figure, .profile-photo p { margin: 0; }
+
+/* Teaching statement as a pull-quote */
+.profile-quote {
+  position: relative;
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.5rem 1.25rem 3.75rem;
+  background-color: var(--ivory);
+  border-radius: 12px;
+  font-size: 1.05rem;
+}
+.profile-quote::before {
+  content: "\201C";
+  position: absolute;
+  left: 0.9rem;
+  top: -0.4rem;
+  font-size: 4.5rem;
+  color: var(--pink);
+  font-family: Georgia, serif;
+}
+.profile-quote p:last-child { margin-bottom: 0; }
+
+@media (max-width: 576px) {
+  .profile-card { padding: 1.25rem; }
+  .profile-name { font-size: 1.6rem; }
+  .profile-quote { padding: 2.75rem 1.1rem 1.1rem 1.1rem; }
+  .profile-quote::before { top: -0.6rem; left: 0.8rem; }
+  .chip { white-space: normal; }
+}
+
+/* ---- Box titles (headings that live inside the boxes) ---- */
+h2.box-title { color: var(--blue3); font-size: 1.6rem; font-weight: 700; border-bottom: none; margin-top: 0; margin-bottom: 1rem; }
+h2.box-title .bi { margin-right: 0.6rem; color: var(--orange); }
+
+/* ---- Teaching Assistants: ivory box with a white table ---- */
+.help-box {
+  background-color: var(--ivory);
+  border-radius: 16px;
+  padding: 1.75rem 2rem;
+  margin: 1rem 0 2rem 0;
+}
+.ta-table table {
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0;
+}
+.ta-table thead th { background-color: var(--col); color: white; border: none; font-weight: 700; padding: 0.7rem 1rem; }
+.ta-table td { border: none; padding: 0.6rem 1rem; background-color: var(--tint); }
+
+/* Each column gets its own color: solid header, one light tint for all cells below */
+.ta-table th:nth-child(1), .ta-table td:nth-child(1) { --col: var(--blue2);  --tint: rgba(79, 173, 243, 0.08); }
+.ta-table th:nth-child(2), .ta-table td:nth-child(2) { --col: var(--orange); --tint: rgba(255, 128, 33, 0.07); }
+.ta-table th:nth-child(3), .ta-table td:nth-child(3) { --col: var(--green);  --tint: rgba(52, 172, 139, 0.07); }
+.ta-table th:nth-child(4), .ta-table td:nth-child(4) { --col: var(--pink);   --tint: rgba(241, 65, 36, 0.06);  }
+
+/* ---- Scope of practice: gradient frame (matches the instructor card) ---- */
+.scope-box {
+  border: 6px solid transparent;
+  border-radius: 20px;
+  background: linear-gradient(white, white) padding-box,
+              linear-gradient(120deg, var(--blue3), var(--blue2) 45%, var(--green) 75%, var(--yellow)) border-box;
+  padding: 1.75rem 2rem;
+  margin: 1rem 0 2rem 0;
+}
+
+/* Paired rows: green "do" next to pink "do not do" */
+.scope-table table { border-collapse: separate; border-spacing: 0 0.5rem; border: none; margin: 0; }
+.scope-table thead th { border: none; font-weight: 700; padding: 0.25rem 1rem; }
+.scope-table thead th:first-child { color: var(--green); }
+.scope-table thead th:last-child  { color: var(--pink); }
+.scope-table td { border: none; padding: 0.65rem 1rem; width: 50%; }
+.scope-table td:first-child { background-color: rgba(52, 172, 139, 0.12); border-radius: 10px 0 0 10px; border-left: 5px solid var(--green); }
+.scope-table td:last-child  { background-color: rgba(241, 65, 36, 0.08); border-radius: 0 10px 10px 0; border-right: 5px solid var(--pink); }
+
+@media (max-width: 576px) {
+  .help-box, .scope-box { padding: 1.25rem; }
+  .ta-table { overflow-x: auto; }
+}
