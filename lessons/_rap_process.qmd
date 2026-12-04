@@ -1,0 +1,79 @@
+<!-- Regression analysis process diagram. Shared by all lessons: edit here, not in each lesson.
+     Use in a slide with:   {{< include ../_rap_process.qmd >}}
+     To highlight the step a lesson focuses on, wrap the include in a div:
+       ::: {.rap-focus-fit}       (or rap-focus-select, rap-focus-eval, rap-focus-use)
+       {{< include ../_rap_process.qmd >}}
+       :::
+-->
+
+::::::::: rap
+::: rap-loop
+[Model doesn't fit? Go back and revise]{.rap-loop-label}
+:::
+
+:::::: rap-row
+::: {.RAP1 .rap-step .rap-select}
+::: RAP1-title
+1 · Model Selection
+:::
+
+::: RAP1-cont
+-   Building a model
+-   Selecting variables
+-   Prediction vs interpretation
+-   Comparing potential models
+:::
+:::
+
+::: rap-arrow
+:::
+
+::: {.RAP2 .rap-step .rap-fit}
+::: RAP2-title
+2 · Model Fitting
+:::
+
+::: RAP2-cont
+-   Find best fit line
+-   Using OLS in this class
+-   Parameter estimation
+-   Categorical covariates
+-   Interactions
+:::
+:::
+
+::: rap-arrow
+:::
+
+::: {.RAP3 .rap-step .rap-eval}
+::: RAP3-title
+3 · Model Evaluation
+:::
+
+::: RAP3-cont
+-   Evaluation of model fit
+-   Testing model assumptions
+-   Residuals
+-   Transformations
+-   Influential points
+-   Multicollinearity
+:::
+:::
+::::::
+
+::: rap-down
+:::
+
+::: {.RAP4 .rap-step .rap-use}
+::: RAP4-title
+4 · Model Use (Inference)
+:::
+
+::: {.RAP4-cont .rap-use-cont}
+-   Inference for coefficients
+-   Hypothesis testing for coefficients
+-   Inference for expected $Y$ given $X$
+-   Prediction of new $Y$ given $X$
+:::
+:::
+:::::::::
