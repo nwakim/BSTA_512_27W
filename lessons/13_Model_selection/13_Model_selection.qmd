@@ -26,47 +26,51 @@ execute:
 #| message: false
 #| warning: false
 
-library(tidyverse)
-library(janitor)
-library(knitr)
-library(broom)
-library(rstatix)
-library(gt)
-library(readxl)
-#----------
-# new packages
-# install.packages("describedata")
-library(describedata) # gladder()
-library(gridExtra)   # grid.arrange()
-library(ggfortify)  # autoplot(model)
-# New Day 6
-library(gtsummary)
-library(here)
+pacman::p_load(
+  tidyverse,
+  janitor,
+  knitr,
+  broom,
+  rstatix,
+  gt,
+  readxl,
+  #----------
+  # new packages
+  # install.packages("describedata")
+  describedata, # gladder()
+  gridExtra, # grid.arrange()
+  ggfortify, # autoplot(model)
+  # New Day 6
+  gtsummary,
+  here,
+  # New Day 7
+  plotly, # for plot_ly() command
+  GGally, # for ggpairs() command
+  ggiraphExtra, # for ggPredict() command
+  rio
+)
 
-# New Day 7
-library(plotly) # for plot_ly() command
-library(GGally) # for ggpairs() command 
-library(ggiraphExtra)   # for ggPredict() command
+gapm <- import(here("data", "gapminder2022.RData")) |>
 
-load(here("data", "gapminder2022.RData"))
-gapm = gapm %>%
+  clean_names()
+gapm <- gapm |>
   mutate(fs_order = case_when(freedom_status == "F" ~ 3,
                                 freedom_status == "PF" ~ 2,
                                 freedom_status == "NF" ~ 1), 
-         freedom_status = fct_relevel(freedom_status, "NF", "PF", "F")) %>%
+         freedom_status = fct_relevel(freedom_status, "NF", "PF", "F")) |>
   mutate(income_level_4 = fct_relevel(income_level_4, 
                                       "Low income", 
                                       "Lower middle income",
                                       "Upper middle income",
-                                      "High income")) %>%
+                                      "High income")) |>
   mutate(income_level_2 = case_when(income_level_4 %in% c("Low income", "Lower middle income") ~ "Lower income",
-                                      income_level_4 %in% c("Upper middle income", "High income") ~ "Higher income")) %>%
-  mutate(income_level_2 = fct_relevel(income_level_2, "Lower income", "Higher income")) %>%
+                                      income_level_4 %in% c("Upper middle income", "High income") ~ "Higher income")) |>
+  mutate(income_level_2 = fct_relevel(income_level_2, "Lower income", "Higher income")) |>
   mutate(CP_c = cell_phones_100 - mean(cell_phones_100, na.rm=T))
 
-mlr1 <- gapm %>% lm(formula = life_exp ~ cell_phones_100 + vax_rate)
+mlr1 <- gapm |> lm(formula = life_exp ~ cell_phones_100 + vax_rate)
 
-gapm2 = gapm %>% select(cell_phones_100, life_exp, vax_rate, freedom_status, income_level_4, basic_sani)
+gapm2 <- gapm |> select(cell_phones_100, life_exp, vax_rate, freedom_status, income_level_4, basic_sani)
 ```
 
 # Learning Objectives
@@ -614,13 +618,13 @@ Prediction
 ```{r}
 #| echo: true
 
-library(olsrr)
-model1 = gapm %>% lm(formula = life_exp ~ cell_phones_100)
-model2 = gapm %>% lm(formula = life_exp ~ cell_phones_100 + vax_rate)
-model3 = gapm %>% 
+pacman::p_load(olsrr)
+model1 <- gapm |> lm(formula = life_exp ~ cell_phones_100)
+model2 <- gapm |> lm(formula = life_exp ~ cell_phones_100 + vax_rate)
+model3 <- gapm |> 
   lm(formula = life_exp ~ cell_phones_100 + vax_rate + freedom_status + income_level_4)
 
-fit_stats = data.frame(Model = c("Model 1: CP only", "Model 2: CP + VR", "Model 3: CP + VR + FS + IL"), 
+fit_stats <- data.frame(Model = c("Model 1: CP only", "Model 2: CP + VR", "Model 3: CP + VR + FS + IL"), 
                        adj_R_2 = c(summary(model1)$adj.r.squared, summary(model2)$adj.r.squared, 
                                    summary(model3)$adj.r.squared), 
                        Cp = c(ols_mallows_cp(model1, model3), ols_mallows_cp(model2, model3), 
@@ -628,8 +632,8 @@ fit_stats = data.frame(Model = c("Model 1: CP only", "Model 2: CP + VR", "Model 
                        AIC = c(AIC(model1), AIC(model2), AIC(model3)), 
                        BIC = c(BIC(model1), BIC(model2), BIC(model3)))
 
-colnames(fit_stats) = c("Model", "Adj. R-squared", "Mallow's Cp", "AIC", "BIC")
+colnames(fit_stats) <- c("Model", "Adj. R-squared", "Mallow's Cp", "AIC", "BIC")
 
-fit_stats %>% gt() %>% tab_options(table.font.size = 40) %>% fmt_number(decimals = 3)
+fit_stats |> gt() |> tab_options(table.font.size = 40) |> fmt_number(decimals = 3)
 ```
 

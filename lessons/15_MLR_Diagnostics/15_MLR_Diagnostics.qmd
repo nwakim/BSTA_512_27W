@@ -26,43 +26,48 @@ execute:
 #| message: false
 #| warning: false
 
-library(tidyverse)
-library(here)
-library(janitor)
-library(knitr)
-library(broom)
-library(rstatix)
-library(gt)
-library(readxl)
-library(describedata) # gladder()
-library(gridExtra)   # grid.arrange()
-library(ggfortify)  # autoplot(model)
-# New Day 6
-library(gtsummary)
-library(plotly) # for plot_ly() command
-library(GGally) # for ggpairs() command 
-library(ggiraphExtra)   # for ggPredict() command
+pacman::p_load(
+  tidyverse,
+  here,
+  janitor,
+  knitr,
+  broom,
+  rstatix,
+  gt,
+  readxl,
+  describedata, # gladder()
+  gridExtra, # grid.arrange()
+  ggfortify, # autoplot(model)
+  # New Day 6
+  gtsummary,
+  plotly, # for plot_ly() command
+  GGally, # for ggpairs() command
+  ggiraphExtra, # for ggPredict() command
+  rio
+)
 
-load(here("data", "gapminder2022.RData"))
-gapm = gapm %>%
+gapm <- import(here("data", "gapminder2022.RData")) |>
+
+  clean_names()
+gapm <- gapm |>
   mutate(fs_order = case_when(freedom_status == "F" ~ 3,
                                 freedom_status == "PF" ~ 2,
                                 freedom_status == "NF" ~ 1), 
-         freedom_status = fct_relevel(freedom_status, "NF", "PF", "F")) %>%
+         freedom_status = fct_relevel(freedom_status, "NF", "PF", "F")) |>
   mutate(income_level_4 = fct_relevel(income_level_4, 
                                       "Low income", 
                                       "Lower middle income",
                                       "Upper middle income",
-                                      "High income")) %>%
+                                      "High income")) |>
   mutate(income_level_2 = case_when(income_level_4 %in% c("Low income", "Lower middle income") ~ "Lower income",
-                                      income_level_4 %in% c("Upper middle income", "High income") ~ "Higher income")) %>%
-  mutate(income_level_2 = fct_relevel(income_level_2, "Lower income", "Higher income")) %>%
-  mutate(CP_c = cell_phones_100 - mean(cell_phones_100, na.rm=T)) %>%
+                                      income_level_4 %in% c("Upper middle income", "High income") ~ "Higher income")) |>
+  mutate(income_level_2 = fct_relevel(income_level_2, "Lower income", "Higher income")) |>
+  mutate(CP_c = cell_phones_100 - mean(cell_phones_100, na.rm=T)) |>
   mutate(co2_emissions = co2_emissions/1000/1000)
 
-mlr1 <- gapm %>% lm(formula = life_exp ~ cell_phones_100 + vax_rate)
+mlr1 <- gapm |> lm(formula = life_exp ~ cell_phones_100 + vax_rate)
 
-gapm2 = gapm %>% select(cell_phones_100, life_exp, vax_rate, freedom_status, income_level_4, basic_sani,  co2_emissions, happiness_score)
+gapm2 <- gapm |> select(cell_phones_100, life_exp, vax_rate, freedom_status, income_level_4, basic_sani,  co2_emissions, happiness_score)
 load(here("./lessons/15_MLR_Diagnostics/final_mod.rda"))
 
 theme_set(theme_bw(base_size = 22))
@@ -193,8 +198,8 @@ tbl_regression(
     income_level_4 ~ "Income level",
     vax_rate ~ "Vaccination rate (%)",
     happiness_score ~ "Happiness score"
-    )) %>% 
-  as_gt() %>% 
+    )) |> 
+  as_gt() |> 
   tab_options(table.font.size = 24) 
 ```
 :::
@@ -223,8 +228,8 @@ tbl_regression(
     -   cook's distance (`.cooksd`), $\widehat{Y}_i$ (`.fitted`), leverage (`.hat`), residuals (`.resid`), std residuals (`.std.resid`)
 
 ```{r}
-aug = augment(final_model)
-head(aug) %>% relocate(.fitted, .resid, .std.resid, .hat, .cooksd, .after = life_exp)
+aug <- augment(final_model)
+head(aug) |> relocate(.fitted, .resid, .std.resid, .hat, .cooksd, .after = life_exp)
 ```
 
 [RDocumentation on the `augment()` function.](https://www.rdocumentation.org/packages/broom/versions/1.0.4/topics/augment.lm)
@@ -269,7 +274,7 @@ head(aug) %>% relocate(.fitted, .resid, .std.resid, .hat, .cooksd, .after = life
 #| fig-height: 9
 #| fig-align: center
 
-library(ggfortify)
+pacman::p_load(ggfortify)
 autoplot(final_model) + theme(text=element_text(size=20))
 ```
 
@@ -283,7 +288,7 @@ autoplot(final_model) + theme(text=element_text(size=20))
 #| fig-height: 9
 #| fig-align: center
 
-library(ggfortify)
+pacman::p_load(ggfortify)
 autoplot(final_model) + theme(text=element_text(size=20))
 ```
 :::
@@ -384,13 +389,13 @@ ggplot(data = aug) +
 ```{r}
 #| echo: false
 
-aug = aug %>%
-  mutate(territory = gapm$territory) %>% relocate(territory)
+aug <- aug |>
+  mutate(territory = gapm$territory) |> relocate(territory)
 ```
 
 ```{r}
-aug %>% relocate(.std.resid, .after = territory) %>%
-  filter(abs(.std.resid) > 3) %>% arrange(desc(abs(.std.resid)))
+aug |> relocate(.std.resid, .after = territory) |>
+  filter(abs(.std.resid) > 3) |> arrange(desc(abs(.std.resid)))
 ```
 
 ## Leverage $h_i$
@@ -406,8 +411,8 @@ aug %>% relocate(.std.resid, .after = territory) %>%
     -   **Works for MLR:** $h_i > 3p/n$ where $p$ = number of regression coefficients
 
 ```{r}
-aug = aug %>% relocate(.hat, .after = cell_phones_100)
-aug %>% arrange(desc(.hat)) %>% head(5)
+aug <- aug |> relocate(.hat, .after = cell_phones_100)
+aug |> arrange(desc(.hat)) |> head(5)
 ```
 
 ## Countries with high leverage ($h_i > 3p/n$)
@@ -419,13 +424,13 @@ aug %>% arrange(desc(.hat)) %>% head(5)
 
 # names(gapm)
 # names(aug)
-gapm = gapm %>% mutate(.rownames = 1:n() %>% as.character())
+gapm <- gapm |> mutate(.rownames = 1:n() |> as.character())
 ```
 
 ```{r}
-n = nrow(gapm2); p = length(final_model$coefficients) - 1
-aug %>% 
-  filter(.hat > 3*p/n) %>%
+n <- nrow(gapm2); p <- length(final_model$coefficients) - 1
+aug |> 
+  filter(.hat > 3*p/n) |>
   arrange(desc(.hat))
 ```
 
@@ -467,8 +472,8 @@ and $r_i$ is the studentized residual
 -   No countries with high Cook's distance
 
 ```{r}
-aug = aug %>% relocate(.cooksd, .after = territory)
-aug %>% arrange(desc(.cooksd)) %>% filter(.cooksd > 1)
+aug <- aug |> relocate(.cooksd, .after = territory)
+aug |> arrange(desc(.cooksd)) |> filter(.cooksd > 1)
 ```
 
 ## Plotting Cook's Distance
@@ -660,7 +665,7 @@ $R_k^2$ is the $R^2$-value obtained by regressing the $k^{th}$ covariate/predict
 -   Naive way to calculate this in R:
 
 ```{r}
-library(rms)
+pacman::p_load(rms)
 rms::vif(final_model)
 ```
 
@@ -683,7 +688,7 @@ rms::vif(final_model)
     -   If continuous covariate, $GVIF^{1/(2\cdot df)} = \sqrt{GVIF}$
 
 ```{r}
-library(car)
+pacman::p_load(car)
 car::vif(final_model)
 ```
 

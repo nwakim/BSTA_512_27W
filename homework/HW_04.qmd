@@ -16,18 +16,21 @@ format:
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE, fig.height = 4, fig.width = 6, fig.align = "center")
 
-library(tidyverse)
-library(rstatix)
-library(broom)
-library(gt)
-library(janitor)
-library(readxl)
-library(gridExtra)
-library(ggfortify)  # autoplot(model)
-library(gtsummary)
-library(describedata) # gladder()
-library(haven)
-library(here)
+pacman::p_load(
+  tidyverse,
+  rstatix,
+  broom,
+  gt,
+  janitor,
+  readxl,
+  gridExtra,
+  ggfortify, # autoplot(model)
+  gtsummary,
+  describedata, # gladder()
+  haven,
+  here,
+  rio
+)
 ```
 
 
@@ -80,7 +83,7 @@ The dataset that you will work with is called `completedata.sas7bdat`. The two v
 For our homework purposes we will assume each variable is continuous.
 
 ```{r}
-dep_df = read_sas(here("./data/completedata.sas7bdat"))
+dep_df <- import(here("data", "completedata.sas7bdat"))
 ```
 
 #### Part a
@@ -135,7 +138,7 @@ The dataset that you will work with is called `completedata.sas7bdat`. The two v
 For our homework purposes we will assume each variable is continuous.
 
 ```{r}
-dep_df = read_sas(here("./data/completedata.sas7bdat"))
+dep_df <- import(here("data", "completedata.sas7bdat"))
 ```
 
 #### Part a
@@ -179,7 +182,7 @@ This question was adapted from [this textbook](https://catalog.lib.uchicago.edu/
 
 ```{r}
 #| echo: false
-protein <- read_excel("./data/CH12Q03.xls") # change this to the appropriate file location
+protein <- import(here("data", "CH12Q03.xls")) # change this to the appropriate file location
 ```
 
 #### Part a
@@ -208,7 +211,7 @@ An experiment was conducted regarding a quantitative analysis of factors found i
 ```{r}
 #| echo: false
 
-HDL_factors <- read_excel(here("./data/CH09Q05.xls")) # change this to the appropriate file location
+HDL_factors <- import(here("data", "CH09Q05.xls")) # change this to the appropriate file location
 ```
 
 #### Part a {#sec-Q3-Part-a}

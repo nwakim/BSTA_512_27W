@@ -26,43 +26,48 @@ execute:
 #| message: false
 #| warning: false
 
-library(tidyverse)
-library(here)
-library(janitor)
-library(knitr)
-library(broom)
-library(rstatix)
-library(gt)
-library(readxl)
-library(describedata) # gladder()
-library(gridExtra)   # grid.arrange()
-library(ggfortify)  # autoplot(model)
-# New Day 6
-library(gtsummary)
-library(plotly) # for plot_ly() command
-library(GGally) # for ggpairs() command 
-library(ggiraphExtra)   # for ggPredict() command
+pacman::p_load(
+  tidyverse,
+  here,
+  janitor,
+  knitr,
+  broom,
+  rstatix,
+  gt,
+  readxl,
+  describedata, # gladder()
+  gridExtra, # grid.arrange()
+  ggfortify, # autoplot(model)
+  # New Day 6
+  gtsummary,
+  plotly, # for plot_ly() command
+  GGally, # for ggpairs() command
+  ggiraphExtra, # for ggPredict() command
+  rio
+)
 
-load(here("data", "gapminder2022.RData"))
-gapm = gapm %>%
+gapm <- import(here("data", "gapminder2022.RData")) |>
+
+  clean_names()
+gapm <- gapm |>
   mutate(fs_order = case_when(freedom_status == "F" ~ 3,
                                 freedom_status == "PF" ~ 2,
                                 freedom_status == "NF" ~ 1), 
-         freedom_status = fct_relevel(freedom_status, "NF", "PF", "F")) %>%
+         freedom_status = fct_relevel(freedom_status, "NF", "PF", "F")) |>
   mutate(income_level_4 = fct_relevel(income_level_4, 
                                       "Low income", 
                                       "Lower middle income",
                                       "Upper middle income",
-                                      "High income")) %>%
+                                      "High income")) |>
   mutate(income_level_2 = case_when(income_level_4 %in% c("Low income", "Lower middle income") ~ "Lower income",
-                                      income_level_4 %in% c("Upper middle income", "High income") ~ "Higher income")) %>%
-  mutate(income_level_2 = fct_relevel(income_level_2, "Lower income", "Higher income")) %>%
-  mutate(CP_c = cell_phones_100 - mean(cell_phones_100, na.rm=T)) %>%
+                                      income_level_4 %in% c("Upper middle income", "High income") ~ "Higher income")) |>
+  mutate(income_level_2 = fct_relevel(income_level_2, "Lower income", "Higher income")) |>
+  mutate(CP_c = cell_phones_100 - mean(cell_phones_100, na.rm=T)) |>
   mutate(co2_emissions = co2_emissions/1000/1000)
 
-mlr1 <- gapm %>% lm(formula = life_exp ~ cell_phones_100 + vax_rate)
+mlr1 <- gapm |> lm(formula = life_exp ~ cell_phones_100 + vax_rate)
 
-gapm2 = gapm %>% select(cell_phones_100, life_exp, vax_rate, freedom_status, income_level_4, basic_sani,  co2_emissions, happiness_score)
+gapm2 <- gapm |> select(cell_phones_100, life_exp, vax_rate, freedom_status, income_level_4, basic_sani,  co2_emissions, happiness_score)
 ```
 
 # Learning Objectives
@@ -346,7 +351,7 @@ A few things we can do:
 ```{r}
 #| echo: true
 #| output: false
-library(skimr)
+pacman::p_load(skimr)
 skim(gapm)
 ```
 
@@ -371,7 +376,7 @@ skim(gapm)
 ```{r}
 #| echo: true
 #| output: false
-library(skimr)
+pacman::p_load(skimr)
 skim(gapm2)
 ```
 
@@ -389,7 +394,7 @@ skim(gapm2)
 ```{r}
 #| echo: true
 #| size: small 
-skim(gapm2) %>% yank("factor")
+skim(gapm2) |> yank("factor")
 ```
 :::
 :::
@@ -401,7 +406,7 @@ skim(gapm2) %>% yank("factor")
 #| size: small 
 #| skimr_digits: 2
 
-skim(gapm2) %>% yank("numeric")
+skim(gapm2) |> yank("numeric")
 ```
 
 ## Poll Everywhere Question 1
@@ -429,7 +434,7 @@ skim(gapm2) %>% yank("numeric")
 ```{r}
 #| echo: true
 
-library(Hmisc)
+pacman::p_load(Hmisc)
 hist.data.frame(gapm2)
 ```
 
@@ -456,7 +461,7 @@ hist.data.frame(gapm2)
 #| fig-align: center
 #| echo: true
 
-gapm2 %>% ggpairs() # gapm2 is a new dataset with some variables selected
+gapm2 |> ggpairs() # gapm2 is a new dataset with some variables selected
 ```
 
 ## Step 1: Simple linear regressions / analysis
@@ -491,7 +496,7 @@ gapm2 %>% ggpairs() # gapm2 is a new dataset with some variables selected
 #| echo: true
 #| eval: false
 
-model_CP = gapm2 %>% lm(formula = life_exp ~ cell_phones_100)
+model_CP <- gapm2 |> lm(formula = life_exp ~ cell_phones_100)
 ```
 
  
@@ -503,7 +508,7 @@ model_CP = gapm2 %>% lm(formula = life_exp ~ cell_phones_100)
 #| fig-width: 11
 #| echo: false
 
-gapm_slr_plot = gapm %>%
+gapm_slr_plot <- gapm |>
   ggplot(aes(x = cell_phones_100,
              y = life_exp)) +
   geom_point(size = 4) +
@@ -521,8 +526,8 @@ gapm_slr_plot
 
 ::: {.column width="55%"}
 ```{r}
-model_CP = gapm2 %>% lm(formula = life_exp ~ cell_phones_100)
-tidy(model_CP) %>% gt() %>% tab_options(table.font.size = 40) %>%
+model_CP <- gapm2 |> lm(formula = life_exp ~ cell_phones_100)
+tidy(model_CP) |> gt() |> tab_options(table.font.size = 40) |>
   fmt_number(decimals = 2)
 ```
 :::
@@ -537,7 +542,7 @@ tidy(model_CP) %>% gt() %>% tab_options(table.font.size = 40) %>%
 ```{r}
 #| echo: true
 
-model_FS = gapm2 %>% lm(formula = life_exp ~ freedom_status)
+model_FS <- gapm2 |> lm(formula = life_exp ~ freedom_status)
 ```
 
 ::: columns
@@ -562,8 +567,8 @@ ggplot(gapm, aes(x = freedom_status, y = life_exp)) +
 ```{r}
 #| echo: true
 
-anova(model_FS) %>% tidy() %>% gt() %>%
-   tab_options(table.font.size = 40) %>%
+anova(model_FS) |> tidy() |> gt() |>
+   tab_options(table.font.size = 40) |>
    fmt_number(decimals = 2)
 
 ```
@@ -591,7 +596,7 @@ anova(model_FS) %>% tidy() %>% gt() %>%
 ```{r}
 #| echo: true
 
-intercept_model = gapm2 %>% lm(formula = life_exp ~ 1)
+intercept_model <- gapm2 |> lm(formula = life_exp ~ 1)
 add1(intercept_model, 
      scope = ~ cell_phones_100 + freedom_status + income_level_4 + basic_sani + 
        vax_rate + co2_emissions + happiness_score, 
@@ -639,7 +644,7 @@ add1(intercept_model,
 #| echo: true
 #| output-location: column
 
-init_model = gapm2 %>% 
+init_model <- gapm2 |> 
   lm(formula = 
        life_exp ~ cell_phones_100 + 
        freedom_status + 
@@ -658,8 +663,8 @@ tbl_regression(
     vax_rate ~ "Vaccination rate (%)",
     co2_emissions ~ "CO2 emissions",
     happiness_score ~ "Happiness score"
-    )) %>% 
-  as_gt() %>% tab_options(table.font.size = 26) 
+    )) |> 
+  as_gt() |> tab_options(table.font.size = 26) 
 ```
 
 
@@ -805,10 +810,10 @@ $$
 #| code-fold: true
 #| code-summary: "Display the ANOVA table with F-statistic and p-value"
 
-model_full = init_model
-model_red = gapm2 %>% lm(formula = life_exp ~ cell_phones_100 + basic_sani + vax_rate + co2_emissions + happiness_score + income_level_4)
-anova(model_full, model_red) %>% tidy() %>% 
-  gt() %>% tab_options(table.font.size = 35) %>% fmt_number(decimals = 3)
+model_full <- init_model
+model_red <- gapm2 |> lm(formula = life_exp ~ cell_phones_100 + basic_sani + vax_rate + co2_emissions + happiness_score + income_level_4)
+anova(model_full, model_red) |> tidy() |> 
+  gt() |> tab_options(table.font.size = 35) |> fmt_number(decimals = 3)
 ```
 
 ```{r}
@@ -817,10 +822,10 @@ anova(model_full, model_red) %>% tidy() %>%
 #| code-summary: "Display the CP coefficient for both models"
 #| include: false
 
-tidy(model_full) %>% 
-  gt() %>% tab_options(table.font.size = 35) %>% fmt_number(decimals = 3)
-tidy(model_red) %>% 
-  gt() %>% tab_options(table.font.size = 35) %>% fmt_number(decimals = 3)
+tidy(model_full) |> 
+  gt() |> tab_options(table.font.size = 35) |> fmt_number(decimals = 3)
+tidy(model_red) |> 
+  gt() |> tab_options(table.font.size = 35) |> fmt_number(decimals = 3)
 ```
 
 -   $\widehat\beta_{CP, full} = `r round(tidy(model_full)[2,2], 4)`$, $\widehat\beta_{CP, red} = `r round(tidy(model_red)[2,2], 4)`$
@@ -840,11 +845,11 @@ $$
 #| code-fold: true
 #| code-summary: "Display the ANOVA table with F-statistic and p-value"
 
-model_full = init_model
-model_red = gapm2 %>% lm(formula = life_exp ~ cell_phones_100 + freedom_status + income_level_4 +
+model_full <- init_model
+model_red <- gapm2 |> lm(formula = life_exp ~ cell_phones_100 + freedom_status + income_level_4 +
                  basic_sani + co2_emissions + happiness_score)
-anova(model_full, model_red) %>% tidy() %>% 
-  gt() %>% tab_options(table.font.size = 35) %>% fmt_number(decimals = 3)
+anova(model_full, model_red) |> tidy() |> 
+  gt() |> tab_options(table.font.size = 35) |> fmt_number(decimals = 3)
 ```
 
 ```{r}
@@ -853,10 +858,10 @@ anova(model_full, model_red) %>% tidy() %>%
 #| code-summary: "Display the CP coefficient for both models"
 #| include: false
 
-tidy(model_full) %>% 
-  gt() %>% tab_options(table.font.size = 35) %>% fmt_number(decimals = 3)
-tidy(model_red) %>% 
-  gt() %>% tab_options(table.font.size = 35) %>% fmt_number(decimals = 3)
+tidy(model_full) |> 
+  gt() |> tab_options(table.font.size = 35) |> fmt_number(decimals = 3)
+tidy(model_red) |> 
+  gt() |> tab_options(table.font.size = 35) |> fmt_number(decimals = 3)
 ```
 
 -   $\widehat\beta_{CP, full} = `r round(tidy(model_full)[2,2], 4)`$, $\widehat\beta_{CP, red} = `r round(tidy(model_red)[2,2], 4)`$
@@ -876,11 +881,11 @@ $$
 #| code-fold: true
 #| code-summary: "Display the ANOVA table with F-statistic and p-value"
 
-model_full = init_model
-model_red = gapm2 %>% lm(formula = life_exp ~ cell_phones_100 + freedom_status + income_level_4 +
+model_full <- init_model
+model_red <- gapm2 |> lm(formula = life_exp ~ cell_phones_100 + freedom_status + income_level_4 +
                  basic_sani + vax_rate + happiness_score)
-anova(model_full, model_red) %>% tidy() %>% 
-  gt() %>% tab_options(table.font.size = 35) %>% fmt_number(decimals = 3)
+anova(model_full, model_red) |> tidy() |> 
+  gt() |> tab_options(table.font.size = 35) |> fmt_number(decimals = 3)
 ```
 
 ```{r}
@@ -889,10 +894,10 @@ anova(model_full, model_red) %>% tidy() %>%
 #| code-summary: "Display the CP coefficient for both models"
 #| include: false
 
-tidy(model_full) %>% 
-  gt() %>% tab_options(table.font.size = 35) %>% fmt_number(decimals = 3)
-tidy(model_red) %>% 
-  gt() %>% tab_options(table.font.size = 35) %>% fmt_number(decimals = 3)
+tidy(model_full) |> 
+  gt() |> tab_options(table.font.size = 35) |> fmt_number(decimals = 3)
+tidy(model_red) |> 
+  gt() |> tab_options(table.font.size = 35) |> fmt_number(decimals = 3)
 ```
 
 -   $\widehat\beta_{CP, full} = `r round(tidy(model_full)[2,2], 4)`$, $\widehat\beta_{CP, red} = `r round(tidy(model_red)[2,2], 4)`$
@@ -996,7 +1001,7 @@ $$
 #| fig-height: 6
 #| fig-align: center
 
-library(ggfortify)
+pacman::p_load(ggfortify)
 autoplot(model_full) + theme(text=element_text(size=14))
 ```
 
@@ -1037,8 +1042,8 @@ autoplot(model_full) + theme(text=element_text(size=14))
 #| code-fold: true
 #| code-summary: "We can quickly look at ggpairs() to identify variables"
 
-gapm2 %>% select(where(is.numeric)) %>% 
-  relocate(life_exp, .after = last_col()) %>% ggpairs()
+gapm2 |> select(where(is.numeric)) |> 
+  relocate(life_exp, .after = last_col()) |> ggpairs()
 ```
 
 ## Step 4: Assess scale for continuous variables: Smoothed scatterplots
@@ -1051,15 +1056,15 @@ gapm2 %>% select(where(is.numeric)) %>%
 #| fig-height: 3.5
 #| fig-align: center
 
-HS = ggplot(data = gapm2, aes(y = life_exp, x = happiness_score)) + 
+HS <- ggplot(data = gapm2, aes(y = life_exp, x = happiness_score)) + 
   geom_point() +
   geom_smooth(se=F) + labs(x = "Happiness Score", y = "Life Expectancy (yrs)")
 
-VR = ggplot(data = gapm2, aes(y = life_exp, x = vax_rate)) + 
+VR <- ggplot(data = gapm2, aes(y = life_exp, x = vax_rate)) + 
   geom_point() +
   geom_smooth(se=F) + labs(x = "Vaccination rate (%)", y = "Life Expectancy (yrs)")
 
-BS = ggplot(data = gapm2, aes(y = life_exp, x = basic_sani)) + 
+BS <- ggplot(data = gapm2, aes(y = life_exp, x = basic_sani)) + 
   geom_point() +
   geom_smooth(se=F) + labs(x = "Basic sanitation (%)", y = "Life Expectancy (yrs)")
 
@@ -1162,7 +1167,7 @@ ggplot(gapm2, aes(x = income_level_4, y = life_exp)) +
 #| fig-height: 8
 #| fig-align: center
 
-vline_coordinates= data.frame(Quantile_Name=names(quantile(gapm2$basic_sani)),
+vline_coordinates<- data.frame(Quantile_Name=names(quantile(gapm2$basic_sani)),
                           quantile_values=as.numeric(quantile(gapm2$basic_sani)))
 
 ggplot(data = gapm2, aes(y = life_exp, x = basic_sani)) + 
@@ -1181,10 +1186,10 @@ ggplot(data = gapm2, aes(y = life_exp, x = basic_sani)) +
 #| echo: false
 #| eval: false
 #| 
-vline_coordinates= data.frame(Quantile_Name=names(quantile(gapm2$basic_sani)),
+vline_coordinates<- data.frame(Quantile_Name=names(quantile(gapm2$basic_sani)),
                           quantile_values=as.numeric(quantile(gapm2$basic_sani)))
 
-basic_sani = ggplot(data = gapm2, aes(y = life_exp, x = basic_sani)) +
+basic_sani <- ggplot(data = gapm2, aes(y = life_exp, x = basic_sani)) +
   geom_point(size = 1) +
   #geom_smooth(se=F) +
   labs(x = "Income (GDP per capita)", y = "Life Expectancy (yrs)")  +
@@ -1203,7 +1208,7 @@ grid.arrange(CO2, basic_sani, nrow=1)
 
 ```{r}
 #| echo: true
-gapm2 = gapm2 %>% 
+gapm2 <- gapm2 |> 
   mutate(BS_q = cut(basic_sani,
                     breaks = quantile(basic_sani, probs = seq(0, 1, 0.25), na.rm = TRUE),
                     include.lowest = TRUE))
@@ -1241,7 +1246,7 @@ ggplot(data = gapm2, aes(y = life_exp, x = BS_q)) +
 -   Remember, this is the **main effects model** if we decide to make basic sanitation into quartiles
 
 ```{r}
-main_eff_model = gapm2 %>% lm(formula = life_exp ~ cell_phones_100 + BS_q + freedom_status + income_level_4 + vax_rate + happiness_score)
+main_eff_model <- gapm2 |> lm(formula = life_exp ~ cell_phones_100 + BS_q + freedom_status + income_level_4 + vax_rate + happiness_score)
 ```
 :::
 
@@ -1256,8 +1261,8 @@ tbl_regression(
     income_level_4 ~ "Income level",
     vax_rate ~ "Vaccination rate (%)",
     happiness_score ~ "Happiness score"
-    )) %>% 
-  as_gt() %>% 
+    )) |> 
+  as_gt() |> 
   tab_options(table.font.size = 22) 
 ```
 :::
@@ -1294,13 +1299,13 @@ tbl_regression(
 ```{r}
 #| echo: true
 
-library(mfp)
+pacman::p_load(mfp)
 
-model_fp_BS = mfp(life_exp ~ cell_phones_100 + freedom_status + income_level_4 + 
+model_fp_BS <- mfp(life_exp ~ cell_phones_100 + freedom_status + income_level_4 + 
                      vax_rate + happiness_score + fp(basic_sani, df = 4),
                data = gapm2, family = "gaussian")
 
-model_fp_BS$fptable %>% gt(rownames_to_stub = T) %>% tab_options(table.font.size = 24)
+model_fp_BS$fptable |> gt(rownames_to_stub = T) |> tab_options(table.font.size = 24)
 ```
 
 ## Step 4: Approach 2: Transformation of variable
@@ -1310,7 +1315,7 @@ model_fp_BS$fptable %>% gt(rownames_to_stub = T) %>% tab_options(table.font.size
 ```{r}
 #| echo: false
 
-model_fp_BS$fptable %>% gt(rownames_to_stub = T) %>% tab_options(table.font.size = 24)
+model_fp_BS$fptable |> gt(rownames_to_stub = T) |> tab_options(table.font.size = 24)
 ```
 :::
 
@@ -1404,8 +1409,8 @@ tbl_regression(
     income_level_4 ~ "Income level",
     vax_rate ~ "Vaccination rate (%)",
     happiness_score ~ "Happiness score"
-    )) %>% 
-  as_gt() %>% 
+    )) |> 
+  as_gt() |> 
   tab_options(table.font.size = 24) 
 ```
 :::
@@ -1618,8 +1623,8 @@ LE = & \beta_0 + \beta_1 \text{CP} + \beta_2 I(\text{FS} = \text{PF}) + \beta_3 
 ## Step 6: Assess model fit
 
 ```{r}
-final_model = main_eff_model
-prelim_me_model = model_full
+final_model <- main_eff_model
+prelim_me_model <- model_full
 save(final_model, prelim_me_model, gapm2, 
      file = here("./lessons/15_MLR_Diagnostics/final_mod.rda"))
 ```
@@ -1639,22 +1644,22 @@ save(final_model, prelim_me_model, gapm2,
 ```{r}
 #| echo: true
 
-sum_fm = summary(final_model)
-model_fit_stats = data.frame(Model = "Final model", 
+sum_fm <- summary(final_model)
+model_fit_stats <- data.frame(Model = "Final model", 
                              Adjusted_R_sq = sum_fm$adj.r.squared, 
                              AIC = AIC(final_model), BIC = BIC(final_model))
 
-model_fit_stats %>% gt() %>% 
-  tab_options(table.font.size = 35) %>% fmt_number(decimals = 3)
+model_fit_stats |> gt() |> 
+  tab_options(table.font.size = 35) |> fmt_number(decimals = 3)
 ```
 
 -   Another (maybe faster?) way to do it (`glance()` in `broom` package)
 
 ```{r}
 #| echo: true
-glance(final_model) %>% mutate(Model = "Final model") %>%
-  select(Model, adj.r.squared, AIC, BIC) %>% gt() %>% 
-  tab_options(table.font.size = 35) %>% fmt_number(decimals = 3)
+glance(final_model) |> mutate(Model = "Final model") |>
+  select(Model, adj.r.squared, AIC, BIC) |> gt() |> 
+  tab_options(table.font.size = 35) |> fmt_number(decimals = 3)
 ```
 
 
@@ -1666,13 +1671,13 @@ glance(final_model) %>% mutate(Model = "Final model") %>%
 
 ```{r}
 #| echo: true
-fm_glance = glance(final_model) %>% mutate(Model = "Final model") %>%
+fm_glance <- glance(final_model) |> mutate(Model = "Final model") |>
   select(Model, `Adj R-squared` = adj.r.squared, AIC, BIC) 
-pmem_glance = glance(prelim_me_model) %>% 
-  mutate(Model = "Preliminary main effects model") %>%
+pmem_glance <- glance(prelim_me_model) |> 
+  mutate(Model = "Preliminary main effects model") |>
   select(Model, `Adj R-squared` = adj.r.squared, AIC, BIC) 
-rbind(fm_glance, pmem_glance) %>% gt() %>% 
-  tab_options(table.font.size = 35) %>% fmt_number(decimals = 3)
+rbind(fm_glance, pmem_glance) |> gt() |> 
+  tab_options(table.font.size = 35) |> fmt_number(decimals = 3)
 ```
 
 -   Remember, adjusted $R^2$, AIC, and BIC penalize models for more coefficients

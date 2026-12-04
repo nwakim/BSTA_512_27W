@@ -40,14 +40,17 @@ dev.off <- function(){
 set.seed(1234)
 
 # packages
-library(countdown)
-library(tidyverse)
-library(broom)
-library(scales)
-library(openintro)
-library(jsonlite)
-library(here)
-library(gt)
+pacman::p_load(
+  countdown,
+  tidyverse,
+  broom,
+  scales,
+  openintro,
+  jsonlite,
+  here,
+  gt,
+  rio
+)
 ```
 
 # What we will cover today
@@ -152,9 +155,9 @@ park(drive(start_car(find("keys")),
 **Piped**
 
 ```{r eval = FALSE}
-find("keys") %>%
-  start_car() %>%
-  drive(to = "work") %>%
+find("keys") |>
+  start_car() |>
+  drive(to = "work") |>
   park()
 ```
 :::
@@ -188,7 +191,7 @@ mtcars$transmission <-
 Tidyverse:
 
 ```{r}
-mtcars <- mtcars %>%
+mtcars <- mtcars |>
   mutate(
     transmission = case_when(
       am == 0 ~ "automatic",
@@ -237,7 +240,7 @@ mtcars$gear_char <-
 Tidyverse:
 
 ```{r}
-mtcars <- mtcars %>%
+mtcars <- mtcars |>
   mutate(
     gear_char = case_when(
       gear == 3 ~ "three",
@@ -317,9 +320,9 @@ ggplot(
 
 ```{r out.width = "100%", fig.asp = 0.3, fig.width = 8}
 mtcars$trans_color <- ifelse(mtcars$transmission == "automatic", "green", "blue")
-mtcars_cyl4 = mtcars[mtcars$cyl == 4, ]
-mtcars_cyl6 = mtcars[mtcars$cyl == 6, ]
-mtcars_cyl8 = mtcars[mtcars$cyl == 8, ]
+mtcars_cyl4 <- mtcars[mtcars$cyl == 4, ]
+mtcars_cyl6 <- mtcars[mtcars$cyl == 6, ]
+mtcars_cyl8 <- mtcars[mtcars$cyl == 8, ]
 par(mfrow = c(1, 3), mar = c(2.5, 2.5, 2, 0), mgp = c(1.5, 0.5, 0))
 plot(mpg ~ disp, data = mtcars_cyl4, col = trans_color, main = "Cyl 4")
 plot(mpg ~ disp, data = mtcars_cyl6, col = trans_color, main = "Cyl 6")
@@ -397,7 +400,7 @@ I want to rename gender to sex (not sure if assigned at birth?) and rename ethni
  
 
 ```{r}
-dds.discr1 = dds.discr %>% 
+dds.discr1 <- dds.discr |> 
   rename(sex = gender, 
          R_E = ethnicity)
 
@@ -417,7 +420,7 @@ I want to make a variable that is the ratio of expenditures over age
  
 
 ```{r}
-dds.discr2 = dds.discr1 %>%
+dds.discr2 <- dds.discr1 |>
   mutate(exp_to_age = expenditures/age)
 
 glimpse(dds.discr2)
@@ -426,7 +429,7 @@ glimpse(dds.discr2)
 ## `mutate()`: other examples
 
 ```{r}
-dds.discr3 = dds.discr1 %>%
+dds.discr3 <- dds.discr1 |>
   mutate(expend_20perc = expenditures * 0.2, 
          expend_sq = expenditures^2, 
          expend_over_5000 = case_when(
@@ -451,7 +454,7 @@ I want to look at the data for people who between 50 and 60 years old
  
 
 ```{r}
-dds.discr3 = dds.discr2 %>%
+dds.discr3 <- dds.discr2 |>
   filter(age >= 50 & age <= 60)
 
 glimpse(dds.discr3)
@@ -468,7 +471,7 @@ I want to only have age and expenditure in my data frame
  
 
 ```{r}
-dds.discr4 = dds.discr2 %>%
+dds.discr4 <- dds.discr2 |>
   select(age, expenditures)
 
 glimpse(dds.discr4)
@@ -496,7 +499,7 @@ glimpse(dds.discr4)
 ```{r}
 #| eval: false
 
-library(gtsummary)
+pacman::p_load(gtsummary)
 tbl_summary(dds.discr2)
 ```
 :::
@@ -505,7 +508,7 @@ tbl_summary(dds.discr2)
 ```{r}
 #| echo: false
 
-library(gtsummary)
+pacman::p_load(gtsummary)
 tbl_summary(dds.discr2)
 ```
 :::
@@ -523,8 +526,8 @@ tbl_summary(dds.discr2)
 ```{r}
 #| eval: false
 
-dds.discr2 %>%
-  select(-id, -age.cohort, -exp_to_age) %>%
+dds.discr2 |>
+  select(-id, -age.cohort, -exp_to_age) |>
   tbl_summary(label = c(age ~ "Age", 
                         R_E ~ "Race/Ethnicity", 
                         sex ~ "Sex", 
@@ -540,8 +543,8 @@ dds.discr2 %>%
 #| echo: false
 #| fig-align: center
 
-dds.discr2 %>%
-  select(-id, -age.cohort, -exp_to_age) %>%
+dds.discr2 |>
+  select(-id, -age.cohort, -exp_to_age) |>
   tbl_summary(label = c(age ~ "Age", 
                         R_E ~ "Race/Ethnicity", 
                         sex ~ "Sex", 
@@ -564,7 +567,7 @@ I want to group my data by sex.
  
 
 ```{r}
-dds.discr5 = dds.discr2 %>%
+dds.discr5 <- dds.discr2 |>
   group_by(sex)
 glimpse(dds.discr5)
 ```
@@ -585,7 +588,7 @@ glimpse(dds.discr5)
 Over whole sample:
 
 ```{r}
-dds.discr2 %>% 
+dds.discr2 |> 
   summarize(
     ave = mean(expenditures),
     SD = sd(expenditures),
@@ -597,8 +600,8 @@ dds.discr2 %>%
 Grouped by sex:
 
 ```{r}
-dds.discr2 %>% 
-  group_by(sex) %>% 
+dds.discr2 |> 
+  group_by(sex) |> 
   summarize(
     ave = mean(expenditures),
     SD = sd(expenditures),
@@ -618,7 +621,7 @@ I want all my integer values to have two significant figures.
  
 
 ```{r}
-dds.discr6 = dds.discr2 %>%
+dds.discr6 <- dds.discr2 |>
   mutate(across(where(is.integer), signif, digits = 2))
 
 glimpse(dds.discr6)
@@ -778,7 +781,7 @@ There are a few good practices for naming files and folders for easy tracking:
     -   Try this with `getwd()` as well
 
 ```{r}
-library(here)
+pacman::p_load(here)
 here()
 getwd()
 ```
@@ -798,9 +801,9 @@ getwd()
 
 ```{r}
 #| eval: false
-library(readxl)
-data = read_excel(here("./data/BodyTemperatures.xlsx"))
-data = read_excel(here("data", "BodyTemperatures.xlsx"))
+pacman::p_load(readxl)
+data <- import(here("data", "BodyTemperatures.xlsx"))
+data <- import(here("data", "BodyTemperatures.xlsx"))
 ```
 
 

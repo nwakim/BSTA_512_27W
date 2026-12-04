@@ -21,18 +21,20 @@ Answers are not necessarily complete! This is just meant to serve as a check if 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE, fig.height = 4, fig.width = 6, fig.align = "center")
 
-library(tidyverse)
-library(rstatix)
-library(broom)
-library(gt)
-library(janitor)
-library(readxl)
-library(gridExtra)
-library(ggfortify)  # autoplot(model)
-library(gtsummary)
-library(describedata) # gladder()
-library(haven)
-library(here)
+pacman::p_load(
+  tidyverse,
+  rstatix,
+  broom,
+  gt,
+  janitor,
+  readxl,
+  gridExtra,
+  ggfortify, # autoplot(model)
+  gtsummary,
+  describedata, # gladder()
+  haven,
+  here
+)
 ```
 
 
@@ -60,7 +62,7 @@ Description from help file:
 ```{r}
 # first install the palmerpenguins package
 # install.packages("palmerpenguins")
-library(palmerpenguins)
+pacman::p_load(palmerpenguins)
 data(penguins)
 
 # run the command below to learn more about the variables in the penguins dataset
@@ -98,8 +100,8 @@ Run the simple linear regression model for the association between body mass and
 ::: blue
 ```{r}
 #| echo: false
-model_bm = lm(flipper_length_mm ~ body_mass_g, data = penguins)
-reg_tbl_bm = tidy(model_bm, conf.int=T) 
+model_bm <- penguins |> lm(formula = flipper_length_mm ~ body_mass_g)
+reg_tbl_bm <- tidy(model_bm, conf.int=T) 
 tbl_regression(model_bm)
 ```
 :::
@@ -119,22 +121,22 @@ Discuss how centering body mass might help with interpretability. Then, center b
 ::: blue
 ```{r}
 #| echo: false
-mean_bm = mean(penguins$body_mass_g, na.rm = T)
+mean_bm <- mean(penguins$body_mass_g, na.rm = T)
 ```
 
 
 ```{r}
 #| echo: false
-penguins2 = penguins %>%
+penguins2 <- penguins |>
   mutate(bm_g_c = body_mass_g - mean_bm)
 ```
 
 
 ```{r}
 #| echo: false
-model_bm_c = lm(flipper_length_mm ~ bm_g_c, data = penguins2)
-reg_tbl_bm_c = tidy(model_bm_c, conf.int=T) 
-reg_tbl_bm_c %>% gt() %>% fmt_number(decimals = 3)
+model_bm_c <- penguins2 |> lm(formula = flipper_length_mm ~ bm_g_c)
+reg_tbl_bm_c <- tidy(model_bm_c, conf.int=T) 
+reg_tbl_bm_c |> gt() |> fmt_number(decimals = 3)
 ```
 :::
 
@@ -194,7 +196,7 @@ Not given
 #| echo: false
 #| warning: false
 
-mean_bd = mean(penguins$bill_depth_mm, na.rm = T)
+mean_bd <- mean(penguins$bill_depth_mm, na.rm = T)
 ```
 
 ```{r}
@@ -202,7 +204,7 @@ mean_bd = mean(penguins$bill_depth_mm, na.rm = T)
 #| warning: false
 
 
-penguins3 = penguins2 %>%
+penguins3 <- penguins2 |>
   mutate(bd_c = bill_depth_mm - mean_bd)
 ```
 :::
@@ -215,12 +217,10 @@ Using only body mass and bill depth as covariates, test if bill depth is an effe
 ```{r}
 #| echo: false
 
-model_bm_bd_main = lm(flipper_length_mm ~ bm_g_c + bd_c,
-                              data = penguins3)
-model_bm_bd_int = lm(flipper_length_mm ~ bm_g_c*bd_c,
-                             data = penguins3)
-bd_anova = anova(model_bm_bd_main, model_bm_bd_int) 
-bd_anova %>% tidy() %>% gt() %>% fmt_number(decimals = 3)
+model_bm_bd_main <- penguins3 |> lm(formula = flipper_length_mm ~ bm_g_c + bd_c)
+model_bm_bd_int <- penguins3 |> lm(formula = flipper_length_mm ~ bm_g_c*bd_c)
+bd_anova <- anova(model_bm_bd_main, model_bm_bd_int) 
+bd_anova |> tidy() |> gt() |> fmt_number(decimals = 3)
 ```
 :::
 
@@ -242,13 +242,11 @@ Using only body mass and species as covariates, test if species is an effect mod
 ```{r}
 #| echo: false
 
-model_bm_sp_main = lm(flipper_length_mm ~ bm_g_c + species,
-                              data = penguins3)
-model_bm_sp_int = lm(flipper_length_mm ~ bm_g_c*species,
-                             data = penguins3)
+model_bm_sp_main <- penguins3 |> lm(formula = flipper_length_mm ~ bm_g_c + species)
+model_bm_sp_int <- penguins3 |> lm(formula = flipper_length_mm ~ bm_g_c*species)
 
-sp_anova = anova(model_bm_sp_main, model_bm_sp_int) 
-sp_anova %>% tidy() %>% gt() %>% fmt_number(decimals = 3)
+sp_anova <- anova(model_bm_sp_main, model_bm_sp_int) 
+sp_anova |> tidy() |> gt() |> fmt_number(decimals = 3)
 ```
 :::
 
@@ -267,10 +265,9 @@ Run the above model and display the regression table output.
 ::: blue
 ```{r}
 #| echo: false
-model = lm(flipper_length_mm ~ bm_g_c + bd_c + species +
-             bm_g_c*species,
-                      data = penguins3) # Model 2, with bill depth
-model_t = tidy(model, conf.int = T) 
+model <- penguins3 |> lm(formula = flipper_length_mm ~ bm_g_c + bd_c + species +
+             bm_g_c*species) # Model 2, with bill depth
+model_t <- tidy(model, conf.int = T) 
 ```
 
 
@@ -311,9 +308,9 @@ For Chinstrap penguins, what is the effect of centered body mass? Use `estimable
 ::: blue
 ```{r}
 #| echo: false
-library(gmodels)
-Chin_BM_effect = 
-  model %>% estimable(
+pacman::p_load(gmodels)
+Chin_BM_effect <- 
+  model |> estimable(
   c(
     "(Intercept)" = 0, 
     "bm_g_c" = 1, 

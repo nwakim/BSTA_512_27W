@@ -25,20 +25,22 @@ execute:
 #| warning: false
 #| message: false
 
-library(tidyverse)
-library(gt)
-library(janitor)
-library(rstatix)
-library(knitr)
-library(gtsummary)
-library(moderndive)
-library(broom) 
-library(here) 
-library(ggplot2)
-library(ggpubr)
-library(boot) # for inv.logit()
-library(lmtest)
-library(epiDisplay)
+pacman::p_load(
+  tidyverse,
+  gt,
+  janitor,
+  rstatix,
+  knitr,
+  gtsummary,
+  moderndive,
+  broom,
+  here,
+  ggplot2,
+  ggpubr,
+  boot, # for inv.logit()
+  lmtest,
+  epiDisplay
+)
 
 ```
 
@@ -155,7 +157,7 @@ countdown::countdown(5)
     -   Try this with `getwd()` as well
 
 ```{r}
-library(here)
+pacman::p_load(here)
 here()
 getwd()
 ```

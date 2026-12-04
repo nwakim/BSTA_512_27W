@@ -18,9 +18,11 @@ format:
 # PLEASE DO NOT REMOVE THIS CODE CHUNK!!!
 ### ADD YOUR LIBRARIES HERE!!! ####
 
-library(tidyverse)
-library(gtsummary)
-library(here)
+pacman::p_load(
+  tidyverse,
+  gtsummary,
+  here
+)
 ```
 
 ::: callout-note

@@ -33,10 +33,12 @@ This lab is ready ! Nicky (2/5/2026)
 # PLEASE DO NOT REMOVE THIS CODE CHUNK!!!
 ### ADD YOUR LIBRARIES HERE!!! ####
 
-library(tidyverse)
-library(gtsummary)
-library(here)
-if(!require(lubridate)) { install.packages("lubridate"); library(lubridate) }
+pacman::p_load(
+  tidyverse,
+  gtsummary,
+  here,
+  lubridate
+)
 load(here("../Project/data/iat_2024_comp_clean_factor_2026-02-05.rda"))
 ```
 
@@ -124,9 +126,9 @@ You can use a function called `ggpairs()` from the `GGally` package to make a ma
 #| fig-height: 10
 #| message: false
 
-library(GGally)
+pacman::p_load(GGally)
 
-ggpair1 = iat_2024_comp_factor %>% select(iat_score, id_thin_f, important_f, pol_id_f, exp_af_f) %>% ggpairs()
+ggpair1 <- iat_2024_comp_factor |> select(iat_score, id_thin_f, important_f, pol_id_f, exp_af_f) |> ggpairs()
 ggpair1 + theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
 
@@ -154,7 +156,7 @@ You will need to really think about what kind of plot will best display these re
 #| code-fold: true
 #| code-summary: "Code to contruct multivariate plot"
 
-iat_2024_comp_factor %>% 
+iat_2024_comp_factor |> 
   ggplot(aes(x = important_f, 
              y= iat_score, 
              color = pol_id_f)) +
@@ -220,7 +222,7 @@ This is not required, but will be very helpful later: You can use inline code to
 ```{r}
 #| eval: false
 
-model_temp <- iat_2024_comp_factor %>% 
+model_temp <- iat_2024_comp_factor |> 
   lm(formula = iat_score ~ important_f + pol_id_f)
 model_temp_tidy <- tidy(model_temp, conf.int = T)
 ```

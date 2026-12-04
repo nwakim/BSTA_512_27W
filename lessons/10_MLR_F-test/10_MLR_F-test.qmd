@@ -27,43 +27,46 @@ execute:
 #| message: false
 #| warning: false
 
-library(tidyverse)
-library(janitor)
-library(knitr)
-library(broom)
-library(rstatix)
-library(gt)
-library(readxl)
-library(here)
-#----------
-# new packages
-# install.packages("describedata")
-library(describedata) # gladder()
-library(gridExtra)   # grid.arrange()
-library(ggfortify)  # autoplot(model)
-# New Day 6
-library(gtsummary)
-
-# New Day 7
-library(plotly) # for plot_ly() command
-library(GGally) # for ggpairs() command 
-library(ggiraphExtra)   # for ggPredict() command
+pacman::p_load(
+  tidyverse,
+  janitor,
+  knitr,
+  broom,
+  rstatix,
+  gt,
+  readxl,
+  here,
+  #----------
+  # new packages
+  # install.packages("describedata")
+  describedata, # gladder()
+  gridExtra, # grid.arrange()
+  ggfortify, # autoplot(model)
+  # New Day 6
+  gtsummary,
+  # New Day 7
+  plotly, # for plot_ly() command
+  GGally, # for ggpairs() command
+  ggiraphExtra, # for ggPredict() command
+  rio
+)
 
 # Load the data - update code if the csv file is not in the same location on your computer
 # If you need to download the file, please go to ur shared folder under Data > Slides
-load(here("data", "gapminder2022.RData"))
-gapm = gapm %>%
+gapm <- import(here("data", "gapminder2022.RData")) |>
+  clean_names()
+gapm <- gapm |>
   mutate(fs_order = case_when(freedom_status == "F" ~ 3,
                                 freedom_status == "PF" ~ 2,
                                 freedom_status == "NF" ~ 1), 
-         freedom_status = fct_relevel(freedom_status, "NF", "PF", "F")) %>%
+         freedom_status = fct_relevel(freedom_status, "NF", "PF", "F")) |>
   mutate(income_level_4 = fct_relevel(income_level_4, 
                                       "Low income", 
                                       "Lower middle income",
                                       "Upper middle income",
                                       "High income"))
 
-mlr1 <- gapm %>% lm(formula = life_exp ~ cell_phones_100 + vax_rate)
+mlr1 <- gapm |> lm(formula = life_exp ~ cell_phones_100 + vax_rate)
 ```
 
 # Learning Objectives
@@ -378,8 +381,8 @@ ANOVA table ($k$ = \# of predictors, $n$ = \# of observations)
 ```{r}
 #| eval: false
 #| echo: false
-anova(mlr1) %>% tidy() %>% gt() %>%
-   tab_options(table.font.size = 40) %>% fmt_number(decimals = 3)
+anova(mlr1) |> tidy() |> gt() |>
+   tab_options(table.font.size = 40) |> fmt_number(decimals = 3)
 ```
 
 ## SLR: Another way to think of SSY, SSR, and SSE
@@ -393,10 +396,10 @@ anova(mlr1) %>% tidy() %>% gt() %>%
 -   Using our simple linear regression model as an example:
 
 ```{r}
-slr1 <- gapm %>% 
+slr1 <- gapm |> 
   lm(formula = life_exp ~ cell_phones_100)
-aug_slr1 = augment(slr1)
-SS_dev_slr = gapm %>% select(life_exp) %>%
+aug_slr1 <- augment(slr1)
+SS_dev_slr <- gapm |> select(life_exp) |>
   mutate(SSY_dev = life_exp - mean(life_exp),
          y_hat = aug_slr1$.fitted, 
          SSR_dev = y_hat - mean(life_exp), 
@@ -410,9 +413,9 @@ SS_dev_slr = gapm %>% select(life_exp) %>%
 #| code-fold: true
 #| code-summary: "Code to make the below plots"
 
-SSY_plot = ggplot(SS_dev_slr, aes(SSY_dev)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - bar(Y)))
-SSR_plot = ggplot(SS_dev_slr, aes(SSR_dev)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) +xlab(expression(hat(Y)[i] - bar(Y)))
-SSE_plot = ggplot(SS_dev_slr, aes(SSE_dev)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - hat(Y)[i]))
+SSY_plot <- ggplot(SS_dev_slr, aes(SSY_dev)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - bar(Y)))
+SSR_plot <- ggplot(SS_dev_slr, aes(SSR_dev)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) +xlab(expression(hat(Y)[i] - bar(Y)))
+SSE_plot <- ggplot(SS_dev_slr, aes(SSE_dev)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - hat(Y)[i]))
 grid.arrange(SSY_plot, SSR_plot, SSE_plot, nrow = 3)
 ```
 
@@ -424,9 +427,9 @@ grid.arrange(SSY_plot, SSR_plot, SSE_plot, nrow = 3)
 #| fig-height: 8
 #| echo: false
 
-SSY_plot_slr = ggplot(SS_dev_slr, aes(SSY_dev)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
-SSR_plot_slr = ggplot(SS_dev_slr, aes(SSR_dev)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) +xlab(expression(hat(Y)[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
-SSE_plot_slr = ggplot(SS_dev_slr, aes(SSE_dev)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - hat(Y)[i])) + theme(axis.title.x = element_text(size = 22))
+SSY_plot_slr <- ggplot(SS_dev_slr, aes(SSY_dev)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
+SSR_plot_slr <- ggplot(SS_dev_slr, aes(SSR_dev)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) +xlab(expression(hat(Y)[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
+SSE_plot_slr <- ggplot(SS_dev_slr, aes(SSE_dev)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - hat(Y)[i])) + theme(axis.title.x = element_text(size = 22))
 grid.arrange(SSY_plot_slr, SSR_plot_slr, SSE_plot_slr, nrow = 3)
 ```
 :::
@@ -455,10 +458,10 @@ $$SSE =\sum_{i=1}^n (Y_i - \widehat{Y}_i)^2 = `r round(var(SS_dev_slr$SSE_dev), 
 -   Using our simple linear regression model as an example:
 
 ```{r}
-mlr1 <- gapm %>% 
+mlr1 <- gapm |> 
   lm(formula = life_exp ~ cell_phones_100 + vax_rate)
-aug_mlr1 = augment(mlr1)
-SS_df = gapm %>% select(life_exp) %>%
+aug_mlr1 <- augment(mlr1)
+SS_df <- gapm |> select(life_exp) |>
   mutate(SSY_dev = life_exp - mean(life_exp),
          y_hat = aug_mlr1$.fitted, 
          SSR_dev = y_hat - mean(life_exp), 
@@ -472,9 +475,9 @@ SS_df = gapm %>% select(life_exp) %>%
 #| code-fold: true
 #| code-summary: "Code to make the below plots"
 
-SSY_plot = ggplot(SS_df, aes(SSY_dev)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - bar(Y)))
-SSR_plot = ggplot(SS_df, aes(SSR_dev)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) +xlab(expression(hat(Y)[i] - bar(Y)))
-SSE_plot = ggplot(SS_df, aes(SSE_dev)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - hat(Y)[i]))
+SSY_plot <- ggplot(SS_df, aes(SSY_dev)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - bar(Y)))
+SSR_plot <- ggplot(SS_df, aes(SSR_dev)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) +xlab(expression(hat(Y)[i] - bar(Y)))
+SSE_plot <- ggplot(SS_df, aes(SSE_dev)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - hat(Y)[i]))
 grid.arrange(SSY_plot, SSR_plot, SSE_plot, nrow = 3)
 ```
 
@@ -486,9 +489,9 @@ grid.arrange(SSY_plot, SSR_plot, SSE_plot, nrow = 3)
 #| fig-height: 8
 #| echo: false
 
-SSY_plot = ggplot(SS_df, aes(SSY_dev)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
-SSR_plot = ggplot(SS_df, aes(SSR_dev)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) +xlab(expression(hat(Y)[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
-SSE_plot = ggplot(SS_df, aes(SSE_dev)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - hat(Y)[i])) + theme(axis.title.x = element_text(size = 22))
+SSY_plot <- ggplot(SS_df, aes(SSY_dev)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
+SSR_plot <- ggplot(SS_df, aes(SSR_dev)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) +xlab(expression(hat(Y)[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
+SSE_plot <- ggplot(SS_df, aes(SSE_dev)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - hat(Y)[i])) + theme(axis.title.x = element_text(size = 22))
 grid.arrange(SSY_plot, SSR_plot, SSE_plot, nrow = 3)
 ```
 :::
@@ -612,14 +615,14 @@ New population model for example:
 $$\text{LE} = \beta_0 + \beta_1 \text{CP} + \beta_2 \text{VR} + \epsilon$$
 
 ```{r}
-mlr1 <- gapm %>% lm(formula = life_exp ~ cell_phones_100 + vax_rate)
-tidy(mlr1, conf.int=T) %>% gt() %>% tab_options(table.font.size = 35) %>% fmt_number(decimals = 3)
+mlr1 <- gapm |> lm(formula = life_exp ~ cell_phones_100 + vax_rate)
+tidy(mlr1, conf.int=T) |> gt() |> tab_options(table.font.size = 35) |> fmt_number(decimals = 3)
 ```
 
 ```{r}
 #| echo: false
 
-mlr1_tidy = tidy(mlr1, conf.int=T)
+mlr1_tidy <- tidy(mlr1, conf.int=T)
 ```
 
 Fitted multiple regression model:
@@ -857,21 +860,21 @@ $LE = \beta_0 + \beta_1 CP + \beta_2 VR + \epsilon$
 
 - Fit and get augmented values for reduced model:
 ```{r}
-mod_red1 = gapm %>% 
+mod_red1 <- gapm |> 
   lm(formula = life_exp ~ 1)
-aug_red1  = augment(mod_red1)
+aug_red1  <- augment(mod_red1)
 ```
 
 - Fit and get augmented values for full model:
 ```{r}
-mod_full1 = gapm %>% 
+mod_full1 <- gapm |> 
   lm(formula = life_exp ~ cell_phones_100 + vax_rate)
-aug_full1  = augment(mod_full1)
+aug_full1  <- augment(mod_full1)
 ```
 
 - Calculate the deviances for each model:
 ```{r}
-SS_df2 = gapm %>% select(life_exp) %>%
+SS_df2 <- gapm |> select(life_exp) |>
   mutate(SSY_diff_r1 = life_exp - mean(life_exp),
          SSR_diff_r1 = aug_red1$.fitted - mean(life_exp), 
          SSE_diff_r1 = aug_red1$.resid, 
@@ -898,9 +901,9 @@ $$LE = \beta_0 + \epsilon$$
 #| fig-height: 8
 #| echo: false
 
-SSY_plot_r1 = ggplot(SS_df2, aes(SSY_diff_r1)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
-SSR_plot_r1 = ggplot(SS_df2, aes(SSR_diff_r1)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) +xlab(expression(hat(Y)[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
-SSE_plot_r1 = ggplot(SS_df2, aes(SSE_diff_r1)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - hat(Y)[i])) + theme(axis.title.x = element_text(size = 22))
+SSY_plot_r1 <- ggplot(SS_df2, aes(SSY_diff_r1)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
+SSR_plot_r1 <- ggplot(SS_df2, aes(SSR_diff_r1)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) +xlab(expression(hat(Y)[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
+SSE_plot_r1 <- ggplot(SS_df2, aes(SSE_diff_r1)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - hat(Y)[i])) + theme(axis.title.x = element_text(size = 22))
 grid.arrange(SSY_plot_r1, SSR_plot_r1, SSE_plot_r1, nrow = 3)
 ```
 :::
@@ -936,9 +939,9 @@ $$LE = \beta_0 + \beta_1 CP + \beta_2 VR + \epsilon$$
 #| fig-height: 8
 #| echo: false
 
-SSY_plot_f1 = ggplot(SS_df2, aes(SSY_diff_f1)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) 
-SSR_plot_f1 = ggplot(SS_df2, aes(SSR_diff_f1)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) 
-SSE_plot_f1 = ggplot(SS_df2, aes(SSE_diff_f1)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) 
+SSY_plot_f1 <- ggplot(SS_df2, aes(SSY_diff_f1)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) 
+SSR_plot_f1 <- ggplot(SS_df2, aes(SSR_diff_f1)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) 
+SSE_plot_f1 <- ggplot(SS_df2, aes(SSE_diff_f1)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) 
 grid.arrange(SSY_plot_f1, SSR_plot_f1, SSE_plot_f1, nrow = 3)
 ```
 :::
@@ -995,8 +998,8 @@ $$F^ = \dfrac{\frac{SSE(R) - SSE(F)}{df_R - df_F}}{\frac{SSE(F)}{df_F}}=44.443$$
 OR use ANOVA table:
 
 ```{r}
-anova(mod_red1, mod_full1) %>% tidy() %>% gt() %>% 
-  tab_options(table.font.size = 35) %>% fmt_number(decimals = 3)
+anova(mod_red1, mod_full1) |> tidy() |> gt() |> 
+  tab_options(table.font.size = 35) |> fmt_number(decimals = 3)
 ```
 
 ## So let's step through our hypothesis test (3/3)
@@ -1183,14 +1186,13 @@ $LE = \beta_0 + \beta_1 CP + \beta_2 VR + \epsilon$
 
 ```{r}
 #| echo: false
-mod_red2 = lm(life_exp ~ cell_phones_100, data = gapm)
-aug_red2  = augment(mod_red2)
+mod_red2 <- gapm |> lm(formula = life_exp ~ cell_phones_100)
+aug_red2  <- augment(mod_red2)
 
-mod_full2 = lm(life_exp ~ cell_phones_100 + vax_rate,
-               data = gapm)
-aug_full2  = augment(mod_full2)
+mod_full2 <- gapm |> lm(formula = life_exp ~ cell_phones_100 + vax_rate)
+aug_full2  <- augment(mod_full2)
 
-SS_df2 = gapm %>% select(life_exp) %>%
+SS_df2 <- gapm |> select(life_exp) |>
   mutate(SSY_diff_r2 = life_exp - mean(life_exp),
          SSR_diff_r2 = aug_red2$.fitted - mean(life_exp), 
          SSE_diff_r2 = aug_red2$.resid, 
@@ -1215,9 +1217,9 @@ $$LE = \beta_0 + \beta_1 CP + \epsilon$$
 #| fig-height: 8
 #| echo: false
 
-SSY_plot_r2 = ggplot(SS_df2, aes(SSY_diff_r2)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
-SSR_plot_r2 = ggplot(SS_df2, aes(SSR_diff_r2)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) +xlab(expression(hat(Y)[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
-SSE_plot_r2 = ggplot(SS_df2, aes(SSE_diff_r2)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - hat(Y)[i])) + theme(axis.title.x = element_text(size = 22))
+SSY_plot_r2 <- ggplot(SS_df2, aes(SSY_diff_r2)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
+SSR_plot_r2 <- ggplot(SS_df2, aes(SSR_diff_r2)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) +xlab(expression(hat(Y)[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
+SSE_plot_r2 <- ggplot(SS_df2, aes(SSE_diff_r2)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - hat(Y)[i])) + theme(axis.title.x = element_text(size = 22))
 grid.arrange(SSY_plot_r2, SSR_plot_r2, SSE_plot_r2, nrow = 3)
 ```
 :::
@@ -1253,9 +1255,9 @@ $$LE = \beta_0 + \beta_1 CP + \beta_2 VR + \epsilon$$
 #| fig-height: 8
 #| echo: false
 
-SSY_plot_f2 = ggplot(SS_df2, aes(SSY_diff_f2)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
-SSR_plot_f2 = ggplot(SS_df2, aes(SSR_diff_f2)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) +xlab(expression(hat(Y)[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
-SSE_plot_f2 = ggplot(SS_df2, aes(SSE_diff_f2)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - hat(Y)[i])) + theme(axis.title.x = element_text(size = 22))
+SSY_plot_f2 <- ggplot(SS_df2, aes(SSY_diff_f2)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
+SSR_plot_f2 <- ggplot(SS_df2, aes(SSR_diff_f2)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) +xlab(expression(hat(Y)[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
+SSE_plot_f2 <- ggplot(SS_df2, aes(SSE_diff_f2)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - hat(Y)[i])) + theme(axis.title.x = element_text(size = 22))
 grid.arrange(SSY_plot_f2, SSR_plot_f2, SSE_plot_f2, nrow = 3)
 ```
 :::
@@ -1312,8 +1314,8 @@ $$F^ = \dfrac{\frac{SSE(R) - SSE(F)}{df_R - df_F}}{\frac{SSE(F)}{df_F}}$$
 ANOVA table:
 
 ```{r}
-anova(mod_red2, mod_full2) %>% tidy() %>% gt() %>% 
-  tab_options(table.font.size = 35) %>% fmt_number(decimals = 3)
+anova(mod_red2, mod_full2) |> tidy() |> gt() |> 
+  tab_options(table.font.size = 35) |> fmt_number(decimals = 3)
 ```
 
 ## So let's step through our hypothesis test (3/3)
@@ -1495,17 +1497,16 @@ $LE = \beta_0 + \beta_1 CP + \beta_2 VR + \beta_3 BS + \epsilon$
 ```{r}
 #| echo: false
 
-gapm2 = gapm %>%
+gapm2 <- gapm |>
   drop_na(life_exp, cell_phones_100, 
           vax_rate, basic_sani)
-mod_red3 = lm(life_exp ~ cell_phones_100, data = gapm2)
-aug_red3  = augment(mod_red3)
+mod_red3 <- gapm2 |> lm(formula = life_exp ~ cell_phones_100)
+aug_red3  <- augment(mod_red3)
 
-mod_full3 = lm(life_exp ~ cell_phones_100 + vax_rate + basic_sani,
-               data = gapm2)
-aug_full3  = augment(mod_full3)
+mod_full3 <- gapm2 |> lm(formula = life_exp ~ cell_phones_100 + vax_rate + basic_sani)
+aug_full3  <- augment(mod_full3)
 
-SS_df3 = gapm2 %>% select(life_exp) %>%
+SS_df3 <- gapm2 |> select(life_exp) |>
   mutate(SSY_diff_r3 = life_exp - mean(life_exp),
          SSR_diff_r3 = aug_red3$.fitted - mean(life_exp), 
          SSE_diff_r3 = aug_red3$.resid, 
@@ -1530,9 +1531,9 @@ $$LE = \beta_0 + \beta_1 CP + \epsilon$$
 #| fig-height: 8
 #| echo: false
 
-SSY_plot_r3 = ggplot(SS_df3, aes(SSY_diff_r3)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
-SSR_plot_r3 = ggplot(SS_df3, aes(SSR_diff_r3)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) +xlab(expression(hat(Y)[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
-SSE_plot_r3 = ggplot(SS_df3, aes(SSE_diff_r3)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - hat(Y)[i])) + theme(axis.title.x = element_text(size = 22))
+SSY_plot_r3 <- ggplot(SS_df3, aes(SSY_diff_r3)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
+SSR_plot_r3 <- ggplot(SS_df3, aes(SSR_diff_r3)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) +xlab(expression(hat(Y)[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
+SSE_plot_r3 <- ggplot(SS_df3, aes(SSE_diff_r3)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - hat(Y)[i])) + theme(axis.title.x = element_text(size = 22))
 grid.arrange(SSY_plot_r3, SSR_plot_r3, SSE_plot_r3, nrow = 3)
 ```
 :::
@@ -1568,9 +1569,9 @@ $$LE = \beta_0 + \beta_1 CP + \beta_2 VR + \beta_3 BS + \epsilon$$
 #| fig-height: 8
 #| echo: false
 
-SSY_plot_f3 = ggplot(SS_df3, aes(SSY_diff_f3)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
-SSR_plot_f3 = ggplot(SS_df3, aes(SSR_diff_f3)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) +xlab(expression(hat(Y)[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
-SSE_plot_f3 = ggplot(SS_df3, aes(SSE_diff_f3)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - hat(Y)[i])) + theme(axis.title.x = element_text(size = 22))
+SSY_plot_f3 <- ggplot(SS_df3, aes(SSY_diff_f3)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
+SSR_plot_f3 <- ggplot(SS_df3, aes(SSR_diff_f3)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) +xlab(expression(hat(Y)[i] - bar(Y))) + theme(axis.title.x = element_text(size = 22))
+SSE_plot_f3 <- ggplot(SS_df3, aes(SSE_diff_f3)) + geom_histogram() + xlim(-30, 30) + ylim(0, 35) + xlab(expression(Y[i] - hat(Y)[i])) + theme(axis.title.x = element_text(size = 22))
 grid.arrange(SSY_plot_f3, SSR_plot_f3, SSE_plot_f3, nrow = 3)
 ```
 :::
@@ -1623,8 +1624,8 @@ $$F^ = \dfrac{\frac{SSE(R) - SSE(F)}{df_R - df_F}}{\frac{SSE(F)}{df_F}}$$
 ANOVA table:
 
 ```{r}
-anova(mod_red3, mod_full3) %>% tidy() %>% gt() %>% 
-  tab_options(table.font.size = 35) %>% fmt_number(decimals = 3)
+anova(mod_red3, mod_full3) |> tidy() |> gt() |> 
+  tab_options(table.font.size = 35) |> fmt_number(decimals = 3)
 ```
 
 ## So let's step through our hypothesis test (3/3)

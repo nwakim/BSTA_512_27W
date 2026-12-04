@@ -25,49 +25,52 @@ execute:
 #| message: false
 #| warning: false
 
-library(tidyverse)
-library(janitor)
-library(knitr)
-library(broom)
-library(rstatix)
-library(gt)
-library(readxl)
-#----------
-# new packages
-# install.packages("describedata")
-library(describedata) # gladder()
-library(gridExtra)   # grid.arrange()
-library(ggfortify)  # autoplot(model)
-# New Day 6
-library(gtsummary)
-
-# New Day 7
-library(plotly) # for plot_ly() command
-library(GGally) # for ggpairs() command 
-library(ggiraphExtra)   # for ggPredict() command
-library(here)
+pacman::p_load(
+  tidyverse,
+  janitor,
+  knitr,
+  broom,
+  rstatix,
+  gt,
+  readxl,
+  #----------
+  # new packages
+  # install.packages("describedata")
+  describedata, # gladder()
+  gridExtra, # grid.arrange()
+  ggfortify, # autoplot(model)
+  # New Day 6
+  gtsummary,
+  # New Day 7
+  plotly, # for plot_ly() command
+  GGally, # for ggpairs() command
+  ggiraphExtra, # for ggPredict() command
+  here,
+  rio
+)
 
 # Load the data - update code if the csv file is not in the same location on your computer
 # If you need to download the file, please go to ur shared folder under Data > Slides
-load(here("data", "gapminder2022.RData"))
-gapm = gapm %>%
+gapm <- import(here("data", "gapminder2022.RData")) |>
+  clean_names()
+gapm <- gapm |>
   mutate(fs_order = case_when(freedom_status == "F" ~ 3,
                                 freedom_status == "PF" ~ 2,
                                 freedom_status == "NF" ~ 1), 
-         freedom_status = fct_relevel(freedom_status, "NF", "PF", "F")) %>%
+         freedom_status = fct_relevel(freedom_status, "NF", "PF", "F")) |>
   mutate(income_level_4 = fct_relevel(income_level_4, 
                                       "Low income", 
                                       "Lower middle income",
                                       "Upper middle income",
-                                      "High income")) %>%
+                                      "High income")) |>
   mutate(income_level_2 = case_when(income_level_4 %in% c("Low income", "Lower middle income") ~ "Lower income",
-                                      income_level_4 %in% c("Upper middle income", "High income") ~ "Higher income")) %>%
-  mutate(income_level_2 = fct_relevel(income_level_2, "Lower income", "Higher income")) %>%
+                                      income_level_4 %in% c("Upper middle income", "High income") ~ "Higher income")) |>
+  mutate(income_level_2 = fct_relevel(income_level_2, "Lower income", "Higher income")) |>
   mutate(CP_c = cell_phones_100 - mean(cell_phones_100, na.rm=T))
 
-mlr1 <- gapm %>% lm(formula = life_exp ~ cell_phones_100 + vax_rate)
+mlr1 <- gapm |> lm(formula = life_exp ~ cell_phones_100 + vax_rate)
 
-gapm2 = gapm %>% select(cell_phones_100, life_exp, vax_rate, freedom_status, income_level_4, basic_sani)
+gapm2 <- gapm |> select(cell_phones_100, life_exp, vax_rate, freedom_status, income_level_4, basic_sani)
 ```
 
 # Learning Objectives
@@ -188,7 +191,7 @@ Model Use (Inference)
 #| echo: false
 #| fig-align: center 
 
-gapm_slr_plot = gapm %>%
+gapm_slr_plot <- gapm |>
   ggplot(aes(x = cell_phones_100,
              y = life_exp)) +
   geom_point(size = 4) +
@@ -264,7 +267,7 @@ gapm_slr_plot
 #| fig-align: center
 #| echo: true
 
-gapm2 %>% ggpairs()
+gapm2 |> ggpairs()
 ```
 
 ## Including a confounder in the model
@@ -306,9 +309,8 @@ $$\text{LE} = \beta_0 + \beta_1 \text{CP} + \beta_2 \text{VR} + \epsilon$$
 #| fig-height: 4
 #| fig-align: center
 
-mr1 <- lm(life_exp ~ cell_phones_100 + vax_rate, 
-          data = gapm)
-(mr1_2d = ggPredict(mr1, interactive = T))
+mr1 <- gapm |> lm(formula = life_exp ~ cell_phones_100 + vax_rate)
+(mr1_2d <- ggPredict(mr1, interactive = T))
 ```
 :::
 :::::
@@ -450,7 +452,7 @@ $$ LE = \beta_0 + \beta_1 CP + \beta_2 I(\text{high income}) + \beta_3 CP \cdot 
 ```{r}
 #| echo: true
 
-m_int_inc2 = gapm %>% 
+m_int_inc2 <- gapm |> 
   lm(formula = life_exp ~ cell_phones_100 + income_level_2 +
        cell_phones_100*income_level_2)
 ```
@@ -460,7 +462,7 @@ OR
 ```{r}
 #| echo: true
 
-m_int_inc2 = gapm %>% 
+m_int_inc2 <- gapm |> 
   lm(formula = life_exp ~ cell_phones_100*income_level_2)
 ```
 
@@ -471,9 +473,9 @@ m_int_inc2 = gapm %>%
 #| code-fold: true
 #| code-summary: "Code to display regression table with interaction"
 
-tidy_m_int_inc2 = tidy(m_int_inc2, conf.int=T)
+tidy_m_int_inc2 <- tidy(m_int_inc2, conf.int=T)
 
-tidy_m_int_inc2 %>% gt() %>% tab_options(table.font.size = 35) %>%
+tidy_m_int_inc2 |> gt() |> tab_options(table.font.size = 35) |>
   fmt_number(decimals = 3)
 ```
 
@@ -631,7 +633,7 @@ $$ \begin{aligned}
 
 ```{r}
 #| echo: true 
-gapm = gapm %>% 
+gapm <- gapm |> 
   mutate(CP_c = cell_phones_100 - mean(cell_phones_100))
 ```
 
@@ -639,7 +641,7 @@ gapm = gapm %>%
 
 ```{r}
 #| echo: true
-(mean_CP = mean(gapm$cell_phones_100))
+(mean_CP <- mean(gapm$cell_phones_100))
 ```
 
 -   Now all intercept values (in each respective freedom status) will be the mean life expectancy when number of cell phones per 100 people is `r round(mean_CP, 2)`
@@ -651,14 +653,14 @@ gapm = gapm %>%
 ```{r}
 #| echo: true
 
-m_int_inc2 = gapm %>% 
+m_int_inc2 <- gapm |> 
   lm(formula = life_exp ~ CP_c*income_level_2)
 ```
 
 ```{r}
 #| echo: false
 
-coef_centered = tidy(m_int_inc2, conf.int=T)
+coef_centered <- tidy(m_int_inc2, conf.int=T)
 ```
 
 ```{r}
@@ -666,7 +668,7 @@ coef_centered = tidy(m_int_inc2, conf.int=T)
 #| code-fold: true
 #| code-summary: "Code to display regression table with interaction"
 
-tidy(m_int_inc2, conf.int=T) %>% gt() %>% tab_options(table.font.size = 35) %>% fmt_number(decimals = 3)
+tidy(m_int_inc2, conf.int=T) |> gt() |> tab_options(table.font.size = 35) |> fmt_number(decimals = 3)
 ```
 
 $$ \begin{aligned}
@@ -705,12 +707,12 @@ $$ \begin{aligned}
 
 ```{r}
 #| echo: true
-m_int_inc2_hi = gapm %>% 
-  mutate(income_level_2 = fct_relevel(income_level_2, "Higher income")) %>%
+m_int_inc2_hi <- gapm |> 
+  mutate(income_level_2 = fct_relevel(income_level_2, "Higher income")) |>
   lm(formula = life_exp ~ CP_c*income_level_2)
 
-tidy(m_int_inc2_hi, conf.int = T) %>% 
-  filter(term == "CP_c") %>%
+tidy(m_int_inc2_hi, conf.int = T) |> 
+  filter(term == "CP_c") |>
   select(term, estimate, conf.low, conf.high)
 ```
 
@@ -722,8 +724,8 @@ tidy(m_int_inc2_hi, conf.int = T) %>%
 
 ```{r}
 #| echo: true
-library(gmodels)
-m_int_inc2 %>% estimable(
+pacman::p_load(gmodels)
+m_int_inc2 |> estimable(
   c("(Intercept)" = 0,                          # beta0
     "CP_c" = 1,                                 # beta1
     "income_level_2Higher income" = 0,          # beta2
@@ -739,8 +741,8 @@ m_int_inc2 %>% estimable(
 
 ```{r}
 #| echo: false
-ci_lo = tidy(m_int_inc2, conf.int = T) %>% filter(term == "CP_c")
-ci_hi = tidy(m_int_inc2_hi, conf.int = T) %>% filter(term == "CP_c")
+ci_lo <- tidy(m_int_inc2, conf.int = T) |> filter(term == "CP_c")
+ci_hi <- tidy(m_int_inc2_hi, conf.int = T) |> filter(term == "CP_c")
 ```
 
 ::: heq
@@ -842,8 +844,8 @@ LE = & \beta_0 + \beta_1 CP^c + \beta_2 I(\text{high income}) + \\ &\beta_3 CP^c
 ```{r}
 #| echo: true
 
-m_int_inc_red = gapm %>% lm(formula = life_exp ~ CP_c + income_level_2)
-m_int_inc_full = gapm %>% 
+m_int_inc_red <- gapm |> lm(formula = life_exp ~ CP_c + income_level_2)
+m_int_inc_full <- gapm |> 
   lm(formula = life_exp ~ CP_c + income_level_2 + CP_c*income_level_2)
 ```
 
@@ -852,12 +854,12 @@ m_int_inc_full = gapm %>%
 #| code-fold: true
 #| code-summary: "Code to display ANOVA table for testing interaction"
 
-anova_int = anova(m_int_inc_red, m_int_inc_full)
-anova_int %>% tidy() %>% gt() %>% tab_options(table.font.size = 35) %>% fmt_number(decimals = 3)
+anova_int <- anova(m_int_inc_red, m_int_inc_full)
+anova_int |> tidy() |> gt() |> tab_options(table.font.size = 35) |> fmt_number(decimals = 3)
 ```
 
 ```{r}
-m_int_inc_full_tidy = tidy(m_int_inc_full, conf.int=T)
+m_int_inc_full_tidy <- tidy(m_int_inc_full, conf.int=T)
 ```
 
 -   **Conclusion:** There is not a significant interaction between cell phones and income level (p = `r round(anova_int[2, 6], 3)`)
@@ -928,7 +930,7 @@ In R:
 ```{r}
 #| echo: true
 
-m_int_wr = gapm %>% 
+m_int_wr <- gapm |> 
   lm(formula = life_exp ~ CP_c + freedom_status + CP_c*freedom_status)
 ```
 
@@ -937,7 +939,7 @@ OR
 ```{r}
 #| echo: true
 
-m_int_wr = gapm %>% lm(formula = life_exp ~ CP_c * freedom_status)
+m_int_wr <- gapm |> lm(formula = life_exp ~ CP_c * freedom_status)
 ```
 
 ## Displaying the regression table and writing fitted regression equation
@@ -945,7 +947,7 @@ m_int_wr = gapm %>% lm(formula = life_exp ~ CP_c * freedom_status)
 ```{r}
 #| echo: false
 
-m_int_fs_fit = tidy(m_int_wr, conf.int=T)
+m_int_fs_fit <- tidy(m_int_wr, conf.int=T)
 ```
 
 ```{r}
@@ -953,8 +955,8 @@ m_int_fs_fit = tidy(m_int_wr, conf.int=T)
 #| code-fold: true
 #| code-summary: "Code to display regression table with interaction"
 
-tidy(m_int_wr, conf.int=T) %>% gt() %>% 
-  tab_options(table.font.size = 35) %>% fmt_number(decimals = 3)
+tidy(m_int_wr, conf.int=T) |> gt() |> 
+  tab_options(table.font.size = 35) |> fmt_number(decimals = 3)
 ```
 
 $$\begin{aligned} 
@@ -1040,18 +1042,18 @@ $$\begin{aligned}
 #| code-fold: true
 #| code-summary: "Code to refit the model with each reference group"
 
-slopes_fs = map_dfr(levels(gapm$freedom_status), function(lev) {
-  gapm %>% 
-    mutate(freedom_status = fct_relevel(freedom_status, lev)) %>%
-    lm(formula = life_exp ~ CP_c * freedom_status) %>%
-    tidy(conf.int = TRUE) %>% 
-    filter(term == "CP_c") %>%
+slopes_fs <- map_dfr(levels(gapm$freedom_status), function(lev) {
+  gapm |> 
+    mutate(freedom_status = fct_relevel(freedom_status, lev)) |>
+    lm(formula = life_exp ~ CP_c * freedom_status) |>
+    tidy(conf.int = TRUE) |> 
+    filter(term == "CP_c") |>
     mutate(freedom_status = lev)
 })
 
-slopes_fs %>% 
-  select(freedom_status, estimate, conf.low, conf.high) %>%
-  gt() %>% tab_options(table.font.size = 35) %>% fmt_number(decimals = 3)
+slopes_fs |> 
+  select(freedom_status, estimate, conf.low, conf.high) |>
+  gt() |> tab_options(table.font.size = 35) |> fmt_number(decimals = 3)
 ```
 
 -   For partly free countries, this is $\widehat\beta_1 + \widehat\beta_4$; for free countries, $\widehat\beta_1 + \widehat\beta_5$
@@ -1122,8 +1124,8 @@ $$\begin{aligned}LE = &\beta_0 + \beta_1 CP^c + \beta_2 I(\text{FS} = \text{PF})
 
 ```{r}
 #| echo: true
-m_int_fs_red = gapm %>% lm(formula = life_exp ~ CP_c + freedom_status)
-m_int_fs_full = gapm %>% 
+m_int_fs_red <- gapm |> lm(formula = life_exp ~ CP_c + freedom_status)
+m_int_fs_full <- gapm |> 
   lm(formula = life_exp ~ CP_c + freedom_status + CP_c*freedom_status)
 ```
 
@@ -1132,9 +1134,9 @@ m_int_fs_full = gapm %>%
 #| code-fold: true
 #| code-summary: "Code to display ANOVA table for testing interaction"
 
-anova_int_fs = anova(m_int_fs_red, m_int_fs_full)
-anova_int_fs %>% tidy() %>% gt() %>%
-  tab_options(table.font.size = 35) %>% fmt_number(decimals = 3)
+anova_int_fs <- anova(m_int_fs_red, m_int_fs_full)
+anova_int_fs |> tidy() |> gt() |>
+  tab_options(table.font.size = 35) |> fmt_number(decimals = 3)
 ```
 
 -   Conclusion: There is not a significant interaction between number of cell phones and freedom status (p = `r round(anova_int_fs[2, 6], 3)`)

@@ -18,10 +18,10 @@ format:
 ---
 
 ```{r setup, include=FALSE}
-library(here)
+pacman::p_load(here)
 source(here("class_dates.R"))
 
-library(tidyverse)
+pacman::p_load(tidyverse)
 ```
 
 
@@ -75,7 +75,7 @@ library(tidyverse)
 
 ```{r}
 #| echo: false
-g=3
+g<-3
 ```
 
 ## Let's visit the website: Homepage

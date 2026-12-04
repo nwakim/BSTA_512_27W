@@ -20,18 +20,22 @@ Answers are not necessarily complete! This is just meant to serve as a check if 
 ```
 
 ```{r setup, include=FALSE}
-library(tidyverse)
-library(rstatix)
-library(broom)
-library(gt)
-library(janitor)
-library(readxl)
-library(gridExtra)
-library(ggfortify)  # autoplot(model)
-library(gtsummary)
-library(describedata) # gladder()
-library(haven)
-library(here)
+pacman::p_load(
+  tidyverse,
+  rstatix,
+  broom,
+  gt,
+  janitor,
+  readxl,
+  gridExtra,
+  ggfortify, # autoplot(model)
+  gtsummary,
+  describedata, # gladder()
+  haven,
+  here,
+  Sleuth3,
+  rio
+)
 ```
 
 ## Questions
@@ -43,8 +47,8 @@ This question and data are adapted from [this textbook](https://catalog.lib.uchi
 In an experiment designed to describe the dose–response curve for vitamin K, individual rats were depleted of their vitamin K reserves and then fed dried liver for 4 days at different dosage levels. The response of each rat was measured as the concentration of a clotting agent needed to clot a sample of its blood in 3 minutes. The results of the experiment on 12 rats are given in the following table; values are expressed in common logarithms for both dose and response.
 
 ```{r}
-clot = read_excel(here("data/CH05Q09.xls"))
-clot %>% gt() %>%
+clot <- import(here("data", "CH05Q09.xls"))
+clot |> gt() |>
   cols_label(RAT = md("**Rat**"),
              LOGCONC = md("**Log10 Concentration (Y)**"),
              LOGDOSE = md("**Log10 Dose (X)**"))
@@ -78,7 +82,7 @@ Here is the code for fitting the model:
 
 ```{r}
 #| echo: false 
-clot_mod <- lm(LOGCONC ~ LOGDOSE, data = clot)
+clot_mod <- clot |> lm(formula = LOGCONC ~ LOGDOSE)
 ```
 
 ```{r}
@@ -91,7 +95,7 @@ summary(clot_mod)
 ::: blue
 ```{r}
 #| echo: false
-anova(clot_mod) %>% tidy() %>% gt()
+anova(clot_mod) |> tidy() |> gt()
 ```
 :::
 
@@ -123,14 +127,14 @@ Not shown bc answer is complete solution
 ::: blue
 ```{r}
 #| echo: false
-anova(clot_mod) %>% tidy() %>% gt()
+anova(clot_mod) |> tidy() |> gt()
 
-clot_anova = anova(clot_mod) %>% tidy()
+clot_anova <- anova(clot_mod) |> tidy()
 
-SSY = sum(clot_anova$sumsq)
-SSR = clot_anova$sumsq[1]
+SSY <- sum(clot_anova$sumsq)
+SSR <- clot_anova$sumsq[1]
 
-(R2 = SSR/SSY)
+(R2 <- SSR/SSY)
 ```
 :::
 
@@ -145,9 +149,7 @@ Not given
 
 ```{r}
 #| message: false
-
-if(!require(Sleuth3)) { install.packages("Sleuth3"); library(Sleuth3) }
-q1_data = ex0824 
+q1_data <- ex0824 
 ```
 
 #### Part a
@@ -183,9 +185,9 @@ Fit the regression model, display the regression table, and write out the fitted
 ::: blue
 ```{r}
 #| echo: false
-q1_model = lm (Rate ~ Age, data = q1_data)
-q1_mod_t = tidy(q1_model)
-q1_mod_t %>% gt()
+q1_model <- q1_data |> lm(formula = Rate ~ Age)
+q1_mod_t <- tidy(q1_model)
+q1_mod_t |> gt()
 ```
 
 $$\begin{aligned}
@@ -237,7 +239,7 @@ ggplot(q1_aug, aes(sample = .resid)) +
 ::: blue
 ```{r}
 #| echo: false
-shapiro.test(q1_aug$.resid) %>% tidy() %>% gt()
+shapiro.test(q1_aug$.resid) |> tidy() |> gt()
 ```
 :::
 
@@ -258,8 +260,8 @@ ggplot(q1_aug, aes(x = Age, y = .resid)) + # may also use y = .std.resid
 ::: blue
 ```{r}
 #| echo: false
-n = nobs(q1_model)
-q1_aug %>% filter(.hat > 6/n) %>%
+n <- nobs(q1_model)
+q1_aug |> filter(.hat > 6/n) |>
   arrange(desc(.hat))
 ```
 :::
@@ -269,7 +271,7 @@ q1_aug %>% filter(.hat > 6/n) %>%
 ::: blue
 ```{r}
 #| echo: false
-q1_aug %>% arrange(desc(.cooksd))
+q1_aug |> arrange(desc(.cooksd))
 ```
 :::
 
@@ -299,7 +301,7 @@ Not given
 
 ```{r}
 #| echo: false
-q1_data2 = q1_data %>%
+q1_data2 <- q1_data |>
   mutate(Rate_log = log(Rate), 
          Rate_sr = sqrt(Rate), 
          Rate_inv_sr = 1/sqrt(Rate))
@@ -348,9 +350,9 @@ ggplot(data = q1_data2, aes(x = Age, y = Rate_inv_sr)) +
 
 **For the log-transformed Rate:**
 ```{r}
-q1_model2 = lm (Rate_log ~ Age, data = q1_data2)
-q1_mod_t2 = tidy(q1_model2)
-q1_mod_t2 %>% gt()
+q1_model2 <- q1_data2 |> lm(formula = Rate_log ~ Age)
+q1_mod_t2 <- tidy(q1_model2)
+q1_mod_t2 |> gt()
 ```
 :::
 

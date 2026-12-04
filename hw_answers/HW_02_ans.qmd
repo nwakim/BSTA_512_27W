@@ -24,16 +24,19 @@ div.blue { background-color:#e6f0ff; border-radius: 5px; padding: 20px;}
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = FALSE)
 
-library(tidyverse)
-library(rstatix)
-library(broom)
-library(broom.helpers)
-library(gt)
-library(janitor)
-library(readxl)
-library(haven)
-library(here)
-library(gtsummary) ## Added this package!!
+pacman::p_load(
+  tidyverse,
+  rstatix,
+  broom,
+  broom.helpers,
+  gt,
+  janitor,
+  readxl,
+  haven,
+  here,
+  gtsummary, ## Added this package!!
+  rio
+)
 
 ```
 
@@ -43,7 +46,7 @@ library(gtsummary) ## Added this package!!
 
 ```{r}
 #| echo: false
-fatal_dep = read_sas(here("data/completedata.sas7bdat"))
+fatal_dep <- import(here("data", "completedata.sas7bdat"))
 ```
 
 #### Part a
@@ -74,11 +77,10 @@ ggplot(data = fatal_dep, aes(x = Fatalism, y = Depression)) +
 #| message: false
 
 
-fd_model = lm(Depression ~ Fatalism, 
-              data = fatal_dep)
+fd_model <- fatal_dep |> lm(formula = Depression ~ Fatalism)
 
-tidy(fd_model) %>% gt() %>%
-  tab_options(table.font.size = 15) %>% fmt_number(decimals = 4)
+tidy(fd_model) |> gt() |>
+  tab_options(table.font.size = 15) |> fmt_number(decimals = 4)
 
 ```
 :::
@@ -89,7 +91,7 @@ tidy(fd_model) %>% gt() %>%
 
 ::: blue
 ```{r}
-fatal_dep2 = fatal_dep %>%
+fatal_dep2 <- fatal_dep |>
   mutate(FatalismC = Fatalism - median(Fatalism))
 ```
 
@@ -120,11 +122,10 @@ ggplot(data = fatal_dep2, aes(x = FatalismC, y = Depression)) +
 #| message: false
 
 
-fd_model2 = lm(Depression ~ FatalismC, 
-              data = fatal_dep2)
+fd_model2 <- fatal_dep2 |> lm(formula = Depression ~ FatalismC)
 
-tidy(fd_model2) %>% gt() %>%
-  tab_options(table.font.size = 15) %>% fmt_number(decimals = 4)
+tidy(fd_model2) |> gt() |>
+  tab_options(table.font.size = 15) |> fmt_number(decimals = 4)
 ```
 
 :::
@@ -141,7 +142,7 @@ tidy(fd_model2) %>% gt() %>%
 ```{r}
 # first install the palmerpenguins package
 # install.packages("palmerpenguins")
-library(palmerpenguins)
+pacman::p_load(palmerpenguins)
 data(penguins)
 
 # run the command below to learn more about the variables in the penguins dataset
@@ -152,8 +153,8 @@ data(penguins)
 
 ::: blue
 ```{r}
-flippers_species_ave <- penguins %>% 
-  group_by(species) %>% 
+flippers_species_ave <- penguins |> 
+  group_by(species) |> 
   summarise(
     flipper_ave = mean(flipper_length_mm, na.rm = T)
     )
@@ -198,8 +199,8 @@ Write out the fitted regression equation that models the flipper length by pengu
 ::: blue
 ```{r}
 # names(penguins)
-model3 <- lm(flipper_length_mm ~ species, data = penguins)
-tidy(model3, conf.int=T) %>% gt() # don't need to have confidence intervals, but it will help in next part
+model3 <- penguins |> lm(formula = flipper_length_mm ~ species)
+tidy(model3, conf.int=T) |> gt() # don't need to have confidence intervals, but it will help in next part
 ```
 :::
 
@@ -217,8 +218,8 @@ Calculate the mean flipper length (and the 95% CI) of penguins in the Chinstrap 
 
 ::: blue
 ```{r}
-newdata = data.frame(species = c("Chinstrap", "Gentoo")) 
-pred = predict(model3, newdata=newdata, interval="confidence")
+newdata <- data.frame(species = c("Chinstrap", "Gentoo")) 
+pred <- predict(model3, newdata=newdata, interval="confidence")
 ```
 
 Chinstrap penguins: `r round(pred[1,1], 2)` mm

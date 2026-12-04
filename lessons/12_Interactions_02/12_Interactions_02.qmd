@@ -25,49 +25,52 @@ execute:
 #| message: false
 #| warning: false
 
-library(tidyverse)
-library(janitor)
-library(knitr)
-library(broom)
-library(rstatix)
-library(gt)
-library(readxl)
-#----------
-# new packages
-# install.packages("describedata")
-library(describedata) # gladder()
-library(gridExtra)   # grid.arrange()
-library(ggfortify)  # autoplot(model)
-# New Day 6
-library(gtsummary)
-
-# New Day 7
-library(plotly) # for plot_ly() command
-library(GGally) # for ggpairs() command 
-library(ggiraphExtra)   # for ggPredict() command
-library(here)
+pacman::p_load(
+  tidyverse,
+  janitor,
+  knitr,
+  broom,
+  rstatix,
+  gt,
+  readxl,
+  #----------
+  # new packages
+  # install.packages("describedata")
+  describedata, # gladder()
+  gridExtra, # grid.arrange()
+  ggfortify, # autoplot(model)
+  # New Day 6
+  gtsummary,
+  # New Day 7
+  plotly, # for plot_ly() command
+  GGally, # for ggpairs() command
+  ggiraphExtra, # for ggPredict() command
+  here,
+  rio
+)
 
 # Load the data - update code if the csv file is not in the same location on your computer
 # If you need to download the file, please go to ur shared folder under Data > Slides
-load(here("data", "gapminder2022.RData"))
-gapm = gapm %>%
+gapm <- import(here("data", "gapminder2022.RData")) |>
+  clean_names()
+gapm <- gapm |>
   mutate(fs_order = case_when(freedom_status == "F" ~ 3,
                                 freedom_status == "PF" ~ 2,
                                 freedom_status == "NF" ~ 1), 
-         freedom_status = fct_relevel(freedom_status, "NF", "PF", "F")) %>%
+         freedom_status = fct_relevel(freedom_status, "NF", "PF", "F")) |>
   mutate(income_level_4 = fct_relevel(income_level_4, 
                                       "Low income", 
                                       "Lower middle income",
                                       "Upper middle income",
-                                      "High income")) %>%
+                                      "High income")) |>
   mutate(income_level_2 = case_when(income_level_4 %in% c("Low income", "Lower middle income") ~ "Lower income",
-                                      income_level_4 %in% c("Upper middle income", "High income") ~ "Higher income")) %>%
-  mutate(income_level_2 = fct_relevel(income_level_2, "Lower income", "Higher income")) %>%
+                                      income_level_4 %in% c("Upper middle income", "High income") ~ "Higher income")) |>
+  mutate(income_level_2 = fct_relevel(income_level_2, "Lower income", "Higher income")) |>
   mutate(CP_c = cell_phones_100 - mean(cell_phones_100, na.rm=T))
 
-mlr1 <- gapm %>% lm(formula = life_exp ~ cell_phones_100 + vax_rate)
+mlr1 <- gapm |> lm(formula = life_exp ~ cell_phones_100 + vax_rate)
 
-gapm2 = gapm %>% select(cell_phones_100, life_exp, vax_rate, freedom_status, income_level_4, basic_sani)
+gapm2 <- gapm |> select(cell_phones_100, life_exp, vax_rate, freedom_status, income_level_4, basic_sani)
 ```
 
 
@@ -151,9 +154,9 @@ In R:
 
 ```{r}
 #| echo: true
-m_int_wr_inc = gapm %>% 
+m_int_wr_inc <- gapm |> 
   lm(formula = life_exp ~ income_level_2 + freedom_status + income_level_2*freedom_status)
-m_int_wr_inc = gapm %>% 
+m_int_wr_inc <- gapm |> 
   lm(formula = life_exp ~ income_level_2*freedom_status)
 ```
 
@@ -162,8 +165,8 @@ m_int_wr_inc = gapm %>%
 ```{r}
 #| echo: true
 
-tidy_m_int_wr_inc = tidy(m_int_wr_inc, conf.int=T)
-tidy_m_int_wr_inc %>% gt() %>% tab_options(table.font.size = 35) %>% fmt_number(decimals = 3)
+tidy_m_int_wr_inc <- tidy(m_int_wr_inc, conf.int=T)
+tidy_m_int_wr_inc |> gt() |> tab_options(table.font.size = 35) |> fmt_number(decimals = 3)
 ```
 
 $$\begin{aligned}
@@ -429,9 +432,9 @@ $$\begin{aligned}LE = &\beta_0 + \beta_1 I(\text{high income}) + \beta_2 I(\text
 
 ```{r}
 #| echo: true
-m_int_wr_inc_red = gapm %>% 
+m_int_wr_inc_red <- gapm |> 
   lm(formula = life_exp ~ income_level_2 + freedom_status)
-m_int_wr_inc_full = gapm %>% 
+m_int_wr_inc_full <- gapm |> 
   lm(formula = life_exp ~ income_level_2*freedom_status)
 ```
 
@@ -440,8 +443,8 @@ m_int_wr_inc_full = gapm %>%
 #| code-fold: true
 #| code-summary: "Display the ANOVA table with F-statistic and p-value"
 
-anova_table = anova(m_int_wr_inc_red, m_int_wr_inc_full)
-anova_table %>% tidy() %>% gt() %>% tab_options(table.font.size = 35) %>% 
+anova_table <- anova(m_int_wr_inc_red, m_int_wr_inc_full)
+anova_table |> tidy() |> gt() |> tab_options(table.font.size = 35) |> 
   fmt_number(decimals = 3)
 ```
 
@@ -481,8 +484,8 @@ anova_table %>% tidy() %>% gt() %>% tab_options(table.font.size = 35) %>%
 ::: {.column width="60%"}
 ```{r fig.height=4, fig.width=6, warning=F, fig.align='center'}
 #| echo: false
-m_int_vr = lm(life_exp ~ cell_phones_100*vax_rate, data = gapm)
-(mr1_2d = ggPredict(m_int_vr, interactive = T) )
+m_int_vr <- gapm |> lm(formula = life_exp ~ cell_phones_100*vax_rate)
+(mr1_2d <- ggPredict(m_int_vr, interactive = T) )
 ```
 :::
 :::
@@ -501,11 +504,11 @@ $$ LE = \beta_0 + \beta_1 CP^c + \beta_2 VR^c + \beta_3 CP^c \cdot VR^c + \epsil
 #| code-fold: true
 #| code-summary: "Code to center CP and VR"
 #| echo: true
-gapm = gapm %>% 
+gapm <- gapm |> 
   mutate(CP_c = cell_phones_100 - mean(cell_phones_100), 
          VR_c = vax_rate - mean(vax_rate))
-mean_VR = mean(gapm$vax_rate) %>% round(digits = 2)
-mean_CP = mean(gapm$cell_phones_100) %>% round(digits = 2)
+mean_VR <- mean(gapm$vax_rate) |> round(digits = 2)
+mean_CP <- mean(gapm$cell_phones_100) |> round(digits = 2)
 ```
 
 In R:
@@ -513,7 +516,7 @@ In R:
 ```{r}
 #| echo: true
 
-m_int_vr = gapm %>% lm(formula = life_exp ~ CP_c + VR_c + CP_c*VR_c)
+m_int_vr <- gapm |> lm(formula = life_exp ~ CP_c + VR_c + CP_c*VR_c)
 ```
 
 OR
@@ -521,15 +524,15 @@ OR
 ```{r}
 #| echo: true
 
-m_int_vr = gapm %>% lm(formula = life_exp ~ CP_c*VR_c)
+m_int_vr <- gapm |> lm(formula = life_exp ~ CP_c*VR_c)
 ```
 
 ## Displaying the regression table and writing fitted regression equation
 
 ```{r}
 #| echo: true
-tidy_m_vr = tidy(m_int_vr, conf.int=T) 
-tidy_m_vr %>% gt() %>% tab_options(table.font.size = 35) %>% fmt_number(decimals = 5)
+tidy_m_vr <- tidy(m_int_vr, conf.int=T) 
+tidy_m_vr |> gt() |> tab_options(table.font.size = 35) |> fmt_number(decimals = 5)
 ```
 
 $$ \begin{aligned}
@@ -549,10 +552,10 @@ To identify different lines, we need to pick example vaccination rates:
 ```{r}
 #| echo: false
 
-vax_diff = 5
-vax_rate1 = mean_VR - vax_diff
-vax_rate2 = mean_VR
-vax_rate3 = mean_VR + vax_diff
+vax_diff <- 5
+vax_rate1 <- mean_VR - vax_diff
+vax_rate2 <- mean_VR
+vax_rate3 <- mean_VR + vax_diff
 ```
 
 ::: columns
@@ -694,9 +697,9 @@ LE = & \beta_0 + \beta_1 CP^c + \beta_2 VR^c + \\ & \beta_3 CP^c \cdot VR^c + \e
 
 ```{r}
 #| echo: true
-m_int_vr_red = gapm %>% 
+m_int_vr_red <- gapm |> 
   lm(formula = life_exp ~ CP_c + VR_c)
-m_int_vr_full = gapm %>%
+m_int_vr_full <- gapm |>
   lm(formula = life_exp ~ CP_c + VR_c + CP_c*VR_c)
 ```
 
@@ -707,8 +710,8 @@ m_int_vr_full = gapm %>%
 #| code-summary: "Display the ANOVA table with F-statistic and p-value"
 #| echo: true
 
-anova_table2 = anova(m_int_vr_red, m_int_vr_full) 
-anova_table2 %>% tidy() %>% gt() %>% tab_options(table.font.size = 35) %>% 
+anova_table2 <- anova(m_int_vr_red, m_int_vr_full) 
+anova_table2 |> tidy() |> gt() |> tab_options(table.font.size = 35) |> 
   fmt_number(decimals = 3)
 ```
 
@@ -805,8 +808,8 @@ For $\widehat\beta_1 + `r vax_diff` \widehat\beta_3$:
 ```{r}
 #| echo: true
 
-library(gmodels)
-m_int_vr %>% estimable(
+pacman::p_load(gmodels)
+m_int_vr |> estimable(
                    c("(Intercept)" = 0,      # beta0
                      "CP_c"       = 1,      # beta1
                      "VR_c"        = 0,      # beta2
@@ -815,7 +818,7 @@ m_int_vr %>% estimable(
 ```
 
 ```{r}
-m_int_vr_101 = m_int_vr %>% estimable(
+m_int_vr_101 <- m_int_vr |> estimable(
                    c("(Intercept)" = 0,      # beta0
                      "CP_c"       = 1,      # beta1
                      "VR_c"        = 0,      # beta2
@@ -832,12 +835,12 @@ m_int_vr_101 = m_int_vr %>% estimable(
 ```{r}
 #| echo: true
 
-m_int_inc2 = gapm %>% 
+m_int_inc2 <- gapm |> 
   lm(formula = life_exp ~ CP_c*income_level_2)
 ```
 
 ```{r}
-coef_centered = tidy(m_int_inc2, conf.int=T)
+coef_centered <- tidy(m_int_inc2, conf.int=T)
 ```
 
 $$ \begin{aligned}
@@ -885,7 +888,7 @@ $$ \begin{aligned}
 #| echo: true
 
 names(m_int_inc2$coefficients) # I just need to see the exact names
-m_int_inc2 %>% estimable(
+m_int_inc2 |> estimable(
                    c("(Intercept)" = 0,      # beta0
                      "CP_c"       = 1,      # beta1
                      "income_level_2Higher income" = 0,      # beta2
@@ -894,7 +897,7 @@ m_int_inc2 %>% estimable(
 ```
 
 ```{r}
-m_int_high_inc = m_int_inc2 %>% estimable(
+m_int_high_inc <- m_int_inc2 |> estimable(
                    c("(Intercept)" = 0,      # beta0
                      "CP_c"       = 1,      # beta1
                      "income_level_2Higher income" = 0,      # beta2
@@ -909,7 +912,7 @@ m_int_high_inc = m_int_inc2 %>% estimable(
 ## If our example had an effect measure modifier
 
 ```{r}
-m_int_low_inc = m_int_inc2 %>% estimable(
+m_int_low_inc <- m_int_inc2 |> estimable(
                    c("(Intercept)" = 0,      # beta0
                      "CP_c"       = 0,      # beta1
                      "income_level_2Higher income" = 1,      # beta2

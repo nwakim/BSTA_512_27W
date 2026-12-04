@@ -50,5 +50,5 @@ But for an example from our class... centering female literacy rate can help us 
 ```{r}
 #| echo: false
 
-g=3
+g<-3
 ```

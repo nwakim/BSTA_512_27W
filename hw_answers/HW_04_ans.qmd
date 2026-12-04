@@ -22,19 +22,22 @@ Answers are not necessarily complete! This is just meant to serve as a check if 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE, fig.height = 4, fig.width = 6, fig.align = "center")
 
-library(tidyverse)
-library(rstatix)
-library(broom.helpers)
-library(broom)
-library(gt)
-library(janitor)
-library(readxl)
-library(gridExtra)
-library(ggfortify)  # autoplot(model)
-library(gtsummary)
-library(describedata) # gladder()
-library(haven)
-library(here)
+pacman::p_load(
+  tidyverse,
+  rstatix,
+  broom.helpers,
+  broom,
+  gt,
+  janitor,
+  readxl,
+  gridExtra,
+  ggfortify, # autoplot(model)
+  gtsummary,
+  describedata, # gladder()
+  haven,
+  here,
+  rio
+)
 ```
 
 ## Questions
@@ -42,7 +45,7 @@ library(here)
 ### Question 1 {#sec-L09-MLR}
 
 ```{r}
-dep_df = read_sas(here("data/completedata.sas7bdat"))
+dep_df <- import(here("data", "completedata.sas7bdat"))
 ```
 
 #### Part a
@@ -51,13 +54,12 @@ dep_df = read_sas(here("data/completedata.sas7bdat"))
 
 ```{r}
 #| echo: false
-q2_mod_f1 = lm(Depression ~ Fatalism + Optimism + Spirituality, 
-                data = dep_df)
+q2_mod_f1 <- dep_df |> lm(formula = Depression ~ Fatalism + Optimism + Spirituality)
 
-q2_mod_ft = tidy(q2_mod_f1, conf.int = T)
+q2_mod_ft <- tidy(q2_mod_f1, conf.int = T)
 
-q2_mod_ft %>% gt() %>%
-  tab_options(table.font.size = 15) %>% fmt_number(decimals = 4)
+q2_mod_ft |> gt() |>
+  tab_options(table.font.size = 15) |> fmt_number(decimals = 4)
 ```
 
 Another fun way to display: 
@@ -94,7 +96,7 @@ $$\begin{aligned}
 
 ```{r}
 #| echo: false
-dep_df = read_sas(here("data/completedata.sas7bdat"))
+dep_df <- import(here("data", "completedata.sas7bdat"))
 ```
 
 #### Part a
@@ -106,10 +108,9 @@ Fit the regression model with all the covariates (Fatalism, Optimism, Spirituali
 #| echo: false
 
 
-q2_mod_f1 = lm(Depression ~ Fatalism + Optimism + Spirituality, 
-                data = dep_df)
+q2_mod_f1 <- dep_df |> lm(formula = Depression ~ Fatalism + Optimism + Spirituality)
 
-q2_mod_ft = tidy(q2_mod_f1, conf.int = T)
+q2_mod_ft <- tidy(q2_mod_f1, conf.int = T)
 
 tbl_regression(q2_mod_f1, intercept = T)
 ```
@@ -126,11 +127,9 @@ Does at least one of the covariates contribute significantly to the prediction o
 ```{r}
 #| echo: false
 
-q2_mod_f1 = lm(Depression ~ Fatalism + Optimism + Spirituality, 
-            data = dep_df) # already ran in earlier part
-q2_mod_r1 = lm(Depression ~ 1, 
-            data = dep_df) 
-anova(q2_mod_r1, q2_mod_f1) %>% tidy() %>% gt() %>% fmt_number(decimals = 4)
+q2_mod_f1 <- dep_df |> lm(formula = Depression ~ Fatalism + Optimism + Spirituality) # already ran in earlier part
+q2_mod_r1 <- dep_df |> lm(formula = Depression ~ 1) 
+anova(q2_mod_r1, q2_mod_f1) |> tidy() |> gt() |> fmt_number(decimals = 4)
 ```
 :::
 
@@ -141,11 +140,9 @@ Does the addition of Spirituality add significantly to the prediction of Depress
 ::: blue
 ```{r}
 #| echo: false
-q2_mod_f2 = lm(Depression ~ Fatalism + Optimism + Spirituality, 
-            data = dep_df) # already ran in earlier part
-q2_mod_r2 = lm(Depression ~ Fatalism + Optimism, 
-            data = dep_df) 
-anova(q2_mod_r2, q2_mod_f2) %>% tidy() %>% gt() %>% fmt_number(decimals = 2)
+q2_mod_f2 <- dep_df |> lm(formula = Depression ~ Fatalism + Optimism + Spirituality) # already ran in earlier part
+q2_mod_r2 <- dep_df |> lm(formula = Depression ~ Fatalism + Optimism) 
+anova(q2_mod_r2, q2_mod_f2) |> tidy() |> gt() |> fmt_number(decimals = 2)
 ```
 :::
 
@@ -154,11 +151,9 @@ anova(q2_mod_r2, q2_mod_f2) %>% tidy() %>% gt() %>% fmt_number(decimals = 2)
 ::: blue
 ```{r}
 #| echo: false
-q2_mod_f3 = lm(Depression ~ Fatalism + Optimism + Spirituality, 
-            data = dep_df) # already ran in earlier part
-q2_mod_r3 = lm(Depression ~ Fatalism, 
-            data = dep_df) 
-anova(q2_mod_r3, q2_mod_f3) %>% tidy() %>% gt() %>% fmt_number(decimals = 2)
+q2_mod_f3 <- dep_df |> lm(formula = Depression ~ Fatalism + Optimism + Spirituality) # already ran in earlier part
+q2_mod_r3 <- dep_df |> lm(formula = Depression ~ Fatalism) 
+anova(q2_mod_r3, q2_mod_f3) |> tidy() |> gt() |> fmt_number(decimals = 2)
 ```
 :::
 
@@ -167,7 +162,7 @@ anova(q2_mod_r3, q2_mod_f3) %>% tidy() %>% gt() %>% fmt_number(decimals = 2)
 
 ```{r}
 #| echo: false
-protein <- read_excel(here("data/CH12Q03.xls")) # change this to the appropriate file location
+protein <- import(here("data", "CH12Q03.xls")) # change this to the appropriate file location
 ```
 
 #### Part a
@@ -177,7 +172,7 @@ Using R, make a variable that is a factor for Diet. Make sure to check what valu
 ::: blue
 ```{r}
 #| include: false
-protein = protein %>%
+protein <- protein |>
   mutate(DIET = factor(DIET, levels = c("POOR", "RICH")))
 ```
 
@@ -192,13 +187,13 @@ At a level of significance $\alpha = 0.10$, test whether protein diet modifies t
 
 ```{r}
 #| echo: false
-mod_diet_red = lm(HT ~ AGE + DIET, data = protein)
-mod_diet_full = lm(HT ~ AGE + DIET + AGE * DIET, data = protein)
+mod_diet_red <- protein |> lm(formula = HT ~ AGE + DIET)
+mod_diet_full <- protein |> lm(formula = HT ~ AGE + DIET + AGE * DIET)
 ```
 
 ```{r}
 #| echo: false
-anova(mod_diet_red, mod_diet_full) %>% tidy() %>% gt() %>% fmt_number(decimals = 4)
+anova(mod_diet_red, mod_diet_full) |> tidy() |> gt() |> fmt_number(decimals = 4)
 ```
 :::
 
@@ -235,7 +230,7 @@ $$\widehat{\text{Height}}|\text{Age}, \text{Diet} = ??$$
 ```{r}
 #| echo: false
 
-HDL_factors <- read_excel(here("data/CH09Q05.xls")) # change this to the appropriate file location
+HDL_factors <- import(here("data", "CH09Q05.xls")) # change this to the appropriate file location
 ```
 
 #### Part a
@@ -245,12 +240,12 @@ Use $\alpha= 0.05$, test whether if there is a crude association between HDL mea
 ::: blue
 ```{r}
 #| echo: false
-model_X1 = lm(Y ~ X1, data = HDL_factors)
+model_X1 <- HDL_factors |> lm(formula = Y ~ X1)
 ```
 
 ```{r}
 #| echo: false
-anova(model_X1) %>% tidy() %>% gt() %>% fmt_number(decimals = 3)
+anova(model_X1) |> tidy() |> gt() |> fmt_number(decimals = 3)
 ```
 
 :::
@@ -262,11 +257,11 @@ Sometimes simple linear regression leads us to believe that there is no associat
 ::: blue
 ```{r}
 #| echo: false
-mod_X1_X2_full = lm(Y ~ X1 + X2 + X1*X2, data = HDL_factors)
-mod_X1_X2_red = lm(Y ~ X1 + X2, data = HDL_factors)
+mod_X1_X2_full <- HDL_factors |> lm(formula = Y ~ X1 + X2 + X1*X2)
+mod_X1_X2_red <- HDL_factors |> lm(formula = Y ~ X1 + X2)
 
-anova(mod_X1_X2_red, mod_X1_X2_full) %>% tidy() %>% 
-  gt() %>% fmt_number(decimals = 3)
+anova(mod_X1_X2_red, mod_X1_X2_full) |> tidy() |> 
+  gt() |> fmt_number(decimals = 3)
 ```
 :::
 

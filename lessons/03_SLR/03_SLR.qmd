@@ -30,19 +30,22 @@ editor:
 #| message: false
 #| warning: false
 
-library(tidyverse)    
-library(openintro)
-library(janitor)
-library(rstatix)
-library(knitr)
-library(gtsummary)
-library(moderndive)
-library(gt)
-library(broom) 
-library(here) 
-library(pwr) 
-library(gridExtra) # NEW!!!
-library(readxl)
+pacman::p_load(
+  tidyverse,
+  openintro,
+  janitor,
+  rstatix,
+  knitr,
+  gtsummary,
+  moderndive,
+  gt,
+  broom,
+  here,
+  pwr,
+  gridExtra, # NEW!!!
+  readxl,
+  rio
+)
 
 # set ggplot theme for slides 
 theme_set(theme_bw(base_size = 22))
@@ -166,10 +169,12 @@ Model Use (Inference)
 #| fig-width: 11
 #| echo: false
 
-load(here("data", "gapminder2022.RData"))
+gapm <- import(here("data", "gapminder2022.RData")) |>
+
+  clean_names()
 #gapm1 <- read_excel(here("data/Gapminder_vars_2011.xlsx"), na = "NA")
 
-gapm_slr_plot = gapm %>%
+gapm_slr_plot <- gapm |>
   ggplot(aes(x = cell_phones_100,
              y = life_exp)) +
   geom_point(size = 4) +
@@ -183,8 +188,8 @@ gapm_slr_plot = gapm %>%
 
 gapm_slr_plot
 
-model1 <- gapm %>% lm(formula = life_exp ~ cell_phones_100)
-tidy_model1 = tidy(model1)
+model1 <- gapm |> lm(formula = life_exp ~ cell_phones_100)
+tidy_model1 <- tidy(model1)
 ```
 :::
 
@@ -208,7 +213,7 @@ Life expectancy vs. cell phones
 :::
 
 ::: heq
-$$\widehat{\text{life expectancy}} =  `r tidy_model1$estimate[1] %>% round(digits=2)` + `r tidy_model1$estimate[2] %>% round(digits=3)`\cdot\text{cell phones}$$
+$$\widehat{\text{life expectancy}} =  `r tidy_model1$estimate[1] |> round(digits=2)` + `r tidy_model1$estimate[2] |> round(digits=3)`\cdot\text{cell phones}$$
 :::
 
 ## Reference: How did I code that? {.smaller}
@@ -220,7 +225,7 @@ $$\widehat{\text{life expectancy}} =  `r tidy_model1$estimate[1] %>% round(digit
 #| fig-width: 11
 #| fig-align: center
 
-gapm %>%
+gapm |>
   ggplot(aes(x = cell_phones_100,
              y = life_exp)) +
   geom_point(size = 4) +
@@ -266,7 +271,8 @@ gapm %>%
 -   Load data
 
 ```{r}
-load(here("data", "gapminder2022.RData"))
+gapm <- import(here("data", "gapminder2022.RData")) |>
+  clean_names()
 ```
 
 ## Get to know the data (2/3)
@@ -286,9 +292,9 @@ glimpse(gapm)
 -   Get a sense of the summary statistics
 
 ```{r}
-gapm %>% 
+gapm |> 
   select(cell_phones_100,
-         life_exp) %>% 
+         life_exp) |> 
   summary()
 ```
 
@@ -301,7 +307,7 @@ gapm %>%
 #| fig-height: 8
 #| fig-width: 8
 
-cell_phone_hist = gapm %>%
+cell_phone_hist <- gapm |>
   ggplot(aes(x = cell_phones_100)) +
   geom_histogram() +
   labs(x = "Cell phones per 100 people",
@@ -311,7 +317,7 @@ cell_phone_hist = gapm %>%
         axis.text = element_text(size = 18), 
         title = element_text(size = 20))
 
-life_exp_hist = gapm %>%
+life_exp_hist <- gapm |>
   ggplot(aes(x = life_exp)) +
   geom_histogram() +
   labs(x = "Life expectancy (years)",
@@ -377,7 +383,7 @@ gapm_slr_plot
 :::
 
 ::: heq
-$$\widehat{\text{life expectancy}} =  `r tidy_model1$estimate[1] %>% round(digits=2)` + `r tidy_model1$estimate[2] %>% round(digits=3)`\cdot\text{cell phones}$$
+$$\widehat{\text{life expectancy}} =  `r tidy_model1$estimate[1] |> round(digits=2)` + `r tidy_model1$estimate[2] |> round(digits=3)`\cdot\text{cell phones}$$
 :::
 
 ## Association vs. prediction
@@ -411,7 +417,7 @@ Prediction
 :::
 :::
 
-$$\widehat{\text{life expectancy}} =  `r tidy_model1$estimate[1] %>% round(digits=2)` + `r tidy_model1$estimate[2] %>% round(digits=3)`\cdot\text{cell phones}$$
+$$\widehat{\text{life expectancy}} =  `r tidy_model1$estimate[1] |> round(digits=2)` + `r tidy_model1$estimate[2] |> round(digits=3)`\cdot\text{cell phones}$$
 
 ```{r}
 #| fig-height: 7
@@ -930,7 +936,7 @@ residuals: $\widehat\epsilon = Y - \widehat{Y}$
 #| fig-align: center
 # code from https://drsimonj.svbtle.com/visualising-residuals
 
-model1 <- gapm %>% lm(formula = life_exp ~ cell_phones_100)
+model1 <- gapm |> lm(formula = life_exp ~ cell_phones_100)
 regression_points <- augment(model1)
 # summary(model1)
 # sum(model1$residuals^2)
@@ -1296,7 +1302,7 @@ $$\begin{aligned}
 ```{r}
 #| out-height: 800px 
 
-model1 <- gapm %>% lm(formula = life_exp ~ cell_phones_100)
+model1 <- gapm |> lm(formula = life_exp ~ cell_phones_100)
 ```
 
  
@@ -1308,8 +1314,8 @@ In the general form:
 ```{r}
 #| eval: false
 
-lm( Y ~ X, data = dataset_name)
-dataset_name %>% lm( formula = Y ~ X )
+dataset_name |> lm(formula = Y ~ X)
+dataset_name |> lm( formula = Y ~ X )
 ```
 
 ## Regression in R: `lm()` + `summary()`
@@ -1317,7 +1323,7 @@ dataset_name %>% lm( formula = Y ~ X )
 ```{r}
 #| out-height: 800px 
 
-model1 <- gapm %>% lm(formula = life_exp ~ cell_phones_100)
+model1 <- gapm |> lm(formula = life_exp ~ cell_phones_100)
 summary(model1)
 ```
 
@@ -1327,8 +1333,8 @@ summary(model1)
  
 
 ```{r}
-tidy(model1) %>% 
-  gt() %>% 
+tidy(model1) |> 
+  gt() |> 
   tab_options(table.font.size = 45)
 ```
 
@@ -1337,13 +1343,13 @@ tidy(model1) %>%
 -   Regression equation for our model (which we saw a looong time ago):
 
 ::: heq
-$$\widehat{\text{life expectancy}} =  `r tidy_model1$estimate[1] %>% round(digits=2)` + `r tidy_model1$estimate[2] %>% round(digits=3)`\cdot\text{cell phones}$$
+$$\widehat{\text{life expectancy}} =  `r tidy_model1$estimate[1] |> round(digits=2)` + `r tidy_model1$estimate[2] |> round(digits=3)`\cdot\text{cell phones}$$
 :::
 
 ## How do we interpret the coefficients?
 
 ::: heq
-$$\widehat{\text{life expectancy}} =  `r tidy_model1$estimate[1] %>% round(digits=2)` + `r tidy_model1$estimate[2] %>% round(digits=3)`\cdot\text{cell phones}$$
+$$\widehat{\text{life expectancy}} =  `r tidy_model1$estimate[1] |> round(digits=2)` + `r tidy_model1$estimate[2] |> round(digits=3)`\cdot\text{cell phones}$$
 :::
 
 -   **Intercept ($\hat{\beta}_0$)**

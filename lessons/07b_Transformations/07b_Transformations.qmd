@@ -30,21 +30,25 @@ editor:
 #| message: false
 #| warning: false
 
-library(tidyverse)
-library(gt)
-library(broom)
-library(here)
-library(gridExtra)    # grid.arrange()
-library(describedata) # gladder()
+pacman::p_load(
+  tidyverse,
+  gt,
+  broom,
+  here,
+  gridExtra, # grid.arrange()
+  describedata, # gladder()
+  rio,
+  janitor
+)
 
 knitr::opts_chunk$set(echo = TRUE, fig.height=6, fig.width=8,
                       message = FALSE, warning = FALSE)
 theme_set(theme_bw(base_size = 22))
 
 # Helper to print regression tables the same way throughout
-reg_gt = function(model) {
-  tidy(model, conf.int = TRUE) %>% gt() %>%
-    tab_options(table.font.size = 36) %>%
+reg_gt <- function(model) {
+  tidy(model, conf.int = TRUE) |> gt() |>
+    tab_options(table.font.size = 36) |>
     fmt_number(decimals = 3)
 }
 ```
@@ -52,8 +56,10 @@ reg_gt = function(model) {
 ```{r}
 #| include: false
 
-load(here("data", "gapminder2022.RData"))
-gapm = gapm %>%
+gapm <- import(here("data", "gapminder2022.RData")) |>
+
+  clean_names()
+gapm <- gapm |>
   mutate(co2_bil = co2_emissions / 1e9)   # CO2 emissions in billions of tonnes
 ```
 
@@ -314,7 +320,7 @@ gladder(gapm$life_exp)
 -   Helpful to make new variables with the transformation in your dataset
 
 ```{r}
-gapm = gapm %>%
+gapm <- gapm |>
   mutate(LE_2 = life_exp^2,
          LE_3 = life_exp^3,
          BS_2 = basic_sani^2,
@@ -336,11 +342,11 @@ gapm = gapm %>%
 ## Fit the models
 
 ```{r}
-model1 = lm(life_exp ~ basic_sani, data = gapm)
-model2 = lm(LE_2 ~ basic_sani, data = gapm)
-model3 = lm(LE_3 ~ basic_sani, data = gapm)
-model4 = lm(life_exp ~ basic_sani + BS_2, data = gapm)
-model5 = lm(life_exp ~ basic_sani + BS_2 + BS_3, data = gapm)
+model1 <- gapm |> lm(formula = life_exp ~ basic_sani)
+model2 <- gapm |> lm(formula = LE_2 ~ basic_sani)
+model3 <- gapm |> lm(formula = LE_3 ~ basic_sani)
+model4 <- gapm |> lm(formula = life_exp ~ basic_sani + BS_2)
+model5 <- gapm |> lm(formula = life_exp ~ basic_sani + BS_2 + BS_3)
 ```
 
 
@@ -349,8 +355,8 @@ model5 = lm(life_exp ~ basic_sani + BS_2 + BS_3, data = gapm)
 
 ```{r}
 #| eval: false
-lm(life_exp ~ basic_sani + I(basic_sani^2), data = gapm)
-lm(log(life_exp) ~ basic_sani, data = gapm)
+gapm |> lm(formula = life_exp ~ basic_sani + I(basic_sani^2))
+gapm |> lm(formula = log(life_exp) ~ basic_sani)
 ```
 
 -   `I()` tells R to do the math ( `^` means something else inside a formula)
@@ -363,8 +369,8 @@ lm(log(life_exp) ~ basic_sani, data = gapm)
 #| fig-height: 6
 #| fig-align: center
 
-aug_plot = function(model, yvar, title) {
-  augment(model, data = gapm) %>%
+aug_plot <- function(model, yvar, title) {
+  augment(model, data = gapm) |>
     ggplot(aes(x = basic_sani, y = {{ yvar }})) +
     geom_point() +
     geom_line(aes(y = .fitted), color = "#213c96", linewidth = 1.2) +
@@ -391,8 +397,8 @@ grid.arrange(aug_plot(model1, life_exp, "Mod1: LE ~ BS"),
 #| fig-height: 6
 #| fig-align: center
 
-resid_plot = function(model, title) {
-  augment(model) %>%
+resid_plot <- function(model, title) {
+  augment(model) |>
     ggplot(aes(x = .fitted, y = .resid)) +
     geom_point() +
     geom_hline(yintercept = 0, color = "#FF8021") +
@@ -427,7 +433,7 @@ reg_gt(model4)
 -   Easier to interpret with **predictions** at meaningful values:
 
 ```{r}
-new_bs = data.frame(basic_sani = c(50, 75, 100)) %>% 
+new_bs <- data.frame(basic_sani = c(50, 75, 100)) |> 
   mutate(BS_2 = basic_sani^2)     # predict() needs every variable in the model
 predict(model4, newdata = new_bs, interval = "confidence")
 ```
@@ -475,7 +481,7 @@ predict(model4, newdata = new_bs, interval = "confidence")
 #| fig-height: 5.5
 #| fig-align: center
 
-p_raw = ggplot(gapm, aes(x = co2_bil, y = life_exp)) +
+p_raw <- ggplot(gapm, aes(x = co2_bil, y = life_exp)) +
   geom_point(size = 2) +
   geom_smooth(method = "lm", color = "#F14124", se = F) +
   geom_smooth(method = "loess", color = "#34AC8B", se = F) +
@@ -483,7 +489,7 @@ p_raw = ggplot(gapm, aes(x = co2_bil, y = life_exp)) +
        title = "Original scale") +
   theme_bw(base_size = 18)
 
-p_log = ggplot(gapm, aes(x = log(co2_emissions), y = life_exp)) +
+p_log <- ggplot(gapm, aes(x = log(co2_emissions), y = life_exp)) +
   geom_point(size = 2) +
   geom_smooth(method = "lm", color = "#F14124", se = F) +
   geom_smooth(method = "loess", color = "#34AC8B", se = F) +
@@ -503,13 +509,13 @@ grid.arrange(p_raw, p_log, nrow = 1)
 ## Case 1: log-transform $X$
 
 ```{r}
-model_logx = lm(life_exp ~ log(co2_emissions), data = gapm)
+model_logx <- gapm |> lm(formula = life_exp ~ log(co2_emissions))
 ```
 
 ```{r}
 #| echo: false
 reg_gt(model_logx)
-b_logx = coef(model_logx)[2]
+b_logx <- coef(model_logx)[2]
 ```
 
 -   $\widehat{LE} = `r round(coef(model_logx)[1], 2)` + `r round(b_logx, 3)` \cdot \log(CO2)$
@@ -539,20 +545,20 @@ confint(model_logx)[2, ] * log(2)
 
 
 
--   Compare the fit: $R^2$ goes from `r round(glance(lm(life_exp ~ co2_bil, data = gapm))$r.squared, 3)` on the original scale to `r round(glance(model_logx)$r.squared, 3)` with $\log(X)$
+-   Compare the fit: $R^2$ goes from `r round(glance(gapm |> lm(formula = life_exp ~ co2_bil))$r.squared, 3)` on the original scale to `r round(glance(model_logx)$r.squared, 3)` with $\log(X)$
 
 ## Case 2: log-transform $Y$
 
 -   Now let's treat CO2 emissions as the **outcome** and basic sanitation as the predictor
 
 ```{r}
-model_logy = lm(log(co2_emissions) ~ basic_sani, data = gapm)
+model_logy <- gapm |> lm(formula = log(co2_emissions) ~ basic_sani)
 ```
 
 ```{r}
 #| echo: false
 reg_gt(model_logy)
-b_logy = coef(model_logy)[2]
+b_logy <- coef(model_logy)[2]
 ```
 
 -   $\widehat{\log(CO2)} = `r round(coef(model_logy)[1], 2)` + `r round(b_logy, 3)` \cdot BS$
@@ -586,13 +592,13 @@ For every 10 percentage point increase in basic sanitation access, CO2 emissions
 ## Case 3: log-transform both $X$ and $Y$
 
 ```{r}
-model_loglog = lm(log(co2_emissions) ~ log(cell_phones_100), data = gapm)
+model_loglog <- gapm |> lm(formula = log(co2_emissions) ~ log(cell_phones_100))
 ```
 
 ```{r}
 #| echo: false
 reg_gt(model_loglog)
-b_ll = coef(model_loglog)[2]
+b_ll <- coef(model_loglog)[2]
 ```
 
 -   $\widehat\beta_1$ is an **elasticity**: a 1% increase in $X$ goes with about a $\widehat\beta_1$% change in $Y$
@@ -641,7 +647,7 @@ For every 10% increase in cell phones per 100 people, CO2 emissions are `r round
 -   Give `predict()` the **original** $X$ value: R applies the transformation for you (if you transformed inside the formula)
 
 ```{r}
-new_country = data.frame(co2_emissions = c(1e8, 1e9, 1e10))
+new_country <- data.frame(co2_emissions = c(1e8, 1e9, 1e10))
 predict(model_logx, newdata = new_country, interval = "confidence")
 ```
 
@@ -654,7 +660,7 @@ predict(model_logx, newdata = new_country, interval = "confidence")
 -   `predict()` gives the prediction on the **log scale**
 
 ```{r}
-pred_log = predict(model_logy, newdata = data.frame(basic_sani = 90),
+pred_log <- predict(model_logy, newdata = data.frame(basic_sani = 90),
                    interval = "confidence")
 pred_log
 ```

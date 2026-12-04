@@ -60,7 +60,7 @@ Wednesdays    1:00 PM -- 2:50 PM PST
 
 ```{r}
 #| echo: false
-g=3
+g<-3
 ```
 
 ## Materials

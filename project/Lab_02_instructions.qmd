@@ -26,10 +26,12 @@ Ready to be worked on! (Nicky, 1/23/26)
 # PLEASE DO NOT REMOVE THIS CODE CHUNK!!!
 ### ADD YOUR LIBRARIES HERE!!! ####
 
-library(tidyverse)
-library(gtsummary)
-library(here)
-if(!require(lubridate)) { install.packages("lubridate"); library(lubridate) }
+pacman::p_load(
+  tidyverse,
+  gtsummary,
+  here,
+  lubridate
+)
 #load("~/Library/CloudStorage/OneDrive-OregonHealth&ScienceUniversity/Teaching/Datasets/Implicit_anti_fat_bias/Data/Data_2021/iat_data.rda")
 load(here("../Project/data/iat_data_lab3.rda"))
 ```
@@ -112,9 +114,9 @@ You can use a function called `ggpairs()` from the `GGally` package to make a ma
 ```{r}
 #| eval: false
 
-library(GGally)
+pacman::p_load(GGally)
 
-iat_data %>% ggpairs()
+iat_data |> ggpairs()
 ```
 
 #### Bivariate exploratory data analysis
@@ -128,8 +130,8 @@ Here is an example:
 ```{r}
 #| eval: false
 
-library(forcats)
-iat_data2 = iat_data %>%
+pacman::p_load(forcats)
+iat_data2 <- iat_data |>
   mutate(
     important_001_f = fct_relevel(
       important_001_f,
@@ -181,7 +183,7 @@ This is not required, but will be very helpful later: You can use inline code to
 ```{r}
 #| eval: false
 
-model_temp <- lm(IAT_score ~ important_001, data = iat_prep2)
+model_temp <- iat_prep2 |> lm(formula = IAT_score ~ important_001)
 model_temp_tidy <- tidy(model_temp, conf.int = T)
 ```
 

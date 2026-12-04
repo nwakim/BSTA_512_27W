@@ -13,18 +13,22 @@ editor_options:
 ---
 
 ```{r setup, include=FALSE}
-library(tidyverse)
-library(rstatix)
-library(broom)
-library(gt)
-library(janitor)
-library(readxl)
-library(gridExtra)
-library(ggfortify)  # autoplot(model)
-library(gtsummary)
-library(describedata) # gladder()
-library(haven)
-library(here)
+pacman::p_load(
+  tidyverse,
+  rstatix,
+  broom,
+  gt,
+  janitor,
+  readxl,
+  gridExtra,
+  ggfortify, # autoplot(model)
+  gtsummary,
+  describedata, # gladder()
+  haven,
+  here,
+  Sleuth3,
+  rio
+)
 ```
 
 ## Directions
@@ -55,8 +59,8 @@ This question and data are adapted from [this textbook](https://catalog.lib.uchi
 In an experiment designed to describe the dose–response curve for vitamin K, individual rats were depleted of their vitamin K reserves and then fed dried liver for 4 days at different dosage levels. The response of each rat was measured as the concentration of a clotting agent needed to clot a sample of its blood in 3 minutes. The results of the experiment on 12 rats are given in the following table; values are expressed in common logarithms for both dose and response.
 
 ```{r}
-clot = read_excel(here("./data/CH05Q09.xls"))
-clot %>% gt() %>%
+clot <- import(here("data", "CH05Q09.xls"))
+clot |> gt() |>
   cols_label(RAT = md("**Rat**"),
              LOGCONC = md("**Log10 Concentration (Y)**"),
              LOGDOSE = md("**Log10 Dose (X)**"))
@@ -136,9 +140,7 @@ The data and problem framing came from the `Sleuth3` package. Please make sure t
 
 ```{r}
 #| message: false
-
-if(!require(Sleuth3)) { install.packages("Sleuth3"); library(Sleuth3) }
-q1_data = ex0824 
+q1_data <- ex0824 
 ```
 
 #### Part a

@@ -27,17 +27,22 @@ First, I'll load the needed packages
 ```{r}
 #| message: false
 
-library(tidyverse)
-library(ggplot2)
-library(broom)
+pacman::p_load(
+  tidyverse,
+  ggplot2,
+  broom,
+  rio,
+  here,
+  janitor
+)
 ```
 
 I'll set a seed for reproducibility and create a dataset where the variance of Y increases with X. 
 ```{r}
 set.seed(12302)
-n = 200
+n <- 200
 ## use tibble to make data frame
-sim_ex = tibble(
+sim_ex <- tibble(
   X = runif(n, 1, 5), 
   Y = rnorm(n, mean = 2*X, sd = 1.2*X)
 )
@@ -45,9 +50,9 @@ sim_ex = tibble(
 
 Now, I'll fit a linear model and create the diagnostic plots to check for normality and homoscedasticity.
 ```{r}
-model <- sim_ex %>% lm(formula = Y ~ X)
+model <- sim_ex |> lm(formula = Y ~ X)
 
-sim_ex %>% ggplot(aes(x = X, y = Y)) +
+sim_ex |> ggplot(aes(x = X, y = Y)) +
   geom_point() +
   geom_smooth(method = "lm", se = FALSE, color = "blue") +
   labs(title = "Heteroscedasticity Example", x = "X", y = "Y")
@@ -117,12 +122,16 @@ This is within the `geom_smooth()` function in our ggplot code.
 #| message: false
 #| warning: false
 
-library(readxl)
-library(here)
-library(tidyverse)
+pacman::p_load(
+  readxl,
+  here,
+  tidyverse
+)
 
-load(here("data", "gapminder2022.RData"))
-gapm = gapm %>%
+gapm <- import(here("data", "gapminder2022.RData")) |>
+
+  clean_names()
+gapm <- gapm |>
   mutate(fs_order = case_when(freedom_status == "F" ~ 3,
                                 freedom_status == "PF" ~ 2,
                                 freedom_status == "NF" ~ 1), 
@@ -134,7 +143,7 @@ Here is the plot without bands:
 #| warning: false
 #| code-line-numbers: "4"
 
-gapm %>% ggplot(aes(x = cell_phones_100, 
+gapm |> ggplot(aes(x = cell_phones_100, 
                  y = life_exp)) +
   geom_point() +
   geom_smooth(method = "lm", se = FALSE, colour="#F14124") + # <1>
@@ -149,7 +158,7 @@ Here is the plot with bands:
 #| warning: false
 #| code-line-numbers: "4"
 
-gapm %>% ggplot(aes(x = cell_phones_100, 
+gapm |> ggplot(aes(x = cell_phones_100, 
                  y = life_exp)) +
   geom_point() +
   geom_smooth(method = "lm", se = FALSE, colour="#F14124") + # <1>

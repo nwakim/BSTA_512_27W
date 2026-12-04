@@ -23,13 +23,16 @@ div.blue { background-color:#e6f0ff; border-radius: 5px; padding: 20px;}
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE, fig.height = 2, fig.width = 4)
 
-library(tidyverse)
-library(rstatix)
-library(broom)
-library(gt)
-library(janitor)
-library(here)
-library(gridExtra)
+pacman::p_load(
+  tidyverse,
+  rstatix,
+  broom,
+  gt,
+  janitor,
+  here,
+  gridExtra,
+  rio
+)
 
 ```
 
@@ -107,10 +110,10 @@ The following questions were adapted from [this textbook](https://catalog.lib.uc
 ```{r}
 #| echo: false
 
-library(readxl)
+pacman::p_load(readxl)
 # you might need to update the location of the data file
 # you can choose whatever name you like for the tibble when loading it into R's workspace 
-ch05q01 <- read_excel(here("data/CH05Q01.xls"))
+ch05q01 <- import(here("data", "CH05Q01.xls"))
 ```
 
 ```{r}
@@ -132,7 +135,7 @@ G2 <- ggplot(ch05q01, aes(x = AGE, y = LOGDRYWG)) +
        x = "Age (days)", 
        y = "Log dry weight")
 
-library(gridExtra)
+pacman::p_load(gridExtra)
 grid.arrange(G1, G2, nrow = 1)
 ```
 

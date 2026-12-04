@@ -25,19 +25,21 @@ Ready to work on! (Nicky 2/19/26)
 # PLEASE DO NOT REMOVE THIS CODE CHUNK!!!
 ### ADD YOUR LIBRARIES HERE!!! ####
 
-library(tidyverse)
-library(gtsummary)
-library(here)
-if(!require(lubridate)) { install.packages("lubridate"); library(lubridate) }
-if(!require(sjPlot)) { install.packages("sjPlot"); library(sjPlot) }
-if(!require(sjlabelled)) { install.packages("sjlabelled"); library(sjlabelled) }
-if(!require(sjmisc)) { install.packages("sjmisc"); library(sjmisc) }
+pacman::p_load(
+  tidyverse,
+  gtsummary,
+  here,
+  lubridate,
+  sjPlot,
+  sjlabelled,
+  sjmisc
+)
 ```
 
 ```{r}
 #| echo: false
 load(here("../Project/data/iat_2024_comp_clean_factor_2026-02-19.rda"))
-iat = iat_2024_comp_factor %>% filter(age > 18)
+iat <- iat_2024_comp_factor |> filter(age > 18)
 ```
 
 
@@ -164,7 +166,7 @@ We could do quantiles, splines, or polynomials, but those approaches will either
 I wanted to investigate the linearity a little more so I created an indicator for individuals who are 100 years or older:
 
 ```{r}
-iat1 = iat %>% mutate(ind_age_100 = ifelse(age > 100, "TRUE", "FALSE"))
+iat1 <- iat |> mutate(ind_age_100 = ifelse(age > 100, "TRUE", "FALSE"))
 ```
 
 Now I can see if the linearity differs between the two groups of ages:
@@ -179,7 +181,7 @@ Looks like the slope is positive for the lower ages and negative for the higher 
 
 Here's the model without the indicator:
 ```{r}
-prelim_model = iat1 %>% 
+prelim_model <- iat1 |> 
   lm(
     formula = iat_score ~ 
       iam_f + 
@@ -203,7 +205,7 @@ prelim_model$coefficients[2:7] # by using c(2:6, 46) I am telling R to
 Then we can run the model with the indicator, then look at the coefficients:
 
 ```{r}
-prelim_model2 = iat1 %>% 
+prelim_model2 <- iat1 |> 
   lm(
     formula = iat_score ~ 
       iam_f + 
@@ -244,7 +246,7 @@ To bring this point home, I can plot age and IAT with and without the individual
 ggplot() +
   geom_point(data = iat1, aes(x = age, y = iat_score)) + 
   geom_smooth(data = iat1, aes(x = age, y = iat_score), method = "lm", color = "red") + 
-  geom_smooth(data = iat1 %>% filter(age < 100), aes(x = age, y = iat_score), method = "lm", color = "blue") 
+  geom_smooth(data = iat1 |> filter(age < 100), aes(x = age, y = iat_score), method = "lm", color = "blue") 
 ```
 
 The red line is the best fit line for all data and the blue is only for individuals 100 years old or younger. The difference is not much... Thus, I think it's okay to leave age as is!!
@@ -265,11 +267,9 @@ We will use an F-test, as described in Lesson 14 (in Step 5). You can use `add1(
 #| eval: false
 
 # Replace main_var, sub_var, and the other covariates with your own variables
-model_main = lm(iat_score ~ main_var + sub_var + covariate_1 + covariate_2, 
-                data = your_data)
-model_int  = lm(iat_score ~ main_var + sub_var + covariate_1 + covariate_2 + 
-                  main_var:sub_var, 
-                data = your_data)
+model_main <- your_data |> lm(formula = iat_score ~ main_var + sub_var + covariate_1 + covariate_2)
+model_int  <- your_data |> lm(formula = iat_score ~ main_var + sub_var + covariate_1 + covariate_2 + 
+                  main_var:sub_var)
 
 anova(model_main, model_int)
 
@@ -293,8 +293,8 @@ If you are completely happy with your model, then you don't have to do this step
 
 You might create a table like such:
 ```{r}
-sum = summary(prelim_model)
-model_fit_stats = data.frame(Model = "Preliminary main effects model",
+sum <- summary(prelim_model)
+model_fit_stats <- data.frame(Model = "Preliminary main effects model",
                              Adjusted_R_sq = sum$adj.r.squared, 
                              AIC = AIC(prelim_model), 
                              BIC = BIC(prelim_model))
@@ -320,12 +320,12 @@ Below I have started a forest plot using my `prelim_model`. You can make the plo
 #| fig-align: center
 #| warning: false
 
-library(broom.helpers)
-model_tidy = tidy_and_attach(prelim_model, conf.int=T) %>%
-  tidy_remove_intercept() %>%
-  tidy_add_reference_rows() %>% 
-  tidy_add_estimate_to_reference_rows() %>%
-  tidy_add_term_labels() %>%
+pacman::p_load(broom.helpers)
+model_tidy <- tidy_and_attach(prelim_model, conf.int=T) |>
+  tidy_remove_intercept() |>
+  tidy_add_reference_rows() |> 
+  tidy_add_estimate_to_reference_rows() |>
+  tidy_add_term_labels() |>
   mutate(var_label = case_match(var_label, 
                                "age" ~ " ", 
                                "How much control do people have over their weight?" ~ "How much control do people \n have over their weight?",  
@@ -339,7 +339,7 @@ model_tidy = tidy_and_attach(prelim_model, conf.int=T) %>%
                                "What is your race or ethnicity? (Participant selected White)" ~ "What is your race or \n ethnicity? (Pariticipant can \n select more than one)", 
                                "Political Identity data with a 7-point scale" ~ "Political Identity \n (7-point scale)",
                                .default = var_label
-                         )) %>%
+                         )) |>
   mutate(label = case_match(label, 
                             "What is your race or ethnicity? (Participant selected Asian)" ~ "Asian", 
                             "What is your race or ethnicity? (Participant selected Black or African American)" ~ "Black or African American",
@@ -351,10 +351,10 @@ model_tidy = tidy_and_attach(prelim_model, conf.int=T) %>%
                             "What is your race or ethnicity? (Participant selected White)" ~ "White",
                             "age" ~ "Age (years)",
                             .default = label
-  )) %>%
+  )) |>
     mutate(label = fct_rev(fct_inorder(label))) # This line will order your labels in the order of your data that went into the lm function
 
-forest_plot = ggplot(data=model_tidy, aes(y=label, x=estimate, xmin=conf.low, xmax=conf.high)) + 
+forest_plot <- ggplot(data=model_tidy, aes(y=label, x=estimate, xmin=conf.low, xmax=conf.high)) + 
   facet_grid(rows = vars(var_label), scales = "free",
              space='free_y', switch = "y") + 
   geom_point(size = 2) +  geom_errorbarh(height=.25) + 

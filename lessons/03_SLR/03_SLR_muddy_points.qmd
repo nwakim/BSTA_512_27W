@@ -84,7 +84,7 @@ The important things for us to know is the information on the slide for Step 1 a
 ```{r}
 #| echo: false
 
-g=3
+g<-3
 ```
 
 ### 4. The lecture materials don't always feel like they apply to the homework. If asked to "state the linear regression models," are we just running `lm()`?

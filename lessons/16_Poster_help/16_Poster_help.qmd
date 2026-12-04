@@ -23,25 +23,30 @@ execute:
 ```{r}
 #| echo: false
 
-library(tidyverse)
-library(here)
-library(janitor)
-library(knitr)
-library(broom)
-library(rstatix)
-library(gt)
-library(readxl)
-library(describedata) # gladder()
-library(gridExtra)   # grid.arrange()
-library(ggfortify)  # autoplot(model)
-library(gtsummary)
-library(plotly) # for plot_ly() command
-library(GGally) # for ggpairs() command 
-library(ggiraphExtra)   # for ggPredict() command
-library(expss)
+pacman::p_load(
+  tidyverse,
+  here,
+  janitor,
+  knitr,
+  broom,
+  rstatix,
+  gt,
+  readxl,
+  describedata, # gladder()
+  gridExtra, # grid.arrange()
+  ggfortify, # autoplot(model)
+  gtsummary,
+  plotly, # for plot_ly() command
+  GGally, # for ggpairs() command
+  ggiraphExtra, # for ggPredict() command
+  expss,
+  rio
+)
 
-load(here("data", "gapminder2022.RData"))
-gapm = gapm %>%
+gapm <- import(here("data", "gapminder2022.RData")) |>
+
+  clean_names()
+gapm <- gapm |>
   mutate(fs_order = case_when(freedom_status == "F" ~ 3,
                                 freedom_status == "PF" ~ 2,
                                 freedom_status == "NF" ~ 1), 
@@ -49,27 +54,27 @@ gapm = gapm %>%
                                      "NF" ~ "Not free", 
                                      "PF" ~ "Partly free", 
                                      "F"  ~ "Free"),
-         freedom_status = fct_relevel(freedom_status, "Not free", "Partly free", "Free")) %>%
+         freedom_status = fct_relevel(freedom_status, "Not free", "Partly free", "Free")) |>
   mutate(income_level_4 = fct_relevel(income_level_4, 
                                       "Low income", 
                                       "Lower middle income",
                                       "Upper middle income",
-                                      "High income")) %>%
+                                      "High income")) |>
   mutate(income_level_2 = case_when(income_level_4 %in% c("Low income", "Lower middle income") ~ "Lower income",
-                                      income_level_4 %in% c("Upper middle income", "High income") ~ "Higher income")) %>%
-  mutate(income_level_2 = fct_relevel(income_level_2, "Lower income", "Higher income")) %>%
-  mutate(CP_c = cell_phones_100 - mean(cell_phones_100, na.rm=T)) %>%
+                                      income_level_4 %in% c("Upper middle income", "High income") ~ "Higher income")) |>
+  mutate(income_level_2 = fct_relevel(income_level_2, "Lower income", "Higher income")) |>
+  mutate(CP_c = cell_phones_100 - mean(cell_phones_100, na.rm=T)) |>
   mutate(co2_emissions = co2_emissions/1000/1000)
 
-gapm2 = gapm %>% select(cell_phones_100, life_exp, vax_rate, freedom_status, income_level_4, basic_sani,  co2_emissions, happiness_score)
-gapm2 = gapm2 %>% 
+gapm2 <- gapm |> select(cell_phones_100, life_exp, vax_rate, freedom_status, income_level_4, basic_sani,  co2_emissions, happiness_score)
+gapm2 <- gapm2 |> 
   mutate(BS_q = cut(basic_sani,
                     breaks = quantile(basic_sani, probs = seq(0, 1, 0.25), na.rm = TRUE),
                     include.lowest = TRUE,
                     labels = c("Quartile 1", "Quartile 2", "Quartile 3", "Quartile 4")))
 
 #load(here("./lessons/15_MLR_Diagnostics/final_mod.rda"))
-final_model = gapm2 %>% lm(formula = life_exp ~ cell_phones_100 + BS_q + freedom_status + income_level_4 + vax_rate + happiness_score)
+final_model <- gapm2 |> lm(formula = life_exp ~ cell_phones_100 + BS_q + freedom_status + income_level_4 + vax_rate + happiness_score)
 
 theme_set(theme_bw(base_size = 22))
 ```
@@ -167,9 +172,9 @@ countdown::countdown(8)
 #| echo: true
 #| eval: false
 
-library(gtsummary)
+pacman::p_load(gtsummary)
 
-gapm2_vars = gapm2 %>% 
+gapm2_vars <- gapm2 |> 
   select(cell_phones_100, 
          vax_rate, 
          freedom_status, 
@@ -194,9 +199,9 @@ tbl_summary(
 
 ::: {.column width="40%"}
 ```{r}
-library(gtsummary)
+pacman::p_load(gtsummary)
 
-gapm2_vars = gapm2 %>% 
+gapm2_vars <- gapm2 |> 
   select(cell_phones_100, 
          vax_rate, 
          freedom_status, 
@@ -215,8 +220,8 @@ tbl_summary(
     happiness_score ~ "Happiness score"
     ), 
   statistic = list(all_continuous() ~ "{mean} ({sd})")
-  ) %>% 
-  as_gt() %>% 
+  ) |> 
+  as_gt() |> 
   tab_options(table.font.size = 26)
 ```
 :::
@@ -239,9 +244,9 @@ tbl_regression(
     income_level_4 ~ "Income level",
     vax_rate ~ "Vaccination rate (%)",
     happiness_score ~ "Happiness score"
-    )) %>% 
-  as_gt() %>% 
-  tab_options(table.font.size = 25) %>%
+    )) |> 
+  as_gt() |> 
+  tab_options(table.font.size = 25) |>
   cols_width(label ~ px(250))
 ```
 :::
@@ -257,9 +262,9 @@ tbl_regression(
     income_level_4 ~ "Income level",
     vax_rate ~ "Vaccination rate (%)",
     happiness_score ~ "Happiness score"
-    )) %>% 
-  as_gt() %>% 
-  tab_options(table.font.size = 25) %>%
+    )) |> 
+  as_gt() |> 
+  tab_options(table.font.size = 25) |>
   cols_width(label ~ px(250))
 ```
 :::
@@ -278,13 +283,13 @@ tbl_regression(
 #| code-fold: true
 #| code-summary: "Code for forest plot"
 
-library(broom.helpers)
+pacman::p_load(broom.helpers)
 
-model_tidy = tidy_and_attach(final_model, conf.int=T) %>%
-  tidy_remove_intercept() %>%
-  tidy_add_reference_rows() %>% tidy_add_estimate_to_reference_rows() %>%
-  tidy_add_term_labels() %>%
-  mutate(label = fct_rev(fct_inorder(label))) %>%
+model_tidy <- tidy_and_attach(final_model, conf.int=T) |>
+  tidy_remove_intercept() |>
+  tidy_add_reference_rows() |> tidy_add_estimate_to_reference_rows() |>
+  tidy_add_term_labels() |>
+  mutate(label = fct_rev(fct_inorder(label))) |>
   mutate(var_label = case_match(var_label, 
                                "BS_q" ~ "Basic sanitation",
                                "freedom_status" ~ "Freedom status",
@@ -293,7 +298,7 @@ model_tidy = tidy_and_attach(final_model, conf.int=T) %>%
                                "happiness_score" ~ "  ",
                                "cell_phones_100" ~ "    ",
                                .default = var_label
-                         )) %>%
+                         )) |>
   mutate(label = case_match(label, 
                                "vax_rate" ~ "Vaccination rate (%)",
                                "happiness_score" ~ "Happiness score",
@@ -321,12 +326,12 @@ ggplot(data=model_tidy, aes(y=label, x=estimate, xmin=conf.low, xmax=conf.high))
 #| fig-width: 9
 #| fig-align: center
 
-library(broom.helpers)
+pacman::p_load(broom.helpers)
 
-model_tidy = tidy_and_attach(final_model, conf.int=T) %>%
-  tidy_remove_intercept() %>%
-  tidy_add_reference_rows() %>% tidy_add_estimate_to_reference_rows() %>%
-  tidy_add_term_labels() %>%
+model_tidy <- tidy_and_attach(final_model, conf.int=T) |>
+  tidy_remove_intercept() |>
+  tidy_add_reference_rows() |> tidy_add_estimate_to_reference_rows() |>
+  tidy_add_term_labels() |>
   mutate(var_label = case_match(var_label, 
                                "BS_q" ~ "Basic \n sanitation",
                                "freedom_status" ~ "Freedom \n status",
@@ -335,13 +340,13 @@ model_tidy = tidy_and_attach(final_model, conf.int=T) %>%
                                "happiness_score" ~ "  ",
                                "cell_phones_100" ~ "    ",
                                .default = var_label
-                         )) %>%
+                         )) |>
   mutate(label = case_match(label, 
                                "vax_rate" ~ "Vaccination rate (%)",
                                "happiness_score" ~ "Happiness score",
                                "cell_phones_100" ~ "Cell phones per \n 100 people ",
                                .default = label
-                         )) %>%
+                         )) |>
     mutate(label = fct_rev(fct_inorder(label)))
 
 
