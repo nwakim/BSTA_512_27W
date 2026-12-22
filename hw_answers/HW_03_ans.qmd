@@ -2,7 +2,7 @@
 title: "Homework 3 Answers"
 subtitle: "BSTA 512/612"
 author: "Your name here!!!"
-description: "Due: Sunday February 14, 2027 at 11pm"
+description: "Due: Thursday February 11, 2027 at 11pm"
 date-modified: "today"
 format: 
   html:

@@ -21,7 +21,7 @@ editor_options:
 
 ## Key Dates
 
-- Lab 3 due 2/21
+- Lab 3 due 2/18
 - Quiz 2 opens today, closes 2/21
 - Mandatory Lab 3 discussion 2/24
 
