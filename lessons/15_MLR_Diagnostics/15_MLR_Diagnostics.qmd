@@ -75,9 +75,9 @@ theme_set(theme_bw(base_size = 22))
 
 # Learning Objectives
 
-1.  Apply tools from SLR (Lesson 6: SLR Diagnostics) in MLR to **evaluate LINE assumptions**, including residual plots and QQ-plots
+1.  Apply tools from SLR (Lesson 6: Checking SLR assumptions) in MLR to **evaluate LINE assumptions**, including residual plots and QQ-plots
 
-2.  Apply tools involving standardized residuals, leverage, and Cook's distance from SLR (Lesson 7: SLR Diagnostics 2) in MLR to **flag potentially influential points**
+2.  Apply tools involving standardized residuals, leverage, and Cook's distance from SLR (Lesson 8: SLR Diagnostics) in MLR to **flag potentially influential points**
 
 3.  Use Variance Inflation Factor (VIF) and it's general form to **detect and correct multicollinearity**
 
@@ -215,7 +215,7 @@ tbl_regression(
 
  
 
--   I highly encourage you revisit the SLR lessons ([SLR: Checking model assumptions](../07_SLR_Assumptions/07_SLR_Assumptions.qmd) and [SLR: Diagnostics](../08_SLR_Diagnostics/08_SLR_Diagnostics.qmd) to help understand these notes
+-   I highly encourage you revisit the SLR lessons ([SLR: Checking model assumptions](../06_SLR_Assumptions/06_SLR_Assumptions.qmd) and [SLR: Diagnostics](../08_SLR_Diagnostics/08_SLR_Diag.qmd)) to help understand these notes
 
 ## Remember our friend `augment()`?
 
@@ -237,10 +237,10 @@ head(aug) |> relocate(.fitted, .resid, .std.resid, .hat, .cooksd, .after = life_
 # Learning Objectives
 
 ::: lob
-1.  Apply tools from SLR (Lesson 6: SLR Diagnostics) in MLR to **evaluate LINE assumptions**, including residual plots and QQ-plots
+1.  Apply tools from SLR (Lesson 6: Checking SLR assumptions) in MLR to **evaluate LINE assumptions**, including residual plots and QQ-plots
 :::
 
-2.  Apply tools involving standardized residuals, leverage, and Cook's distance from SLR (Lesson 7: SLR Diagnostics 2) in MLR to **flag potentially influential points**
+2.  Apply tools involving standardized residuals, leverage, and Cook's distance from SLR (Lesson 8: SLR Diagnostics) in MLR to **flag potentially influential points**
 
 3.  Use Variance Inflation Factor (VIF) and it's general form to **detect and correct multicollinearity**
 
@@ -315,10 +315,10 @@ But don't take them out!!!
 
 # Learning Objectives
 
-1.  Apply tools from SLR (Lesson 6: SLR Diagnostics) in MLR to **evaluate LINE assumptions**, including residual plots and QQ-plots
+1.  Apply tools from SLR (Lesson 6: Checking SLR assumptions) in MLR to **evaluate LINE assumptions**, including residual plots and QQ-plots
 
 ::: lob
-2.  Apply tools involving standardized residuals, leverage, and Cook's distance from SLR (Lesson 7: SLR Diagnostics 2) in MLR to **flag potentially influential points**
+2.  Apply tools involving standardized residuals, leverage, and Cook's distance from SLR (Lesson 8: SLR Diagnostics) in MLR to **flag potentially influential points**
 :::
 
 3.  Use Variance Inflation Factor (VIF) and it's general form to **detect and correct multicollinearity**
@@ -537,9 +537,9 @@ What are our options once we have identified issues in our linear regression mod
 
 # Learning Objectives
 
-1.  Apply tools from SLR (Lesson 6: SLR Diagnostics) in MLR to **evaluate LINE assumptions**, including residual plots and QQ-plots
+1.  Apply tools from SLR (Lesson 6: Checking SLR assumptions) in MLR to **evaluate LINE assumptions**, including residual plots and QQ-plots
 
-2.  Apply tools involving standardized residuals, leverage, and Cook's distance from SLR (Lesson 7: SLR Diagnostics 2) in MLR to **flag potentially influential points**
+2.  Apply tools involving standardized residuals, leverage, and Cook's distance from SLR (Lesson 8: SLR Diagnostics) in MLR to **flag potentially influential points**
 
 ::: lob
 3.  Use Variance Inflation Factor (VIF) and it's general form to **detect and correct multicollinearity**

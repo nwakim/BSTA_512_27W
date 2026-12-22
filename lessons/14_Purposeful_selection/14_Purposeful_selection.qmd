@@ -490,7 +490,7 @@ gapm2 |> ggpairs() # gapm2 is a new dataset with some variables selected
 
 -   Always good to start with our main relationship: life expectancy vs. cell phones
 
-    -   *Throwback to Lesson 3 SLR when we first visualized and ran `lm()` for this relationship*
+    -   *Throwback to Lesson 2 SLR when we first visualized and ran `lm()` for this relationship*
 
 ```{r}
 #| echo: true
@@ -975,7 +975,7 @@ $$
 
 -   We need to assess linearity for continuous variables in the model
 
-    -   Do this through smoothed scatterplots that we introduced in Lesson 6 (SLR Diagnostics)
+    -   Do this through smoothed scatterplots that we introduced in Lesson 6 (SLR: Checking model assumptions)
     -   Residual plots (can be used in SLR) does not help us in MLR
     -   Each term in MLR model needs to have linearity with outcome
 
@@ -1120,7 +1120,7 @@ grid.arrange(HS, VR, BS, nrow=1)
 ::: column
 -   For income, I would use [Gapminder's income level groups](https://www.gapminder.org/fw/income-levels/) 
 
-    -   Discussed in Lesson 10 Categorical Covariates (slide 43)
+    -   Discussed in Lesson 4 Categorical Covariates (slide 43)
 
  
 
@@ -1270,7 +1270,7 @@ tbl_regression(
 
 ## Step 4: Approach 2: Transformation of variable
 
--   Main concepts and transformations presented in Lesson 7 SLR: Model Evaluation and Diagnostics (slide 33 on)
+-   Main concepts and transformations presented in Lesson 7 SLR: Transformations
 
 -   Idea: test many transformations of a continuous covariate
 
@@ -1391,7 +1391,7 @@ BS + theme(axis.title = element_text(size = 25),
 Note
 :::
 ::: def-cont
-This is also a good step to decide if you would like to score a categorical variable (Lesson 5)
+This is also a good step to decide if you would like to score a categorical variable (Lesson 4)
 :::
 :::
 

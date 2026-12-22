@@ -80,7 +80,7 @@ gapm <- gapm |>
     influential points using residuals, leverage, and Cook's distance
 
 2.  Handle influential points and assumption violations by checking data
-    errors, reassessing the model, and making data transformations (Lesson 7b).
+    errors, reassessing the model, and making data transformations (Lesson 7).
     
 ## Process of regression data analysis
 
@@ -381,7 +381,7 @@ equal for all levels of X
 :::
 
 2.  Handle influential points and assumption violations by checking data
-    errors, reassessing the model, and making data transformations (Lesson 7b).
+    errors, reassessing the model, and making data transformations (Lesson 7).
 
 ## Types of influential points
 
@@ -959,7 +959,7 @@ I am okay with this!
 
 ::: lob
 2.  Handle influential points and assumption violations by checking data
-    errors, reassessing the model, and making data transformations (Lesson 7b).
+    errors, reassessing the model, and making data transformations (Lesson 7).
 :::
 
 ## How do we deal with influential points?

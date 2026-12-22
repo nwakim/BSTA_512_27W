@@ -191,7 +191,7 @@ Then you can use inline code to extract the estimate and confidence intervals li
 
 `` `r knitr::inline_expr("round(model_temp_tidy$estimate[2], 2)")` `` (for the estimate of important_001) and `` `r knitr::inline_expr("round(model_temp_tidy$conf.low[2], 2)")` `` and `` `r knitr::inline_expr("round(model_temp_tidy$conf.high[2], 2)")` `` (for the confidence intervals of important_001).
 
-You can also see an [example in my `qmd` file on the Github page](https://github.com/nwakim/BSTA_512_27W/blob/main/lessons/04_SLR_Inf_Pred/04_SLR_Inf_Pred.qmd#L1114-L1126) that corresponds to [this slide](https://nwakim.github.io/BSTA_512_27W/lessons/04_SLR_Inf_Pred/04_SLR_Inf_Pred.html#/usually-three-options-for-your-interpretations). You'll notice that the slide looks pretty clean with the numbers, but the code to get those numbers is a bit more involved. If I change anything in my code, the numbers in the slides will automatically update!
+You can also see an [example in my `qmd` file on the Github page](https://github.com/nwakim/BSTA_512_27W/blob/main/lessons/03_SLR_Inf_Pred/03_SLR_Inf_Pred.qmd#L1114-L1126) that corresponds to [this slide](https://nwakim.github.io/BSTA_512_27W/lessons/03_SLR_Inf_Pred/03_SLR_Inf_Pred.html#/usually-three-options-for-your-interpretations). You'll notice that the slide looks pretty clean with the numbers, but the code to get those numbers is a bit more involved. If I change anything in my code, the numbers in the slides will automatically update!
 :::
 
 ::: callout-tip

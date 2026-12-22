@@ -187,7 +187,7 @@ SSE & = \displaystyle\sum^n_{i=1} (Y_i - \widehat{\beta}_0 -\widehat{\beta}_1 X_
 3.  Understand the context of the **single covariate/coefficient F-test**, conduct the needed hypothesis test, and interpret the results.
 4.  Understand the context of the **group of covariates/coefficients F-test**, conduct the needed hypothesis test, and interpret the results.
 
-## *Remember from Lesson 6:* F-test vs. t-test for the population slope
+## *Remember from Lesson 5:* F-test vs. t-test for the population slope
 
 The square of a $t$-distribution with $df = \nu$ is an $F$-distribution with $df = 1, \nu$
 
@@ -203,7 +203,7 @@ H_0 &: \beta_1 = 0\\
 ```
 -   Note that the F-test does not support one-sided alternative tests, but the t-test does!
 
-## *Remember from Lesson 6:* Planting a seed about the F-test
+## *Remember from Lesson 5:* Planting a seed about the F-test
 
 We can think about the hypothesis test for the slope...
 
@@ -275,7 +275,7 @@ Alternative model ($\beta_1\neq0$)
 
     -   Cannot do this with the t-test!
 
-## *Remember from Lesson 6:* We can extend this!!
+## *Remember from Lesson 5:* We can extend this!!
 
 We can create a hypothesis test for more than one coefficient at a time...
 

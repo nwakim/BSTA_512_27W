@@ -83,10 +83,10 @@ set.seed(456)
 | From 511/611                            | Where we will use it in 512/612                                             |
 |-----------------------------------------|-----------------------------------------------------------------------------|
 | Mean, SD, histograms, scatterplots      | Exploring our data before fitting any model (every lab!)                    |
-| Correlation                             | Simple linear regression (Lesson 3)                                         |
-| Normal distribution                     | Assumption about the errors in our model (Lesson 7)                         |
-| t distribution                          | Tests and CIs for a single coefficient, $\beta$ (Lesson 4)                  |
-| F distribution / ANOVA                  | ANOVA table and F-tests to compare models (Lessons 6 and 10)                |
+| Correlation                             | Simple linear regression (Lesson 2)                                         |
+| Normal distribution                     | Assumption about the errors in our model (Lesson 6)                         |
+| t distribution                          | Tests and CIs for a single coefficient, $\beta$ (Lesson 3)                  |
+| F distribution / ANOVA                  | ANOVA table and F-tests to compare models (Lessons 5 and 10)                |
 | Confidence intervals, hypothesis tests  | Inference for our coefficients (all quarter)                                |
 | Type I error and power                  | Testing many coefficients, model selection (Lessons 13 and 14)              |
 
@@ -431,7 +431,7 @@ levels(dds$sex)
 
 
 
--   This will be very important in Lesson 5 (categorical covariates)!
+-   This will be very important in Lesson 4 (categorical covariates)!
 
 ## `filter()`, `select()`, and `drop_na()`
 

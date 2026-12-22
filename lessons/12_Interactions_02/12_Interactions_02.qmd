@@ -368,7 +368,7 @@ $$ \begin{aligned}
 
 ## Test interaction between two categorical variables (1/2)
 
--   We run an F-test for a group of coefficients ($\beta_4$, $\beta_5$) in the below model (see lesson 9)
+-   We run an F-test for a group of coefficients ($\beta_4$, $\beta_5$) in the below model (see Lesson 10)
 
 $$\begin{aligned}LE = &\beta_0 + \beta_1 I(\text{high income}) + \beta_2 I(\text{FS} = \text{PF}) + \beta_3 I(\text{FS} = \text{F})  + \\ & \beta_4 \cdot I(\text{high income}) \cdot I(\text{FS} = \text{PF}) + \beta_5 \cdot I(\text{high income}) \cdot I(\text{FS} = \text{F}) + \epsilon \end{aligned}$$
 
@@ -624,7 +624,7 @@ $$ \begin{aligned}
 
 ## Test interaction between two continuous variables (1/2)
 
--   We run an F-test for a single coefficients ($\beta_3$) in the below model (see lesson 9)
+-   We run an F-test for a single coefficients ($\beta_3$) in the below model (see Lesson 10)
 
 $$ LE = \beta_0 + \beta_1 CP^c + \beta_2 VR^c + \beta_3 CP^c \cdot VR^c + \epsilon$$
 

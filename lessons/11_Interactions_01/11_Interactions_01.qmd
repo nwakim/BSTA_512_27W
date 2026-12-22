@@ -294,7 +294,7 @@ $$Y= \beta_0 + \beta_1X_{1}+ \beta_2X_{2} + \epsilon$$
 
 ::::: columns
 ::: column
--   We have seen a plot of life expectancy vs. cell phones with different levels of food supply colored (Lesson 8)
+-   We have seen a plot of life expectancy vs. cell phones with different levels of food supply colored (Lesson 9)
 
 -   In our plot and the model, we treat food supply as a **confounder**
 
