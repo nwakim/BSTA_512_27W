@@ -9,6 +9,16 @@
   padding: 0px;
 }
 
+/* ---- Header row ---- */
+.sched table thead th {
+  background-color: #213c96 !important;
+  color: #fff !important;
+}
+.sched table thead th a {   /* TB 1 and TB 2 links */
+  color: #fff !important;
+  text-decoration: underline;
+}
+
 /* ---- Due-date rows: the class on the Topic text colors the whole row ---- */
 
 /* Homework */
