@@ -1,6 +1,6 @@
 ---
 title: "Muddy Points"
-subtitle: "Lesson 3: Intro to SLR"
+subtitle: "Lesson 2: Intro to SLR"
 date-modified: "today"
 format: 
   html:

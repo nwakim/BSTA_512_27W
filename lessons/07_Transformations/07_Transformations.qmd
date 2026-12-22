@@ -1,5 +1,5 @@
 ---
-title: "Lesson 7b: SLR: Transformations"
+title: "Lesson 7: SLR: Transformations"
 author: "Nicky Wakim"
 title-slide-attributes:
     data-background-color: "#213c96"
@@ -13,7 +13,7 @@ format:
     show-slide-number: all
     width: 1955
     height: 1100
-    footer: "Lesson 7b: Transformations"
+    footer: "Lesson 7: Transformations"
     html-math-method: mathjax
     highlight-style: ayu
 execute:

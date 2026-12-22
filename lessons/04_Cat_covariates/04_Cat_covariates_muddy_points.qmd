@@ -1,6 +1,6 @@
 ---
 title: "Muddy Points"
-subtitle: "Lesson 5: Categorical Covariates"
+subtitle: "Lesson 4: Categorical Covariates"
 date-modified: "today"
 format: 
   html:

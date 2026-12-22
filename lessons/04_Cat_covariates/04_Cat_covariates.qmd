@@ -1,5 +1,5 @@
 ---
-title: "Lesson 5: SLR-ish: Categorical Covariates"
+title: "Lesson 4: SLR-ish: Categorical Covariates"
 author: "Nicky Wakim"
 title-slide-attributes:
     data-background-color: "#213c96"
@@ -12,7 +12,7 @@ format:
     show-slide-number: all
     width: 1955
     height: 1100
-    footer: "Lesson 5: Categorical Covariates"
+    footer: "Lesson 4: Categorical Covariates"
     html-math-method: mathjax
     highlight-style: ayu
 execute:
@@ -603,7 +603,7 @@ $$\widehat{\textrm{LE}} = `r round(tidy_mod$estimate[1], 2)` + `r round(tidy_mod
 
 **Find the 95% CI's for the mean life expectancy for the countries that are partly free and free**
 
--   Use the base R `predict()` function (see Lesson 4 for more info)
+-   Use the base R `predict()` function (see Lesson 3 for more info)
 -   Requires specification of a `newdata` "value"
 
 ```{r}

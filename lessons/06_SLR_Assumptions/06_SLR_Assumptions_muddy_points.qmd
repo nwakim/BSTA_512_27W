@@ -1,6 +1,6 @@
 ---
 title: "Muddy Points"
-subtitle: "Lesson 7: Checking model assumptions"
+subtitle: "Lesson 6: Checking model assumptions"
 date-modified: "today"
 format: 
   html:

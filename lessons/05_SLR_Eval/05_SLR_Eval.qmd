@@ -1,5 +1,5 @@
 ---
-title: "Lesson 6: SLR: More inference"
+title: "Lesson 5: SLR: More inference"
 author: "Nicky Wakim"
 title-slide-attributes:
     data-background-color: "#213c96"
@@ -13,7 +13,7 @@ format:
     show-slide-number: all
     width: 1955
     height: 1100
-    footer: "Lesson 6: SLR 3"
+    footer: "Lesson 5: SLR 3"
     html-math-method: mathjax
     highlight-style: ayu
 execute:
@@ -98,19 +98,19 @@ reg_table <- tidy_model1 |> gt() |>
 
 ::: columns
 ::: {.column width="49%"}
-**Lesson 3: SLR 1**
+**Lesson 2: SLR 1**
 
 -   Fit regression line
 -   Calculate slope & intercept
 -   Interpret slope & intercept
 
-**Lesson 4: SLR 2**
+**Lesson 3: SLR 2**
 
 -   Estimate variance of the residuals
 -   Inference for slope & intercept: CI, p-value
 -   Finding mean value of Y\|X
 
-**Lesson 5: Categorical Covariates**
+**Lesson 4: Categorical Covariates**
 
 -   Inference/Interpretation for different categories
 :::

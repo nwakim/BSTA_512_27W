@@ -1,5 +1,5 @@
 ---
-title: "Lesson 3: Introduction to Simple Linear Regression (SLR)"
+title: "Lesson 2: Introduction to Simple Linear Regression (SLR)"
 author: "Nicky Wakim"
 title-slide-attributes:
     data-background-color: "#213c96"
@@ -13,7 +13,7 @@ format:
     show-slide-number: all
     width: 1955
     height: 1100
-    footer: "Lesson 3: SLR 1"
+    footer: "Lesson 2: SLR 1"
     html-math-method: mathjax
     highlight-style: ayu
 execute:

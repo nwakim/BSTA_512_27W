@@ -1,6 +1,6 @@
 ---
 title: "Muddy Points"
-subtitle: "Lesson 7b: Transformations"
+subtitle: "Lesson 7: Transformations"
 date-modified: "today"
 format: 
   html:

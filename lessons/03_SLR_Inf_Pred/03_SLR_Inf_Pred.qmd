@@ -1,5 +1,5 @@
 ---
-title: "Lesson 4: SLR Inference and Prediction"
+title: "Lesson 3: SLR Inference and Prediction"
 author: "Nicky Wakim"
 title-slide-attributes:
     data-background-color: "#213c96"
@@ -13,7 +13,7 @@ format:
     show-slide-number: all
     width: 1955
     height: 1100
-    footer: "Lesson 4: SLR 2"
+    footer: "Lesson 3: SLR 2"
     html-math-method: mathjax
     highlight-style: ayu
 execute:

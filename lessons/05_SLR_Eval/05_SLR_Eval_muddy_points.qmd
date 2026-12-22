@@ -1,6 +1,6 @@
 ---
 title: "Muddy Points"
-subtitle: "Lesson 6: SLR: More inference"
+subtitle: "Lesson 5: SLR: More inference"
 date-modified: "today"
 format: 
   html:
