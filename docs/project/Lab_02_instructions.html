@@ -4141,7 +4141,7 @@ vertical-align: -.125em;
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">November 25, 2026</p>
+      <p class="date-modified">December 21, 2026</p>
     </div>
   </div>
     
@@ -4279,9 +4279,9 @@ Tip
 <p>Note, you should have a plot for EACH variable in your dataset other than IAT score.</p>
 <p>You can use a function called <code>ggpairs()</code> from the <code>GGally</code> package to make a matrix of plots. The plots on the diagonal are the univariate plots of each variables’ distributions. If you have trouble seeing or interpreting the individual plots, recreate them in <code>ggplot()</code>. Here is an example of how I would use <code>ggpairs()</code>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(GGally)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(GGally)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>iat_data <span class="sc">%&gt;%</span> <span class="fu">ggpairs</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>iat_data <span class="sc">|&gt;</span> <span class="fu">ggpairs</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="bivariate-exploratory-data-analysis" class="level4" data-number="2.3.3">
@@ -4290,8 +4290,8 @@ Tip
 <p>We want to look at the relationship between IAT score and your main predictor (from your research question). Depending on whether your variable of interest is continuous or categorical, you will need to make a different type of plot.</p>
 <p>Please note, if your variable of interest is categorical with ordered levels, please make sure to reorder the levels. You can use <code>fct_relevel()</code> or <code>fct_reorder()</code> from the <code>forcats</code> package to do this. Here is an example:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(forcats)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>iat_data2 <span class="ot">=</span> iat_data <span class="sc">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(forcats)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>iat_data2 <span class="ot">&lt;-</span> iat_data <span class="sc">|&gt;</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">important_001_f =</span> <span class="fu">fct_relevel</span>(</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>      important_001_f,</span>
@@ -4359,7 +4359,7 @@ Tip
 <div class="callout-body-container callout-body">
 <p>This is not required, but will be very helpful later: You can use inline code to extract the coefficient estimate and confidence intervals for your main variable. Here is an example of how to do this:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>model_temp <span class="ot">&lt;-</span> <span class="fu">lm</span>(IAT_score <span class="sc">~</span> important_001, <span class="at">data =</span> iat_prep2)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>model_temp <span class="ot">&lt;-</span> iat_prep2 <span class="sc">|&gt;</span> <span class="fu">lm</span>(<span class="at">formula =</span> IAT_score <span class="sc">~</span> important_001)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>model_temp_tidy <span class="ot">&lt;-</span> <span class="fu">tidy</span>(model_temp, <span class="at">conf.int =</span> T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Then you can use inline code to extract the estimate and confidence intervals like such:</p>

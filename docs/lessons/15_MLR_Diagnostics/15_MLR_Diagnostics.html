@@ -397,28 +397,28 @@ window.Quarto = {
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    income_level_4 <span class="sc">~</span> <span class="st">"Income level"</span>,</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    vax_rate <span class="sc">~</span> <span class="st">"Vaccination rate (%)"</span>,</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    happiness_score <span class="sc">~</span> <span class="st">"Happiness score"</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    )) <span class="sc">%&gt;%</span> </span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_gt</span>() <span class="sc">%&gt;%</span> </span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    )) <span class="sc">|&gt;</span> </span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_gt</span>() <span class="sc">|&gt;</span> </span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">24</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="yoyfqjxgxc" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#yoyfqjxgxc table {
+<div id="vmfoxakjjy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#vmfoxakjjy table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#yoyfqjxgxc thead, #yoyfqjxgxc tbody, #yoyfqjxgxc tfoot, #yoyfqjxgxc tr, #yoyfqjxgxc td, #yoyfqjxgxc th {
+#vmfoxakjjy thead, #vmfoxakjjy tbody, #vmfoxakjjy tfoot, #vmfoxakjjy tr, #vmfoxakjjy td, #vmfoxakjjy th {
   border-style: none;
 }
 
-#yoyfqjxgxc p {
+#vmfoxakjjy p {
   margin: 0;
   padding: 0;
 }
 
-#yoyfqjxgxc .gt_table {
+#vmfoxakjjy .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -444,12 +444,12 @@ window.Quarto = {
   border-left-color: #D3D3D3;
 }
 
-#yoyfqjxgxc .gt_caption {
+#vmfoxakjjy .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#yoyfqjxgxc .gt_title {
+#vmfoxakjjy .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -461,7 +461,7 @@ window.Quarto = {
   border-bottom-width: 0;
 }
 
-#yoyfqjxgxc .gt_subtitle {
+#vmfoxakjjy .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -473,7 +473,7 @@ window.Quarto = {
   border-top-width: 0;
 }
 
-#yoyfqjxgxc .gt_heading {
+#vmfoxakjjy .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -485,13 +485,13 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#yoyfqjxgxc .gt_bottom_border {
+#vmfoxakjjy .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#yoyfqjxgxc .gt_col_headings {
+#vmfoxakjjy .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -506,7 +506,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#yoyfqjxgxc .gt_col_heading {
+#vmfoxakjjy .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -526,7 +526,7 @@ window.Quarto = {
   overflow-x: hidden;
 }
 
-#yoyfqjxgxc .gt_column_spanner_outer {
+#vmfoxakjjy .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -538,15 +538,15 @@ window.Quarto = {
   padding-right: 4px;
 }
 
-#yoyfqjxgxc .gt_column_spanner_outer:first-child {
+#vmfoxakjjy .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#yoyfqjxgxc .gt_column_spanner_outer:last-child {
+#vmfoxakjjy .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#yoyfqjxgxc .gt_column_spanner {
+#vmfoxakjjy .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -558,11 +558,11 @@ window.Quarto = {
   width: 100%;
 }
 
-#yoyfqjxgxc .gt_spanner_row {
+#vmfoxakjjy .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#yoyfqjxgxc .gt_group_heading {
+#vmfoxakjjy .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -588,7 +588,7 @@ window.Quarto = {
   text-align: left;
 }
 
-#yoyfqjxgxc .gt_empty_group_heading {
+#vmfoxakjjy .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -603,15 +603,15 @@ window.Quarto = {
   vertical-align: middle;
 }
 
-#yoyfqjxgxc .gt_from_md > :first-child {
+#vmfoxakjjy .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#yoyfqjxgxc .gt_from_md > :last-child {
+#vmfoxakjjy .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#yoyfqjxgxc .gt_row {
+#vmfoxakjjy .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -630,7 +630,7 @@ window.Quarto = {
   overflow-x: hidden;
 }
 
-#yoyfqjxgxc .gt_stub {
+#vmfoxakjjy .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -643,7 +643,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#yoyfqjxgxc .gt_stub_row_group {
+#vmfoxakjjy .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -657,15 +657,15 @@ window.Quarto = {
   vertical-align: top;
 }
 
-#yoyfqjxgxc .gt_row_group_first td {
+#vmfoxakjjy .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#yoyfqjxgxc .gt_row_group_first th {
+#vmfoxakjjy .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#yoyfqjxgxc .gt_summary_row {
+#vmfoxakjjy .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -675,16 +675,16 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#yoyfqjxgxc .gt_first_summary_row {
+#vmfoxakjjy .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#yoyfqjxgxc .gt_first_summary_row.thick {
+#vmfoxakjjy .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#yoyfqjxgxc .gt_last_summary_row {
+#vmfoxakjjy .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -694,7 +694,7 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#yoyfqjxgxc .gt_grand_summary_row {
+#vmfoxakjjy .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -704,7 +704,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#yoyfqjxgxc .gt_first_grand_summary_row {
+#vmfoxakjjy .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -714,7 +714,7 @@ window.Quarto = {
   border-top-color: #D3D3D3;
 }
 
-#yoyfqjxgxc .gt_last_grand_summary_row_top {
+#vmfoxakjjy .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -724,11 +724,11 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#yoyfqjxgxc .gt_striped {
+#vmfoxakjjy .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#yoyfqjxgxc .gt_table_body {
+#vmfoxakjjy .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -737,7 +737,7 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#yoyfqjxgxc .gt_footnotes {
+#vmfoxakjjy .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -751,7 +751,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#yoyfqjxgxc .gt_footnote {
+#vmfoxakjjy .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -760,7 +760,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#yoyfqjxgxc .gt_sourcenotes {
+#vmfoxakjjy .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -774,7 +774,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#yoyfqjxgxc .gt_sourcenote {
+#vmfoxakjjy .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -782,72 +782,72 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#yoyfqjxgxc .gt_left {
+#vmfoxakjjy .gt_left {
   text-align: left;
 }
 
-#yoyfqjxgxc .gt_center {
+#vmfoxakjjy .gt_center {
   text-align: center;
 }
 
-#yoyfqjxgxc .gt_right {
+#vmfoxakjjy .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#yoyfqjxgxc .gt_font_normal {
+#vmfoxakjjy .gt_font_normal {
   font-weight: normal;
 }
 
-#yoyfqjxgxc .gt_font_bold {
+#vmfoxakjjy .gt_font_bold {
   font-weight: bold;
 }
 
-#yoyfqjxgxc .gt_font_italic {
+#vmfoxakjjy .gt_font_italic {
   font-style: italic;
 }
 
-#yoyfqjxgxc .gt_super {
+#vmfoxakjjy .gt_super {
   font-size: 65%;
 }
 
-#yoyfqjxgxc .gt_footnote_marks {
+#vmfoxakjjy .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#yoyfqjxgxc .gt_asterisk {
+#vmfoxakjjy .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#yoyfqjxgxc .gt_indent_1 {
+#vmfoxakjjy .gt_indent_1 {
   text-indent: 5px;
 }
 
-#yoyfqjxgxc .gt_indent_2 {
+#vmfoxakjjy .gt_indent_2 {
   text-indent: 10px;
 }
 
-#yoyfqjxgxc .gt_indent_3 {
+#vmfoxakjjy .gt_indent_3 {
   text-indent: 15px;
 }
 
-#yoyfqjxgxc .gt_indent_4 {
+#vmfoxakjjy .gt_indent_4 {
   text-indent: 20px;
 }
 
-#yoyfqjxgxc .gt_indent_5 {
+#vmfoxakjjy .gt_indent_5 {
   text-indent: 25px;
 }
 
-#yoyfqjxgxc .katex-display {
+#vmfoxakjjy .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#yoyfqjxgxc div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#vmfoxakjjy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1023,8 +1023,8 @@ window.Quarto = {
 </ul></li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>aug <span class="ot">=</span> <span class="fu">augment</span>(final_model)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(aug) <span class="sc">%&gt;%</span> <span class="fu">relocate</span>(.fitted, .resid, .std.resid, .hat, .cooksd, <span class="at">.after =</span> life_exp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>aug <span class="ot">&lt;-</span> <span class="fu">augment</span>(final_model)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(aug) <span class="sc">|&gt;</span> <span class="fu">relocate</span>(.fitted, .resid, .std.resid, .hat, .cooksd, <span class="at">.after =</span> life_exp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 13
   life_exp .fitted .resid .std.resid   .hat   .cooksd cell_phones_100 BS_q      
@@ -1117,7 +1117,7 @@ window.Quarto = {
 <section id="autoplot-to-examine-equality-of-variance-and-normality" class="level2">
 <h2 class="anchored" data-anchor-id="autoplot-to-examine-equality-of-variance-and-normality"><code>autoplot()</code> to examine equality of variance and Normality</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggfortify)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(ggfortify)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">autoplot</span>(final_model) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">text=</span><span class="fu">element_text</span>(<span class="at">size=</span><span class="dv">20</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1133,7 +1133,7 @@ window.Quarto = {
 <div class="columns">
 <div class="column" style="width:60%;">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggfortify)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(ggfortify)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">autoplot</span>(final_model) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">text=</span><span class="fu">element_text</span>(<span class="at">size=</span><span class="dv">20</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1234,8 +1234,8 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
 <li>We can identify the countries that are outliers</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>aug <span class="sc">%&gt;%</span> <span class="fu">relocate</span>(.std.resid, <span class="at">.after =</span> territory) <span class="sc">%&gt;%</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">abs</span>(.std.resid) <span class="sc">&gt;</span> <span class="dv">3</span>) <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="fu">abs</span>(.std.resid)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>aug <span class="sc">|&gt;</span> <span class="fu">relocate</span>(.std.resid, <span class="at">.after =</span> territory) <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">abs</span>(.std.resid) <span class="sc">&gt;</span> <span class="dv">3</span>) <span class="sc">|&gt;</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="fu">abs</span>(.std.resid)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 14
   territory  .std.resid life_exp cell_phones_100 BS_q        freedom_status
@@ -1260,8 +1260,8 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
 </ul></li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>aug <span class="ot">=</span> aug <span class="sc">%&gt;%</span> <span class="fu">relocate</span>(.hat, <span class="at">.after =</span> cell_phones_100)</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>aug <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(.hat)) <span class="sc">%&gt;%</span> <span class="fu">head</span>(<span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>aug <span class="ot">&lt;-</span> aug <span class="sc">|&gt;</span> <span class="fu">relocate</span>(.hat, <span class="at">.after =</span> cell_phones_100)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>aug <span class="sc">|&gt;</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(.hat)) <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 14
   territory   life_exp cell_phones_100  .hat BS_q  freedom_status income_level_4
@@ -1282,9 +1282,9 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
 <li>We can look at the countries that have high leverage: there are NONE</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>n <span class="ot">=</span> <span class="fu">nrow</span>(gapm2); p <span class="ot">=</span> <span class="fu">length</span>(final_model<span class="sc">$</span>coefficients) <span class="sc">-</span> <span class="dv">1</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>aug <span class="sc">%&gt;%</span> </span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(.hat <span class="sc">&gt;</span> <span class="dv">3</span><span class="sc">*</span>p<span class="sc">/</span>n) <span class="sc">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(gapm2); p <span class="ot">&lt;-</span> <span class="fu">length</span>(final_model<span class="sc">$</span>coefficients) <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>aug <span class="sc">|&gt;</span> </span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(.hat <span class="sc">&gt;</span> <span class="dv">3</span><span class="sc">*</span>p<span class="sc">/</span>n) <span class="sc">|&gt;</span></span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(.hat))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 14
@@ -1334,8 +1334,8 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
 <li>No countries with high Cook’s distance</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>aug <span class="ot">=</span> aug <span class="sc">%&gt;%</span> <span class="fu">relocate</span>(.cooksd, <span class="at">.after =</span> territory)</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>aug <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(.cooksd)) <span class="sc">%&gt;%</span> <span class="fu">filter</span>(.cooksd <span class="sc">&gt;</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>aug <span class="ot">&lt;-</span> aug <span class="sc">|&gt;</span> <span class="fu">relocate</span>(.cooksd, <span class="at">.after =</span> territory)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>aug <span class="sc">|&gt;</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(.cooksd)) <span class="sc">|&gt;</span> <span class="fu">filter</span>(.cooksd <span class="sc">&gt;</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 0 × 14
 # ℹ 14 variables: territory &lt;chr&gt;, .cooksd &lt;dbl&gt;, life_exp &lt;dbl&gt;,
@@ -1544,35 +1544,8 @@ VIF = \dfrac{1}{1-R_k^2}
 <li>Naive way to calculate this in R:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rms)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Loading required package: Hmisc</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>
-Attaching package: 'Hmisc'</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>The following object is masked from 'package:plotly':
-
-    subplot</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>The following objects are masked from 'package:gt':
-
-    html, latex</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>The following objects are masked from 'package:dplyr':
-
-    src, summarize</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>The following objects are masked from 'package:base':
-
-    format.pval, units</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>rms<span class="sc">::</span><span class="fu">vif</span>(final_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(rms)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>rms<span class="sc">::</span><span class="fu">vif</span>(final_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                  cell_phones_100                   BS_q(61.1,92.8] 
                          1.903507                          1.920420 
@@ -1608,30 +1581,8 @@ income_level_4Lower middle income income_level_4Upper middle income
 </ul></li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(car)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Loading required package: carData</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>
-Attaching package: 'car'</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>The following objects are masked from 'package:rms':
-
-    Predict, vif</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>The following object is masked from 'package:purrr':
-
-    some</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>The following object is masked from 'package:dplyr':
-
-    recode</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>car<span class="sc">::</span><span class="fu">vif</span>(final_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(car)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>car<span class="sc">::</span><span class="fu">vif</span>(final_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                    GVIF Df GVIF^(1/(2*Df))
 cell_phones_100 1.903507  1        1.379676
@@ -1651,7 +1602,7 @@ happiness_score 2.765792  1        1.663067</code></pre>
 <li><p>OR: we can correct any <span class="math inline">\(GVIF^{1/(2\cdot df)} &gt; \sqrt{10} = 3.162\)</span></p></li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>car<span class="sc">::</span><span class="fu">vif</span>(final_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>car<span class="sc">::</span><span class="fu">vif</span>(final_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                    GVIF Df GVIF^(1/(2*Df))
 cell_phones_100 1.903507  1        1.379676

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Nicky Wakim">
-<meta name="description" content="Due: February 21, 2027 at 11pm">
+<meta name="description" content="Due: February 18, 2027 at 11pm">
 
 <title>Lab 3 Instructions</title>
 <style>
@@ -4267,7 +4267,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    Due: February 21, 2027 at 11pm
+    Due: February 18, 2027 at 11pm
   </div>
 </div>
 
@@ -4285,7 +4285,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">November 25, 2026</p>
+      <p class="date-modified">December 21, 2026</p>
     </div>
   </div>
     
@@ -4477,9 +4477,9 @@ Note
 <p>We want to look at all other relationships between IAT score and each covariate (outside of the research question variable). <strong>Note, these plots will not be included in your final project submission so you do not need to make them presentable.</strong> This is just for you to get a sense of the data.</p>
 <p>You can use a function called <code>ggpairs()</code> from the <code>GGally</code> package to make a matrix of plots. If you have trouble seeing or interpreting the individual plots, try selecting a subset of covariates or recreating them in <code>ggplot()</code>. Here is an example of how I would use <code>ggpairs()</code> for some of the variables in my dataset:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(GGally)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(GGally)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>ggpair1 <span class="ot">=</span> iat_2024_comp_factor <span class="sc">%&gt;%</span> <span class="fu">select</span>(iat_score, id_thin_f, important_f, pol_id_f, exp_af_f) <span class="sc">%&gt;%</span> <span class="fu">ggpairs</span>()</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>ggpair1 <span class="ot">&lt;-</span> iat_2024_comp_factor <span class="sc">|&gt;</span> <span class="fu">select</span>(iat_score, id_thin_f, important_f, pol_id_f, exp_af_f) <span class="sc">|&gt;</span> <span class="fu">ggpairs</span>()</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>ggpair1 <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
@@ -4516,7 +4516,7 @@ Note
 <div class="cell">
 <details class="code-fold">
 <summary>Code to contruct multivariate plot</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>iat_2024_comp_factor <span class="sc">%&gt;%</span> </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>iat_2024_comp_factor <span class="sc">|&gt;</span> </span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> important_f, </span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">y=</span> iat_score, </span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">color =</span> pol_id_f)) <span class="sc">+</span></span>
@@ -4611,7 +4611,7 @@ $$</code></pre>
 <p>We can interpret the coefficient estimates for the main covariate and use it as a template for our final project poster. You can build off the text that you wrote in Lab 2 for the interpretation of the coefficient estimate for your main variable.</p>
 <p>This is not required, but will be very helpful later: You can use inline code to extract the coefficient estimate and confidence intervals for your main variable. Here is an example of how to do this:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>model_temp <span class="ot">&lt;-</span> iat_2024_comp_factor <span class="sc">%&gt;%</span> </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>model_temp <span class="ot">&lt;-</span> iat_2024_comp_factor <span class="sc">|&gt;</span> </span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">lm</span>(<span class="at">formula =</span> iat_score <span class="sc">~</span> important_f <span class="sc">+</span> pol_id_f)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>model_temp_tidy <span class="ot">&lt;-</span> <span class="fu">tidy</span>(model_temp, <span class="at">conf.int =</span> T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>

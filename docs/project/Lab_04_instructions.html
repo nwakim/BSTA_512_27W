@@ -4282,7 +4282,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">November 25, 2026</p>
+      <p class="date-modified">December 21, 2026</p>
     </div>
   </div>
     
@@ -4451,7 +4451,7 @@ Caution
 <p>We could do quantiles, splines, or polynomials, but those approaches will either make more categorical variables or make the relationship between age and IAT score harder to interpret. We have a pretty linear relationship up until the higher ages!</p>
 <p>I wanted to investigate the linearity a little more so I created an indicator for individuals who are 100 years or older:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>iat1 <span class="ot">=</span> iat <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">ind_age_100 =</span> <span class="fu">ifelse</span>(age <span class="sc">&gt;</span> <span class="dv">100</span>, <span class="st">&quot;TRUE&quot;</span>, <span class="st">&quot;FALSE&quot;</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>iat1 <span class="ot">&lt;-</span> iat <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">ind_age_100 =</span> <span class="fu">ifelse</span>(age <span class="sc">&gt;</span> <span class="dv">100</span>, <span class="st">&quot;TRUE&quot;</span>, <span class="st">&quot;FALSE&quot;</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Now I can see if the linearity differs between the two groups of ages:</p>
 <div class="cell">
@@ -4468,7 +4468,7 @@ Caution
 <p>Looks like the slope is positive for the lower ages and negative for the higher ages… I can test to see if including the indicator makes a big enough change in the coefficients for my main variable.</p>
 <p>Here’s the model without the indicator:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>prelim_model <span class="ot">=</span> iat1 <span class="sc">%&gt;%</span> </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>prelim_model <span class="ot">&lt;-</span> iat1 <span class="sc">|&gt;</span> </span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">lm</span>(</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">formula =</span> iat_score <span class="sc">~</span> </span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>      iam_f <span class="sc">+</span> </span>
@@ -4496,7 +4496,7 @@ iam_fNeither underweight nor overweight               iam_fSlightly underweight
 </div>
 <p>Then we can run the model with the indicator, then look at the coefficients:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>prelim_model2 <span class="ot">=</span> iat1 <span class="sc">%&gt;%</span> </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>prelim_model2 <span class="ot">&lt;-</span> iat1 <span class="sc">|&gt;</span> </span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">lm</span>(</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">formula =</span> iat_score <span class="sc">~</span> </span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>      iam_f <span class="sc">+</span> </span>
@@ -4543,7 +4543,7 @@ iam_fNeither underweight nor overweight               iam_fSlightly underweight
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> iat1, <span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> iat_score)) <span class="sc">+</span> </span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">data =</span> iat1, <span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> iat_score), <span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">color =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span> </span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">data =</span> iat1 <span class="sc">%&gt;%</span> <span class="fu">filter</span>(age <span class="sc">&lt;</span> <span class="dv">100</span>), <span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> iat_score), <span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">color =</span> <span class="st">&quot;blue&quot;</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">data =</span> iat1 <span class="sc">|&gt;</span> <span class="fu">filter</span>(age <span class="sc">&lt;</span> <span class="dv">100</span>), <span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> iat_score), <span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">color =</span> <span class="st">&quot;blue&quot;</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -4573,16 +4573,14 @@ iam_fNeither underweight nor overweight               iam_fSlightly underweight
 <p>We will use an F-test, as described in Lesson 14 (in Step 5). You can use <code>add1()</code> with only that interaction in the scope, or fit the model with and without the interaction and compare them with <code>anova()</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Replace main_var, sub_var, and the other covariates with your own variables</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>model_main <span class="ot">=</span> <span class="fu">lm</span>(iat_score <span class="sc">~</span> main_var <span class="sc">+</span> sub_var <span class="sc">+</span> covariate_1 <span class="sc">+</span> covariate_2, </span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">data =</span> your_data)</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>model_int  <span class="ot">=</span> <span class="fu">lm</span>(iat_score <span class="sc">~</span> main_var <span class="sc">+</span> sub_var <span class="sc">+</span> covariate_1 <span class="sc">+</span> covariate_2 <span class="sc">+</span> </span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>                  main_var<span class="sc">:</span>sub_var, </span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>                <span class="at">data =</span> your_data)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>model_main <span class="ot">&lt;-</span> your_data <span class="sc">|&gt;</span> <span class="fu">lm</span>(<span class="at">formula =</span> iat_score <span class="sc">~</span> main_var <span class="sc">+</span> sub_var <span class="sc">+</span> covariate_1 <span class="sc">+</span> covariate_2)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>model_int  <span class="ot">&lt;-</span> your_data <span class="sc">|&gt;</span> <span class="fu">lm</span>(<span class="at">formula =</span> iat_score <span class="sc">~</span> main_var <span class="sc">+</span> sub_var <span class="sc">+</span> covariate_1 <span class="sc">+</span> covariate_2 <span class="sc">+</span> </span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>                  main_var<span class="sc">:</span>sub_var)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(model_main, model_int)</span>
 <span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(model_main, model_int)</span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Or, the same F-test with add1():</span></span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="fu">add1</span>(model_main, <span class="at">scope =</span> <span class="sc">~</span> . <span class="sc">+</span> main_var<span class="sc">:</span>sub_var, <span class="at">test =</span> <span class="st">&quot;F&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Or, the same F-test with add1():</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="fu">add1</span>(model_main, <span class="at">scope =</span> <span class="sc">~</span> . <span class="sc">+</span> main_var<span class="sc">:</span>sub_var, <span class="at">test =</span> <span class="st">&quot;F&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -4608,8 +4606,8 @@ iam_fNeither underweight nor overweight               iam_fSlightly underweight
 <p>If you are completely happy with your model, then you don’t have to do this step.</p>
 <p>You might create a table like such:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>sum <span class="ot">=</span> <span class="fu">summary</span>(prelim_model)</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>model_fit_stats <span class="ot">=</span> <span class="fu">data.frame</span>(<span class="at">Model =</span> <span class="st">&quot;Preliminary main effects model&quot;</span>,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>sum <span class="ot">&lt;-</span> <span class="fu">summary</span>(prelim_model)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>model_fit_stats <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Model =</span> <span class="st">&quot;Preliminary main effects model&quot;</span>,</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>                             <span class="at">Adjusted_R_sq =</span> sum<span class="sc">$</span>adj.r.squared, </span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>                             <span class="at">AIC =</span> <span class="fu">AIC</span>(prelim_model), </span>
 <span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>                             <span class="at">BIC =</span> <span class="fu">BIC</span>(prelim_model))</span>
@@ -4639,12 +4637,12 @@ iam_fNeither underweight nor overweight               iam_fSlightly underweight
 <p>It’s often helpful to have a visualization of coefficient estimates. Forest plots are a nice way to show all the values together. You can also make a <strong>clean</strong> regression table.</p>
 <p>Below I have started a forest plot using my <code>prelim_model</code>. You can make the plot with your final model. Note that my categories are out of order (I should’ve fixed that in an earlier lab!!)</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom.helpers)</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>model_tidy <span class="ot">=</span> <span class="fu">tidy_and_attach</span>(prelim_model, <span class="at">conf.int=</span>T) <span class="sc">%&gt;%</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy_remove_intercept</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy_add_reference_rows</span>() <span class="sc">%&gt;%</span> </span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy_add_estimate_to_reference_rows</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy_add_term_labels</span>() <span class="sc">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(broom.helpers)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>model_tidy <span class="ot">&lt;-</span> <span class="fu">tidy_and_attach</span>(prelim_model, <span class="at">conf.int=</span>T) <span class="sc">|&gt;</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy_remove_intercept</span>() <span class="sc">|&gt;</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy_add_reference_rows</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy_add_estimate_to_reference_rows</span>() <span class="sc">|&gt;</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy_add_term_labels</span>() <span class="sc">|&gt;</span></span>
 <span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">var_label =</span> <span class="fu">case_match</span>(var_label, </span>
 <span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>                               <span class="st">&quot;age&quot;</span> <span class="sc">~</span> <span class="st">&quot; &quot;</span>, </span>
 <span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>                               <span class="st">&quot;How much control do people have over their weight?&quot;</span> <span class="sc">~</span> <span class="st">&quot;How much control do people </span><span class="sc">\n</span><span class="st"> have over their weight?&quot;</span>,  </span>
@@ -4658,7 +4656,7 @@ iam_fNeither underweight nor overweight               iam_fSlightly underweight
 <span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>                               <span class="st">&quot;What is your race or ethnicity? (Participant selected White)&quot;</span> <span class="sc">~</span> <span class="st">&quot;What is your race or </span><span class="sc">\n</span><span class="st"> ethnicity? (Pariticipant can </span><span class="sc">\n</span><span class="st"> select more than one)&quot;</span>, </span>
 <span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>                               <span class="st">&quot;Political Identity data with a 7-point scale&quot;</span> <span class="sc">~</span> <span class="st">&quot;Political Identity </span><span class="sc">\n</span><span class="st"> (7-point scale)&quot;</span>,</span>
 <span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>                               <span class="at">.default =</span> var_label</span>
-<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>                         )) <span class="sc">%&gt;%</span></span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>                         )) <span class="sc">|&gt;</span></span>
 <span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">label =</span> <span class="fu">case_match</span>(label, </span>
 <span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>                            <span class="st">&quot;What is your race or ethnicity? (Participant selected Asian)&quot;</span> <span class="sc">~</span> <span class="st">&quot;Asian&quot;</span>, </span>
 <span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a>                            <span class="st">&quot;What is your race or ethnicity? (Participant selected Black or African American)&quot;</span> <span class="sc">~</span> <span class="st">&quot;Black or African American&quot;</span>,</span>
@@ -4670,10 +4668,10 @@ iam_fNeither underweight nor overweight               iam_fSlightly underweight
 <span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a>                            <span class="st">&quot;What is your race or ethnicity? (Participant selected White)&quot;</span> <span class="sc">~</span> <span class="st">&quot;White&quot;</span>,</span>
 <span id="cb16-30"><a href="#cb16-30" aria-hidden="true" tabindex="-1"></a>                            <span class="st">&quot;age&quot;</span> <span class="sc">~</span> <span class="st">&quot;Age (years)&quot;</span>,</span>
 <span id="cb16-31"><a href="#cb16-31" aria-hidden="true" tabindex="-1"></a>                            <span class="at">.default =</span> label</span>
-<span id="cb16-32"><a href="#cb16-32" aria-hidden="true" tabindex="-1"></a>  )) <span class="sc">%&gt;%</span></span>
+<span id="cb16-32"><a href="#cb16-32" aria-hidden="true" tabindex="-1"></a>  )) <span class="sc">|&gt;</span></span>
 <span id="cb16-33"><a href="#cb16-33" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">label =</span> <span class="fu">fct_rev</span>(<span class="fu">fct_inorder</span>(label))) <span class="co"># This line will order your labels in the order of your data that went into the lm function</span></span>
 <span id="cb16-34"><a href="#cb16-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-35"><a href="#cb16-35" aria-hidden="true" tabindex="-1"></a>forest_plot <span class="ot">=</span> <span class="fu">ggplot</span>(<span class="at">data=</span>model_tidy, <span class="fu">aes</span>(<span class="at">y=</span>label, <span class="at">x=</span>estimate, <span class="at">xmin=</span>conf.low, <span class="at">xmax=</span>conf.high)) <span class="sc">+</span> </span>
+<span id="cb16-35"><a href="#cb16-35" aria-hidden="true" tabindex="-1"></a>forest_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="at">data=</span>model_tidy, <span class="fu">aes</span>(<span class="at">y=</span>label, <span class="at">x=</span>estimate, <span class="at">xmin=</span>conf.low, <span class="at">xmax=</span>conf.high)) <span class="sc">+</span> </span>
 <span id="cb16-36"><a href="#cb16-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_grid</span>(<span class="at">rows =</span> <span class="fu">vars</span>(var_label), <span class="at">scales =</span> <span class="st">&quot;free&quot;</span>,</span>
 <span id="cb16-37"><a href="#cb16-37" aria-hidden="true" tabindex="-1"></a>             <span class="at">space=</span><span class="st">&#39;free_y&#39;</span>, <span class="at">switch =</span> <span class="st">&quot;y&quot;</span>) <span class="sc">+</span> </span>
 <span id="cb16-38"><a href="#cb16-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span>  <span class="fu">geom_errorbarh</span>(<span class="at">height=</span>.<span class="dv">25</span>) <span class="sc">+</span> </span>
