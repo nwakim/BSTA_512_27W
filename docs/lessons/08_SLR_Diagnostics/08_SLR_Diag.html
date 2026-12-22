@@ -283,7 +283,7 @@ window.Quarto = {
 <h1>Learning Objectives</h1>
 <ol type="1">
 <li><p>Use visualizations and cut off points to flag potentially influential points using residuals, leverage, and Cook’s distance</p></li>
-<li><p>Handle influential points and assumption violations by checking data errors, reassessing the model, and making data transformations (Lesson 7b).</p></li>
+<li><p>Handle influential points and assumption violations by checking data errors, reassessing the model, and making data transformations (Lesson 7).</p></li>
 </ol>
 <section id="process-of-regression-data-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="process-of-regression-data-analysis">Process of regression data analysis</h2>
@@ -379,23 +379,23 @@ Y &amp;= \beta_0 + \beta_1 \cdot X + \epsilon \\
 <p>Estimated model:</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="uigfnqcakp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#uigfnqcakp table {
+<div id="coycywyuwd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#coycywyuwd table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#uigfnqcakp thead, #uigfnqcakp tbody, #uigfnqcakp tfoot, #uigfnqcakp tr, #uigfnqcakp td, #uigfnqcakp th {
+#coycywyuwd thead, #coycywyuwd tbody, #coycywyuwd tfoot, #coycywyuwd tr, #coycywyuwd td, #coycywyuwd th {
   border-style: none;
 }
 
-#uigfnqcakp p {
+#coycywyuwd p {
   margin: 0;
   padding: 0;
 }
 
-#uigfnqcakp .gt_table {
+#coycywyuwd .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -421,12 +421,12 @@ Y &amp;= \beta_0 + \beta_1 \cdot X + \epsilon \\
   border-left-color: #D3D3D3;
 }
 
-#uigfnqcakp .gt_caption {
+#coycywyuwd .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#uigfnqcakp .gt_title {
+#coycywyuwd .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -438,7 +438,7 @@ Y &amp;= \beta_0 + \beta_1 \cdot X + \epsilon \\
   border-bottom-width: 0;
 }
 
-#uigfnqcakp .gt_subtitle {
+#coycywyuwd .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -450,7 +450,7 @@ Y &amp;= \beta_0 + \beta_1 \cdot X + \epsilon \\
   border-top-width: 0;
 }
 
-#uigfnqcakp .gt_heading {
+#coycywyuwd .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -462,13 +462,13 @@ Y &amp;= \beta_0 + \beta_1 \cdot X + \epsilon \\
   border-right-color: #D3D3D3;
 }
 
-#uigfnqcakp .gt_bottom_border {
+#coycywyuwd .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#uigfnqcakp .gt_col_headings {
+#coycywyuwd .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -483,7 +483,7 @@ Y &amp;= \beta_0 + \beta_1 \cdot X + \epsilon \\
   border-right-color: #D3D3D3;
 }
 
-#uigfnqcakp .gt_col_heading {
+#coycywyuwd .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -503,7 +503,7 @@ Y &amp;= \beta_0 + \beta_1 \cdot X + \epsilon \\
   overflow-x: hidden;
 }
 
-#uigfnqcakp .gt_column_spanner_outer {
+#coycywyuwd .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -515,15 +515,15 @@ Y &amp;= \beta_0 + \beta_1 \cdot X + \epsilon \\
   padding-right: 4px;
 }
 
-#uigfnqcakp .gt_column_spanner_outer:first-child {
+#coycywyuwd .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#uigfnqcakp .gt_column_spanner_outer:last-child {
+#coycywyuwd .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#uigfnqcakp .gt_column_spanner {
+#coycywyuwd .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -535,11 +535,11 @@ Y &amp;= \beta_0 + \beta_1 \cdot X + \epsilon \\
   width: 100%;
 }
 
-#uigfnqcakp .gt_spanner_row {
+#coycywyuwd .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#uigfnqcakp .gt_group_heading {
+#coycywyuwd .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -565,7 +565,7 @@ Y &amp;= \beta_0 + \beta_1 \cdot X + \epsilon \\
   text-align: left;
 }
 
-#uigfnqcakp .gt_empty_group_heading {
+#coycywyuwd .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -580,15 +580,15 @@ Y &amp;= \beta_0 + \beta_1 \cdot X + \epsilon \\
   vertical-align: middle;
 }
 
-#uigfnqcakp .gt_from_md > :first-child {
+#coycywyuwd .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#uigfnqcakp .gt_from_md > :last-child {
+#coycywyuwd .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#uigfnqcakp .gt_row {
+#coycywyuwd .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -607,7 +607,7 @@ Y &amp;= \beta_0 + \beta_1 \cdot X + \epsilon \\
   overflow-x: hidden;
 }
 
-#uigfnqcakp .gt_stub {
+#coycywyuwd .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -620,7 +620,7 @@ Y &amp;= \beta_0 + \beta_1 \cdot X + \epsilon \\
   padding-right: 5px;
 }
 
-#uigfnqcakp .gt_stub_row_group {
+#coycywyuwd .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -634,15 +634,15 @@ Y &amp;= \beta_0 + \beta_1 \cdot X + \epsilon \\
   vertical-align: top;
 }
 
-#uigfnqcakp .gt_row_group_first td {
+#coycywyuwd .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#uigfnqcakp .gt_row_group_first th {
+#coycywyuwd .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#uigfnqcakp .gt_summary_row {
+#coycywyuwd .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -652,16 +652,16 @@ Y &amp;= \beta_0 + \beta_1 \cdot X + \epsilon \\
   padding-right: 5px;
 }
 
-#uigfnqcakp .gt_first_summary_row {
+#coycywyuwd .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#uigfnqcakp .gt_first_summary_row.thick {
+#coycywyuwd .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#uigfnqcakp .gt_last_summary_row {
+#coycywyuwd .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -671,7 +671,7 @@ Y &amp;= \beta_0 + \beta_1 \cdot X + \epsilon \\
   border-bottom-color: #D3D3D3;
 }
 
-#uigfnqcakp .gt_grand_summary_row {
+#coycywyuwd .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -681,7 +681,7 @@ Y &amp;= \beta_0 + \beta_1 \cdot X + \epsilon \\
   padding-right: 5px;
 }
 
-#uigfnqcakp .gt_first_grand_summary_row {
+#coycywyuwd .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -691,7 +691,7 @@ Y &amp;= \beta_0 + \beta_1 \cdot X + \epsilon \\
   border-top-color: #D3D3D3;
 }
 
-#uigfnqcakp .gt_last_grand_summary_row_top {
+#coycywyuwd .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -701,11 +701,11 @@ Y &amp;= \beta_0 + \beta_1 \cdot X + \epsilon \\
   border-bottom-color: #D3D3D3;
 }
 
-#uigfnqcakp .gt_striped {
+#coycywyuwd .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#uigfnqcakp .gt_table_body {
+#coycywyuwd .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -714,7 +714,7 @@ Y &amp;= \beta_0 + \beta_1 \cdot X + \epsilon \\
   border-bottom-color: #D3D3D3;
 }
 
-#uigfnqcakp .gt_footnotes {
+#coycywyuwd .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -728,7 +728,7 @@ Y &amp;= \beta_0 + \beta_1 \cdot X + \epsilon \\
   border-right-color: #D3D3D3;
 }
 
-#uigfnqcakp .gt_footnote {
+#coycywyuwd .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -737,7 +737,7 @@ Y &amp;= \beta_0 + \beta_1 \cdot X + \epsilon \\
   padding-right: 5px;
 }
 
-#uigfnqcakp .gt_sourcenotes {
+#coycywyuwd .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -751,7 +751,7 @@ Y &amp;= \beta_0 + \beta_1 \cdot X + \epsilon \\
   border-right-color: #D3D3D3;
 }
 
-#uigfnqcakp .gt_sourcenote {
+#coycywyuwd .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -759,72 +759,72 @@ Y &amp;= \beta_0 + \beta_1 \cdot X + \epsilon \\
   padding-right: 5px;
 }
 
-#uigfnqcakp .gt_left {
+#coycywyuwd .gt_left {
   text-align: left;
 }
 
-#uigfnqcakp .gt_center {
+#coycywyuwd .gt_center {
   text-align: center;
 }
 
-#uigfnqcakp .gt_right {
+#coycywyuwd .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#uigfnqcakp .gt_font_normal {
+#coycywyuwd .gt_font_normal {
   font-weight: normal;
 }
 
-#uigfnqcakp .gt_font_bold {
+#coycywyuwd .gt_font_bold {
   font-weight: bold;
 }
 
-#uigfnqcakp .gt_font_italic {
+#coycywyuwd .gt_font_italic {
   font-style: italic;
 }
 
-#uigfnqcakp .gt_super {
+#coycywyuwd .gt_super {
   font-size: 65%;
 }
 
-#uigfnqcakp .gt_footnote_marks {
+#coycywyuwd .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#uigfnqcakp .gt_asterisk {
+#coycywyuwd .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#uigfnqcakp .gt_indent_1 {
+#coycywyuwd .gt_indent_1 {
   text-indent: 5px;
 }
 
-#uigfnqcakp .gt_indent_2 {
+#coycywyuwd .gt_indent_2 {
   text-indent: 10px;
 }
 
-#uigfnqcakp .gt_indent_3 {
+#coycywyuwd .gt_indent_3 {
   text-indent: 15px;
 }
 
-#uigfnqcakp .gt_indent_4 {
+#coycywyuwd .gt_indent_4 {
   text-indent: 20px;
 }
 
-#uigfnqcakp .gt_indent_5 {
+#coycywyuwd .gt_indent_5 {
   text-indent: 25px;
 }
 
-#uigfnqcakp .katex-display {
+#coycywyuwd .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#uigfnqcakp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#coycywyuwd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -994,7 +994,7 @@ $ .std.resid      &lt;dbl&gt; -0.45838569, 1.14653081, -0.86249588, 0.50441083, 
 </ol>
 </div>
 <ol start="2" type="1">
-<li>Handle influential points and assumption violations by checking data errors, reassessing the model, and making data transformations (Lesson 7b).</li>
+<li>Handle influential points and assumption violations by checking data errors, reassessing the model, and making data transformations (Lesson 7).</li>
 </ol>
 <section id="types-of-influential-points" class="level2">
 <h2 class="anchored" data-anchor-id="types-of-influential-points">Types of influential points</h2>
@@ -1216,23 +1216,23 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">decimals =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="hfiwkfdbsn" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#hfiwkfdbsn table {
+<div id="pwptjrkvpa" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#pwptjrkvpa table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#hfiwkfdbsn thead, #hfiwkfdbsn tbody, #hfiwkfdbsn tfoot, #hfiwkfdbsn tr, #hfiwkfdbsn td, #hfiwkfdbsn th {
+#pwptjrkvpa thead, #pwptjrkvpa tbody, #pwptjrkvpa tfoot, #pwptjrkvpa tr, #pwptjrkvpa td, #pwptjrkvpa th {
   border-style: none;
 }
 
-#hfiwkfdbsn p {
+#pwptjrkvpa p {
   margin: 0;
   padding: 0;
 }
 
-#hfiwkfdbsn .gt_table {
+#pwptjrkvpa .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1258,12 +1258,12 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-left-color: #D3D3D3;
 }
 
-#hfiwkfdbsn .gt_caption {
+#pwptjrkvpa .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#hfiwkfdbsn .gt_title {
+#pwptjrkvpa .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1275,7 +1275,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-bottom-width: 0;
 }
 
-#hfiwkfdbsn .gt_subtitle {
+#pwptjrkvpa .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1287,7 +1287,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-top-width: 0;
 }
 
-#hfiwkfdbsn .gt_heading {
+#pwptjrkvpa .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1299,13 +1299,13 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-right-color: #D3D3D3;
 }
 
-#hfiwkfdbsn .gt_bottom_border {
+#pwptjrkvpa .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#hfiwkfdbsn .gt_col_headings {
+#pwptjrkvpa .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1320,7 +1320,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-right-color: #D3D3D3;
 }
 
-#hfiwkfdbsn .gt_col_heading {
+#pwptjrkvpa .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1340,7 +1340,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   overflow-x: hidden;
 }
 
-#hfiwkfdbsn .gt_column_spanner_outer {
+#pwptjrkvpa .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1352,15 +1352,15 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 4px;
 }
 
-#hfiwkfdbsn .gt_column_spanner_outer:first-child {
+#pwptjrkvpa .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#hfiwkfdbsn .gt_column_spanner_outer:last-child {
+#pwptjrkvpa .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#hfiwkfdbsn .gt_column_spanner {
+#pwptjrkvpa .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1372,11 +1372,11 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   width: 100%;
 }
 
-#hfiwkfdbsn .gt_spanner_row {
+#pwptjrkvpa .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#hfiwkfdbsn .gt_group_heading {
+#pwptjrkvpa .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1402,7 +1402,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   text-align: left;
 }
 
-#hfiwkfdbsn .gt_empty_group_heading {
+#pwptjrkvpa .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1417,15 +1417,15 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   vertical-align: middle;
 }
 
-#hfiwkfdbsn .gt_from_md > :first-child {
+#pwptjrkvpa .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#hfiwkfdbsn .gt_from_md > :last-child {
+#pwptjrkvpa .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#hfiwkfdbsn .gt_row {
+#pwptjrkvpa .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1444,7 +1444,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   overflow-x: hidden;
 }
 
-#hfiwkfdbsn .gt_stub {
+#pwptjrkvpa .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1457,7 +1457,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#hfiwkfdbsn .gt_stub_row_group {
+#pwptjrkvpa .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1471,15 +1471,15 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   vertical-align: top;
 }
 
-#hfiwkfdbsn .gt_row_group_first td {
+#pwptjrkvpa .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#hfiwkfdbsn .gt_row_group_first th {
+#pwptjrkvpa .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#hfiwkfdbsn .gt_summary_row {
+#pwptjrkvpa .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1489,16 +1489,16 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#hfiwkfdbsn .gt_first_summary_row {
+#pwptjrkvpa .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#hfiwkfdbsn .gt_first_summary_row.thick {
+#pwptjrkvpa .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#hfiwkfdbsn .gt_last_summary_row {
+#pwptjrkvpa .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1508,7 +1508,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-bottom-color: #D3D3D3;
 }
 
-#hfiwkfdbsn .gt_grand_summary_row {
+#pwptjrkvpa .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1518,7 +1518,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#hfiwkfdbsn .gt_first_grand_summary_row {
+#pwptjrkvpa .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1528,7 +1528,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-top-color: #D3D3D3;
 }
 
-#hfiwkfdbsn .gt_last_grand_summary_row_top {
+#pwptjrkvpa .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1538,11 +1538,11 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-bottom-color: #D3D3D3;
 }
 
-#hfiwkfdbsn .gt_striped {
+#pwptjrkvpa .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#hfiwkfdbsn .gt_table_body {
+#pwptjrkvpa .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1551,7 +1551,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-bottom-color: #D3D3D3;
 }
 
-#hfiwkfdbsn .gt_footnotes {
+#pwptjrkvpa .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1565,7 +1565,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-right-color: #D3D3D3;
 }
 
-#hfiwkfdbsn .gt_footnote {
+#pwptjrkvpa .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1574,7 +1574,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#hfiwkfdbsn .gt_sourcenotes {
+#pwptjrkvpa .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1588,7 +1588,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-right-color: #D3D3D3;
 }
 
-#hfiwkfdbsn .gt_sourcenote {
+#pwptjrkvpa .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1596,72 +1596,72 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#hfiwkfdbsn .gt_left {
+#pwptjrkvpa .gt_left {
   text-align: left;
 }
 
-#hfiwkfdbsn .gt_center {
+#pwptjrkvpa .gt_center {
   text-align: center;
 }
 
-#hfiwkfdbsn .gt_right {
+#pwptjrkvpa .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#hfiwkfdbsn .gt_font_normal {
+#pwptjrkvpa .gt_font_normal {
   font-weight: normal;
 }
 
-#hfiwkfdbsn .gt_font_bold {
+#pwptjrkvpa .gt_font_bold {
   font-weight: bold;
 }
 
-#hfiwkfdbsn .gt_font_italic {
+#pwptjrkvpa .gt_font_italic {
   font-style: italic;
 }
 
-#hfiwkfdbsn .gt_super {
+#pwptjrkvpa .gt_super {
   font-size: 65%;
 }
 
-#hfiwkfdbsn .gt_footnote_marks {
+#pwptjrkvpa .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#hfiwkfdbsn .gt_asterisk {
+#pwptjrkvpa .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#hfiwkfdbsn .gt_indent_1 {
+#pwptjrkvpa .gt_indent_1 {
   text-indent: 5px;
 }
 
-#hfiwkfdbsn .gt_indent_2 {
+#pwptjrkvpa .gt_indent_2 {
   text-indent: 10px;
 }
 
-#hfiwkfdbsn .gt_indent_3 {
+#pwptjrkvpa .gt_indent_3 {
   text-indent: 15px;
 }
 
-#hfiwkfdbsn .gt_indent_4 {
+#pwptjrkvpa .gt_indent_4 {
   text-indent: 20px;
 }
 
-#hfiwkfdbsn .gt_indent_5 {
+#pwptjrkvpa .gt_indent_5 {
   text-indent: 25px;
 }
 
-#hfiwkfdbsn .katex-display {
+#pwptjrkvpa .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#hfiwkfdbsn div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#pwptjrkvpa div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1720,23 +1720,23 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
 <span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">decimals =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="xbvanwdpyy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#xbvanwdpyy table {
+<div id="fcjhkbxhtx" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#fcjhkbxhtx table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#xbvanwdpyy thead, #xbvanwdpyy tbody, #xbvanwdpyy tfoot, #xbvanwdpyy tr, #xbvanwdpyy td, #xbvanwdpyy th {
+#fcjhkbxhtx thead, #fcjhkbxhtx tbody, #fcjhkbxhtx tfoot, #fcjhkbxhtx tr, #fcjhkbxhtx td, #fcjhkbxhtx th {
   border-style: none;
 }
 
-#xbvanwdpyy p {
+#fcjhkbxhtx p {
   margin: 0;
   padding: 0;
 }
 
-#xbvanwdpyy .gt_table {
+#fcjhkbxhtx .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1762,12 +1762,12 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-left-color: #D3D3D3;
 }
 
-#xbvanwdpyy .gt_caption {
+#fcjhkbxhtx .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#xbvanwdpyy .gt_title {
+#fcjhkbxhtx .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1779,7 +1779,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-bottom-width: 0;
 }
 
-#xbvanwdpyy .gt_subtitle {
+#fcjhkbxhtx .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1791,7 +1791,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-top-width: 0;
 }
 
-#xbvanwdpyy .gt_heading {
+#fcjhkbxhtx .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1803,13 +1803,13 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-right-color: #D3D3D3;
 }
 
-#xbvanwdpyy .gt_bottom_border {
+#fcjhkbxhtx .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#xbvanwdpyy .gt_col_headings {
+#fcjhkbxhtx .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1824,7 +1824,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-right-color: #D3D3D3;
 }
 
-#xbvanwdpyy .gt_col_heading {
+#fcjhkbxhtx .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1844,7 +1844,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   overflow-x: hidden;
 }
 
-#xbvanwdpyy .gt_column_spanner_outer {
+#fcjhkbxhtx .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1856,15 +1856,15 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 4px;
 }
 
-#xbvanwdpyy .gt_column_spanner_outer:first-child {
+#fcjhkbxhtx .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#xbvanwdpyy .gt_column_spanner_outer:last-child {
+#fcjhkbxhtx .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#xbvanwdpyy .gt_column_spanner {
+#fcjhkbxhtx .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1876,11 +1876,11 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   width: 100%;
 }
 
-#xbvanwdpyy .gt_spanner_row {
+#fcjhkbxhtx .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#xbvanwdpyy .gt_group_heading {
+#fcjhkbxhtx .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1906,7 +1906,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   text-align: left;
 }
 
-#xbvanwdpyy .gt_empty_group_heading {
+#fcjhkbxhtx .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1921,15 +1921,15 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   vertical-align: middle;
 }
 
-#xbvanwdpyy .gt_from_md > :first-child {
+#fcjhkbxhtx .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#xbvanwdpyy .gt_from_md > :last-child {
+#fcjhkbxhtx .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#xbvanwdpyy .gt_row {
+#fcjhkbxhtx .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1948,7 +1948,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   overflow-x: hidden;
 }
 
-#xbvanwdpyy .gt_stub {
+#fcjhkbxhtx .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1961,7 +1961,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#xbvanwdpyy .gt_stub_row_group {
+#fcjhkbxhtx .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1975,15 +1975,15 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   vertical-align: top;
 }
 
-#xbvanwdpyy .gt_row_group_first td {
+#fcjhkbxhtx .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#xbvanwdpyy .gt_row_group_first th {
+#fcjhkbxhtx .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#xbvanwdpyy .gt_summary_row {
+#fcjhkbxhtx .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1993,16 +1993,16 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#xbvanwdpyy .gt_first_summary_row {
+#fcjhkbxhtx .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#xbvanwdpyy .gt_first_summary_row.thick {
+#fcjhkbxhtx .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#xbvanwdpyy .gt_last_summary_row {
+#fcjhkbxhtx .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2012,7 +2012,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-bottom-color: #D3D3D3;
 }
 
-#xbvanwdpyy .gt_grand_summary_row {
+#fcjhkbxhtx .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2022,7 +2022,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#xbvanwdpyy .gt_first_grand_summary_row {
+#fcjhkbxhtx .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2032,7 +2032,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-top-color: #D3D3D3;
 }
 
-#xbvanwdpyy .gt_last_grand_summary_row_top {
+#fcjhkbxhtx .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2042,11 +2042,11 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-bottom-color: #D3D3D3;
 }
 
-#xbvanwdpyy .gt_striped {
+#fcjhkbxhtx .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#xbvanwdpyy .gt_table_body {
+#fcjhkbxhtx .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2055,7 +2055,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-bottom-color: #D3D3D3;
 }
 
-#xbvanwdpyy .gt_footnotes {
+#fcjhkbxhtx .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2069,7 +2069,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-right-color: #D3D3D3;
 }
 
-#xbvanwdpyy .gt_footnote {
+#fcjhkbxhtx .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2078,7 +2078,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#xbvanwdpyy .gt_sourcenotes {
+#fcjhkbxhtx .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2092,7 +2092,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-right-color: #D3D3D3;
 }
 
-#xbvanwdpyy .gt_sourcenote {
+#fcjhkbxhtx .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2100,72 +2100,72 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#xbvanwdpyy .gt_left {
+#fcjhkbxhtx .gt_left {
   text-align: left;
 }
 
-#xbvanwdpyy .gt_center {
+#fcjhkbxhtx .gt_center {
   text-align: center;
 }
 
-#xbvanwdpyy .gt_right {
+#fcjhkbxhtx .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#xbvanwdpyy .gt_font_normal {
+#fcjhkbxhtx .gt_font_normal {
   font-weight: normal;
 }
 
-#xbvanwdpyy .gt_font_bold {
+#fcjhkbxhtx .gt_font_bold {
   font-weight: bold;
 }
 
-#xbvanwdpyy .gt_font_italic {
+#fcjhkbxhtx .gt_font_italic {
   font-style: italic;
 }
 
-#xbvanwdpyy .gt_super {
+#fcjhkbxhtx .gt_super {
   font-size: 65%;
 }
 
-#xbvanwdpyy .gt_footnote_marks {
+#fcjhkbxhtx .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#xbvanwdpyy .gt_asterisk {
+#fcjhkbxhtx .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#xbvanwdpyy .gt_indent_1 {
+#fcjhkbxhtx .gt_indent_1 {
   text-indent: 5px;
 }
 
-#xbvanwdpyy .gt_indent_2 {
+#fcjhkbxhtx .gt_indent_2 {
   text-indent: 10px;
 }
 
-#xbvanwdpyy .gt_indent_3 {
+#fcjhkbxhtx .gt_indent_3 {
   text-indent: 15px;
 }
 
-#xbvanwdpyy .gt_indent_4 {
+#fcjhkbxhtx .gt_indent_4 {
   text-indent: 20px;
 }
 
-#xbvanwdpyy .gt_indent_5 {
+#fcjhkbxhtx .gt_indent_5 {
   text-indent: 25px;
 }
 
-#xbvanwdpyy .katex-display {
+#fcjhkbxhtx .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#xbvanwdpyy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#fcjhkbxhtx div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2327,23 +2327,23 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">decimals =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="qmwcdmtjwd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#qmwcdmtjwd table {
+<div id="irfuvuofrs" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#irfuvuofrs table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#qmwcdmtjwd thead, #qmwcdmtjwd tbody, #qmwcdmtjwd tfoot, #qmwcdmtjwd tr, #qmwcdmtjwd td, #qmwcdmtjwd th {
+#irfuvuofrs thead, #irfuvuofrs tbody, #irfuvuofrs tfoot, #irfuvuofrs tr, #irfuvuofrs td, #irfuvuofrs th {
   border-style: none;
 }
 
-#qmwcdmtjwd p {
+#irfuvuofrs p {
   margin: 0;
   padding: 0;
 }
 
-#qmwcdmtjwd .gt_table {
+#irfuvuofrs .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2369,12 +2369,12 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-left-color: #D3D3D3;
 }
 
-#qmwcdmtjwd .gt_caption {
+#irfuvuofrs .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#qmwcdmtjwd .gt_title {
+#irfuvuofrs .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2386,7 +2386,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-bottom-width: 0;
 }
 
-#qmwcdmtjwd .gt_subtitle {
+#irfuvuofrs .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2398,7 +2398,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-top-width: 0;
 }
 
-#qmwcdmtjwd .gt_heading {
+#irfuvuofrs .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2410,13 +2410,13 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-right-color: #D3D3D3;
 }
 
-#qmwcdmtjwd .gt_bottom_border {
+#irfuvuofrs .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#qmwcdmtjwd .gt_col_headings {
+#irfuvuofrs .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2431,7 +2431,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-right-color: #D3D3D3;
 }
 
-#qmwcdmtjwd .gt_col_heading {
+#irfuvuofrs .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2451,7 +2451,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   overflow-x: hidden;
 }
 
-#qmwcdmtjwd .gt_column_spanner_outer {
+#irfuvuofrs .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2463,15 +2463,15 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 4px;
 }
 
-#qmwcdmtjwd .gt_column_spanner_outer:first-child {
+#irfuvuofrs .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#qmwcdmtjwd .gt_column_spanner_outer:last-child {
+#irfuvuofrs .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#qmwcdmtjwd .gt_column_spanner {
+#irfuvuofrs .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2483,11 +2483,11 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   width: 100%;
 }
 
-#qmwcdmtjwd .gt_spanner_row {
+#irfuvuofrs .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#qmwcdmtjwd .gt_group_heading {
+#irfuvuofrs .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2513,7 +2513,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   text-align: left;
 }
 
-#qmwcdmtjwd .gt_empty_group_heading {
+#irfuvuofrs .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2528,15 +2528,15 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   vertical-align: middle;
 }
 
-#qmwcdmtjwd .gt_from_md > :first-child {
+#irfuvuofrs .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#qmwcdmtjwd .gt_from_md > :last-child {
+#irfuvuofrs .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#qmwcdmtjwd .gt_row {
+#irfuvuofrs .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2555,7 +2555,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   overflow-x: hidden;
 }
 
-#qmwcdmtjwd .gt_stub {
+#irfuvuofrs .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2568,7 +2568,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#qmwcdmtjwd .gt_stub_row_group {
+#irfuvuofrs .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2582,15 +2582,15 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   vertical-align: top;
 }
 
-#qmwcdmtjwd .gt_row_group_first td {
+#irfuvuofrs .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#qmwcdmtjwd .gt_row_group_first th {
+#irfuvuofrs .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#qmwcdmtjwd .gt_summary_row {
+#irfuvuofrs .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2600,16 +2600,16 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#qmwcdmtjwd .gt_first_summary_row {
+#irfuvuofrs .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#qmwcdmtjwd .gt_first_summary_row.thick {
+#irfuvuofrs .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#qmwcdmtjwd .gt_last_summary_row {
+#irfuvuofrs .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2619,7 +2619,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-bottom-color: #D3D3D3;
 }
 
-#qmwcdmtjwd .gt_grand_summary_row {
+#irfuvuofrs .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2629,7 +2629,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#qmwcdmtjwd .gt_first_grand_summary_row {
+#irfuvuofrs .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2639,7 +2639,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-top-color: #D3D3D3;
 }
 
-#qmwcdmtjwd .gt_last_grand_summary_row_top {
+#irfuvuofrs .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2649,11 +2649,11 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-bottom-color: #D3D3D3;
 }
 
-#qmwcdmtjwd .gt_striped {
+#irfuvuofrs .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#qmwcdmtjwd .gt_table_body {
+#irfuvuofrs .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2662,7 +2662,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-bottom-color: #D3D3D3;
 }
 
-#qmwcdmtjwd .gt_footnotes {
+#irfuvuofrs .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2676,7 +2676,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-right-color: #D3D3D3;
 }
 
-#qmwcdmtjwd .gt_footnote {
+#irfuvuofrs .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2685,7 +2685,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#qmwcdmtjwd .gt_sourcenotes {
+#irfuvuofrs .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2699,7 +2699,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-right-color: #D3D3D3;
 }
 
-#qmwcdmtjwd .gt_sourcenote {
+#irfuvuofrs .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2707,72 +2707,72 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#qmwcdmtjwd .gt_left {
+#irfuvuofrs .gt_left {
   text-align: left;
 }
 
-#qmwcdmtjwd .gt_center {
+#irfuvuofrs .gt_center {
   text-align: center;
 }
 
-#qmwcdmtjwd .gt_right {
+#irfuvuofrs .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#qmwcdmtjwd .gt_font_normal {
+#irfuvuofrs .gt_font_normal {
   font-weight: normal;
 }
 
-#qmwcdmtjwd .gt_font_bold {
+#irfuvuofrs .gt_font_bold {
   font-weight: bold;
 }
 
-#qmwcdmtjwd .gt_font_italic {
+#irfuvuofrs .gt_font_italic {
   font-style: italic;
 }
 
-#qmwcdmtjwd .gt_super {
+#irfuvuofrs .gt_super {
   font-size: 65%;
 }
 
-#qmwcdmtjwd .gt_footnote_marks {
+#irfuvuofrs .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#qmwcdmtjwd .gt_asterisk {
+#irfuvuofrs .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#qmwcdmtjwd .gt_indent_1 {
+#irfuvuofrs .gt_indent_1 {
   text-indent: 5px;
 }
 
-#qmwcdmtjwd .gt_indent_2 {
+#irfuvuofrs .gt_indent_2 {
   text-indent: 10px;
 }
 
-#qmwcdmtjwd .gt_indent_3 {
+#irfuvuofrs .gt_indent_3 {
   text-indent: 15px;
 }
 
-#qmwcdmtjwd .gt_indent_4 {
+#irfuvuofrs .gt_indent_4 {
   text-indent: 20px;
 }
 
-#qmwcdmtjwd .gt_indent_5 {
+#irfuvuofrs .gt_indent_5 {
   text-indent: 25px;
 }
 
-#qmwcdmtjwd .katex-display {
+#irfuvuofrs .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#qmwcdmtjwd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#irfuvuofrs div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2831,23 +2831,23 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
 <span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">decimals =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="hxnnnjehks" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#hxnnnjehks table {
+<div id="hnfaymhgly" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#hnfaymhgly table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#hxnnnjehks thead, #hxnnnjehks tbody, #hxnnnjehks tfoot, #hxnnnjehks tr, #hxnnnjehks td, #hxnnnjehks th {
+#hnfaymhgly thead, #hnfaymhgly tbody, #hnfaymhgly tfoot, #hnfaymhgly tr, #hnfaymhgly td, #hnfaymhgly th {
   border-style: none;
 }
 
-#hxnnnjehks p {
+#hnfaymhgly p {
   margin: 0;
   padding: 0;
 }
 
-#hxnnnjehks .gt_table {
+#hnfaymhgly .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2873,12 +2873,12 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-left-color: #D3D3D3;
 }
 
-#hxnnnjehks .gt_caption {
+#hnfaymhgly .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#hxnnnjehks .gt_title {
+#hnfaymhgly .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2890,7 +2890,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-bottom-width: 0;
 }
 
-#hxnnnjehks .gt_subtitle {
+#hnfaymhgly .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2902,7 +2902,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-top-width: 0;
 }
 
-#hxnnnjehks .gt_heading {
+#hnfaymhgly .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2914,13 +2914,13 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-right-color: #D3D3D3;
 }
 
-#hxnnnjehks .gt_bottom_border {
+#hnfaymhgly .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#hxnnnjehks .gt_col_headings {
+#hnfaymhgly .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2935,7 +2935,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-right-color: #D3D3D3;
 }
 
-#hxnnnjehks .gt_col_heading {
+#hnfaymhgly .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2955,7 +2955,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   overflow-x: hidden;
 }
 
-#hxnnnjehks .gt_column_spanner_outer {
+#hnfaymhgly .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2967,15 +2967,15 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 4px;
 }
 
-#hxnnnjehks .gt_column_spanner_outer:first-child {
+#hnfaymhgly .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#hxnnnjehks .gt_column_spanner_outer:last-child {
+#hnfaymhgly .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#hxnnnjehks .gt_column_spanner {
+#hnfaymhgly .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2987,11 +2987,11 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   width: 100%;
 }
 
-#hxnnnjehks .gt_spanner_row {
+#hnfaymhgly .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#hxnnnjehks .gt_group_heading {
+#hnfaymhgly .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3017,7 +3017,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   text-align: left;
 }
 
-#hxnnnjehks .gt_empty_group_heading {
+#hnfaymhgly .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -3032,15 +3032,15 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   vertical-align: middle;
 }
 
-#hxnnnjehks .gt_from_md > :first-child {
+#hnfaymhgly .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#hxnnnjehks .gt_from_md > :last-child {
+#hnfaymhgly .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#hxnnnjehks .gt_row {
+#hnfaymhgly .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3059,7 +3059,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   overflow-x: hidden;
 }
 
-#hxnnnjehks .gt_stub {
+#hnfaymhgly .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3072,7 +3072,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#hxnnnjehks .gt_stub_row_group {
+#hnfaymhgly .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3086,15 +3086,15 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   vertical-align: top;
 }
 
-#hxnnnjehks .gt_row_group_first td {
+#hnfaymhgly .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#hxnnnjehks .gt_row_group_first th {
+#hnfaymhgly .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#hxnnnjehks .gt_summary_row {
+#hnfaymhgly .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3104,16 +3104,16 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#hxnnnjehks .gt_first_summary_row {
+#hnfaymhgly .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#hxnnnjehks .gt_first_summary_row.thick {
+#hnfaymhgly .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#hxnnnjehks .gt_last_summary_row {
+#hnfaymhgly .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3123,7 +3123,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-bottom-color: #D3D3D3;
 }
 
-#hxnnnjehks .gt_grand_summary_row {
+#hnfaymhgly .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3133,7 +3133,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#hxnnnjehks .gt_first_grand_summary_row {
+#hnfaymhgly .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3143,7 +3143,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-top-color: #D3D3D3;
 }
 
-#hxnnnjehks .gt_last_grand_summary_row_top {
+#hnfaymhgly .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3153,11 +3153,11 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-bottom-color: #D3D3D3;
 }
 
-#hxnnnjehks .gt_striped {
+#hnfaymhgly .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#hxnnnjehks .gt_table_body {
+#hnfaymhgly .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3166,7 +3166,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-bottom-color: #D3D3D3;
 }
 
-#hxnnnjehks .gt_footnotes {
+#hnfaymhgly .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3180,7 +3180,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-right-color: #D3D3D3;
 }
 
-#hxnnnjehks .gt_footnote {
+#hnfaymhgly .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -3189,7 +3189,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#hxnnnjehks .gt_sourcenotes {
+#hnfaymhgly .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3203,7 +3203,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-right-color: #D3D3D3;
 }
 
-#hxnnnjehks .gt_sourcenote {
+#hnfaymhgly .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -3211,72 +3211,72 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#hxnnnjehks .gt_left {
+#hnfaymhgly .gt_left {
   text-align: left;
 }
 
-#hxnnnjehks .gt_center {
+#hnfaymhgly .gt_center {
   text-align: center;
 }
 
-#hxnnnjehks .gt_right {
+#hnfaymhgly .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#hxnnnjehks .gt_font_normal {
+#hnfaymhgly .gt_font_normal {
   font-weight: normal;
 }
 
-#hxnnnjehks .gt_font_bold {
+#hnfaymhgly .gt_font_bold {
   font-weight: bold;
 }
 
-#hxnnnjehks .gt_font_italic {
+#hnfaymhgly .gt_font_italic {
   font-style: italic;
 }
 
-#hxnnnjehks .gt_super {
+#hnfaymhgly .gt_super {
   font-size: 65%;
 }
 
-#hxnnnjehks .gt_footnote_marks {
+#hnfaymhgly .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#hxnnnjehks .gt_asterisk {
+#hnfaymhgly .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#hxnnnjehks .gt_indent_1 {
+#hnfaymhgly .gt_indent_1 {
   text-indent: 5px;
 }
 
-#hxnnnjehks .gt_indent_2 {
+#hnfaymhgly .gt_indent_2 {
   text-indent: 10px;
 }
 
-#hxnnnjehks .gt_indent_3 {
+#hnfaymhgly .gt_indent_3 {
   text-indent: 15px;
 }
 
-#hxnnnjehks .gt_indent_4 {
+#hnfaymhgly .gt_indent_4 {
   text-indent: 20px;
 }
 
-#hxnnnjehks .gt_indent_5 {
+#hnfaymhgly .gt_indent_5 {
   text-indent: 25px;
 }
 
-#hxnnnjehks .katex-display {
+#hnfaymhgly .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#hxnnnjehks div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#hnfaymhgly div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3422,23 +3422,23 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">decimals =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="qongwwakxo" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#qongwwakxo table {
+<div id="omwsexjgec" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#omwsexjgec table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#qongwwakxo thead, #qongwwakxo tbody, #qongwwakxo tfoot, #qongwwakxo tr, #qongwwakxo td, #qongwwakxo th {
+#omwsexjgec thead, #omwsexjgec tbody, #omwsexjgec tfoot, #omwsexjgec tr, #omwsexjgec td, #omwsexjgec th {
   border-style: none;
 }
 
-#qongwwakxo p {
+#omwsexjgec p {
   margin: 0;
   padding: 0;
 }
 
-#qongwwakxo .gt_table {
+#omwsexjgec .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -3464,12 +3464,12 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-left-color: #D3D3D3;
 }
 
-#qongwwakxo .gt_caption {
+#omwsexjgec .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#qongwwakxo .gt_title {
+#omwsexjgec .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -3481,7 +3481,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-bottom-width: 0;
 }
 
-#qongwwakxo .gt_subtitle {
+#omwsexjgec .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -3493,7 +3493,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-top-width: 0;
 }
 
-#qongwwakxo .gt_heading {
+#omwsexjgec .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -3505,13 +3505,13 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-right-color: #D3D3D3;
 }
 
-#qongwwakxo .gt_bottom_border {
+#omwsexjgec .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#qongwwakxo .gt_col_headings {
+#omwsexjgec .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3526,7 +3526,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-right-color: #D3D3D3;
 }
 
-#qongwwakxo .gt_col_heading {
+#omwsexjgec .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3546,7 +3546,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   overflow-x: hidden;
 }
 
-#qongwwakxo .gt_column_spanner_outer {
+#omwsexjgec .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3558,15 +3558,15 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 4px;
 }
 
-#qongwwakxo .gt_column_spanner_outer:first-child {
+#omwsexjgec .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#qongwwakxo .gt_column_spanner_outer:last-child {
+#omwsexjgec .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#qongwwakxo .gt_column_spanner {
+#omwsexjgec .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -3578,11 +3578,11 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   width: 100%;
 }
 
-#qongwwakxo .gt_spanner_row {
+#omwsexjgec .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#qongwwakxo .gt_group_heading {
+#omwsexjgec .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3608,7 +3608,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   text-align: left;
 }
 
-#qongwwakxo .gt_empty_group_heading {
+#omwsexjgec .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -3623,15 +3623,15 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   vertical-align: middle;
 }
 
-#qongwwakxo .gt_from_md > :first-child {
+#omwsexjgec .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#qongwwakxo .gt_from_md > :last-child {
+#omwsexjgec .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#qongwwakxo .gt_row {
+#omwsexjgec .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3650,7 +3650,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   overflow-x: hidden;
 }
 
-#qongwwakxo .gt_stub {
+#omwsexjgec .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3663,7 +3663,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#qongwwakxo .gt_stub_row_group {
+#omwsexjgec .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3677,15 +3677,15 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   vertical-align: top;
 }
 
-#qongwwakxo .gt_row_group_first td {
+#omwsexjgec .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#qongwwakxo .gt_row_group_first th {
+#omwsexjgec .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#qongwwakxo .gt_summary_row {
+#omwsexjgec .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3695,16 +3695,16 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#qongwwakxo .gt_first_summary_row {
+#omwsexjgec .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#qongwwakxo .gt_first_summary_row.thick {
+#omwsexjgec .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#qongwwakxo .gt_last_summary_row {
+#omwsexjgec .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3714,7 +3714,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-bottom-color: #D3D3D3;
 }
 
-#qongwwakxo .gt_grand_summary_row {
+#omwsexjgec .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3724,7 +3724,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#qongwwakxo .gt_first_grand_summary_row {
+#omwsexjgec .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3734,7 +3734,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-top-color: #D3D3D3;
 }
 
-#qongwwakxo .gt_last_grand_summary_row_top {
+#omwsexjgec .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3744,11 +3744,11 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-bottom-color: #D3D3D3;
 }
 
-#qongwwakxo .gt_striped {
+#omwsexjgec .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#qongwwakxo .gt_table_body {
+#omwsexjgec .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3757,7 +3757,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-bottom-color: #D3D3D3;
 }
 
-#qongwwakxo .gt_footnotes {
+#omwsexjgec .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3771,7 +3771,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-right-color: #D3D3D3;
 }
 
-#qongwwakxo .gt_footnote {
+#omwsexjgec .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -3780,7 +3780,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#qongwwakxo .gt_sourcenotes {
+#omwsexjgec .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3794,7 +3794,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-right-color: #D3D3D3;
 }
 
-#qongwwakxo .gt_sourcenote {
+#omwsexjgec .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -3802,72 +3802,72 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#qongwwakxo .gt_left {
+#omwsexjgec .gt_left {
   text-align: left;
 }
 
-#qongwwakxo .gt_center {
+#omwsexjgec .gt_center {
   text-align: center;
 }
 
-#qongwwakxo .gt_right {
+#omwsexjgec .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#qongwwakxo .gt_font_normal {
+#omwsexjgec .gt_font_normal {
   font-weight: normal;
 }
 
-#qongwwakxo .gt_font_bold {
+#omwsexjgec .gt_font_bold {
   font-weight: bold;
 }
 
-#qongwwakxo .gt_font_italic {
+#omwsexjgec .gt_font_italic {
   font-style: italic;
 }
 
-#qongwwakxo .gt_super {
+#omwsexjgec .gt_super {
   font-size: 65%;
 }
 
-#qongwwakxo .gt_footnote_marks {
+#omwsexjgec .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#qongwwakxo .gt_asterisk {
+#omwsexjgec .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#qongwwakxo .gt_indent_1 {
+#omwsexjgec .gt_indent_1 {
   text-indent: 5px;
 }
 
-#qongwwakxo .gt_indent_2 {
+#omwsexjgec .gt_indent_2 {
   text-indent: 10px;
 }
 
-#qongwwakxo .gt_indent_3 {
+#omwsexjgec .gt_indent_3 {
   text-indent: 15px;
 }
 
-#qongwwakxo .gt_indent_4 {
+#omwsexjgec .gt_indent_4 {
   text-indent: 20px;
 }
 
-#qongwwakxo .gt_indent_5 {
+#omwsexjgec .gt_indent_5 {
   text-indent: 25px;
 }
 
-#qongwwakxo .katex-display {
+#omwsexjgec .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#qongwwakxo div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#omwsexjgec div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3924,23 +3924,23 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
 <span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">decimals =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="oafmewxwwp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#oafmewxwwp table {
+<div id="qyoexehqft" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#qyoexehqft table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#oafmewxwwp thead, #oafmewxwwp tbody, #oafmewxwwp tfoot, #oafmewxwwp tr, #oafmewxwwp td, #oafmewxwwp th {
+#qyoexehqft thead, #qyoexehqft tbody, #qyoexehqft tfoot, #qyoexehqft tr, #qyoexehqft td, #qyoexehqft th {
   border-style: none;
 }
 
-#oafmewxwwp p {
+#qyoexehqft p {
   margin: 0;
   padding: 0;
 }
 
-#oafmewxwwp .gt_table {
+#qyoexehqft .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -3966,12 +3966,12 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-left-color: #D3D3D3;
 }
 
-#oafmewxwwp .gt_caption {
+#qyoexehqft .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#oafmewxwwp .gt_title {
+#qyoexehqft .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -3983,7 +3983,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-bottom-width: 0;
 }
 
-#oafmewxwwp .gt_subtitle {
+#qyoexehqft .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -3995,7 +3995,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-top-width: 0;
 }
 
-#oafmewxwwp .gt_heading {
+#qyoexehqft .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -4007,13 +4007,13 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-right-color: #D3D3D3;
 }
 
-#oafmewxwwp .gt_bottom_border {
+#qyoexehqft .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#oafmewxwwp .gt_col_headings {
+#qyoexehqft .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -4028,7 +4028,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-right-color: #D3D3D3;
 }
 
-#oafmewxwwp .gt_col_heading {
+#qyoexehqft .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4048,7 +4048,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   overflow-x: hidden;
 }
 
-#oafmewxwwp .gt_column_spanner_outer {
+#qyoexehqft .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4060,15 +4060,15 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 4px;
 }
 
-#oafmewxwwp .gt_column_spanner_outer:first-child {
+#qyoexehqft .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#oafmewxwwp .gt_column_spanner_outer:last-child {
+#qyoexehqft .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#oafmewxwwp .gt_column_spanner {
+#qyoexehqft .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -4080,11 +4080,11 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   width: 100%;
 }
 
-#oafmewxwwp .gt_spanner_row {
+#qyoexehqft .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#oafmewxwwp .gt_group_heading {
+#qyoexehqft .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4110,7 +4110,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   text-align: left;
 }
 
-#oafmewxwwp .gt_empty_group_heading {
+#qyoexehqft .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -4125,15 +4125,15 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   vertical-align: middle;
 }
 
-#oafmewxwwp .gt_from_md > :first-child {
+#qyoexehqft .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#oafmewxwwp .gt_from_md > :last-child {
+#qyoexehqft .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#oafmewxwwp .gt_row {
+#qyoexehqft .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4152,7 +4152,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   overflow-x: hidden;
 }
 
-#oafmewxwwp .gt_stub {
+#qyoexehqft .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4165,7 +4165,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#oafmewxwwp .gt_stub_row_group {
+#qyoexehqft .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4179,15 +4179,15 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   vertical-align: top;
 }
 
-#oafmewxwwp .gt_row_group_first td {
+#qyoexehqft .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#oafmewxwwp .gt_row_group_first th {
+#qyoexehqft .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#oafmewxwwp .gt_summary_row {
+#qyoexehqft .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -4197,16 +4197,16 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#oafmewxwwp .gt_first_summary_row {
+#qyoexehqft .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#oafmewxwwp .gt_first_summary_row.thick {
+#qyoexehqft .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#oafmewxwwp .gt_last_summary_row {
+#qyoexehqft .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4216,7 +4216,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-bottom-color: #D3D3D3;
 }
 
-#oafmewxwwp .gt_grand_summary_row {
+#qyoexehqft .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -4226,7 +4226,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#oafmewxwwp .gt_first_grand_summary_row {
+#qyoexehqft .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4236,7 +4236,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-top-color: #D3D3D3;
 }
 
-#oafmewxwwp .gt_last_grand_summary_row_top {
+#qyoexehqft .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4246,11 +4246,11 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-bottom-color: #D3D3D3;
 }
 
-#oafmewxwwp .gt_striped {
+#qyoexehqft .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#oafmewxwwp .gt_table_body {
+#qyoexehqft .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -4259,7 +4259,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-bottom-color: #D3D3D3;
 }
 
-#oafmewxwwp .gt_footnotes {
+#qyoexehqft .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -4273,7 +4273,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-right-color: #D3D3D3;
 }
 
-#oafmewxwwp .gt_footnote {
+#qyoexehqft .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -4282,7 +4282,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#oafmewxwwp .gt_sourcenotes {
+#qyoexehqft .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -4296,7 +4296,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   border-right-color: #D3D3D3;
 }
 
-#oafmewxwwp .gt_sourcenote {
+#qyoexehqft .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -4304,72 +4304,72 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
   padding-right: 5px;
 }
 
-#oafmewxwwp .gt_left {
+#qyoexehqft .gt_left {
   text-align: left;
 }
 
-#oafmewxwwp .gt_center {
+#qyoexehqft .gt_center {
   text-align: center;
 }
 
-#oafmewxwwp .gt_right {
+#qyoexehqft .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#oafmewxwwp .gt_font_normal {
+#qyoexehqft .gt_font_normal {
   font-weight: normal;
 }
 
-#oafmewxwwp .gt_font_bold {
+#qyoexehqft .gt_font_bold {
   font-weight: bold;
 }
 
-#oafmewxwwp .gt_font_italic {
+#qyoexehqft .gt_font_italic {
   font-style: italic;
 }
 
-#oafmewxwwp .gt_super {
+#qyoexehqft .gt_super {
   font-size: 65%;
 }
 
-#oafmewxwwp .gt_footnote_marks {
+#qyoexehqft .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#oafmewxwwp .gt_asterisk {
+#qyoexehqft .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#oafmewxwwp .gt_indent_1 {
+#qyoexehqft .gt_indent_1 {
   text-indent: 5px;
 }
 
-#oafmewxwwp .gt_indent_2 {
+#qyoexehqft .gt_indent_2 {
   text-indent: 10px;
 }
 
-#oafmewxwwp .gt_indent_3 {
+#qyoexehqft .gt_indent_3 {
   text-indent: 15px;
 }
 
-#oafmewxwwp .gt_indent_4 {
+#qyoexehqft .gt_indent_4 {
   text-indent: 20px;
 }
 
-#oafmewxwwp .gt_indent_5 {
+#qyoexehqft .gt_indent_5 {
   text-indent: 25px;
 }
 
-#oafmewxwwp .katex-display {
+#qyoexehqft .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#oafmewxwwp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#qyoexehqft div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -4477,7 +4477,7 @@ r_i = \frac{\widehat\epsilon_i}{\sqrt{\widehat\sigma^2(1-h_{ii})}}
 </ol>
 <div class="lob">
 <ol start="2" type="1">
-<li>Handle influential points and assumption violations by checking data errors, reassessing the model, and making data transformations (Lesson 7b).</li>
+<li>Handle influential points and assumption violations by checking data errors, reassessing the model, and making data transformations (Lesson 7).</li>
 </ol>
 </div>
 <section id="how-do-we-deal-with-influential-points" class="level2">

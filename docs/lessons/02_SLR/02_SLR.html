@@ -9,7 +9,7 @@
 <meta name="author" content="Nicky Wakim">
 <meta name="dcterms.date" content="2027-01-06">
 
-<title>Lesson 3: Introduction to Simple Linear Regression (SLR)</title>
+<title>Lesson 2: Introduction to Simple Linear Regression (SLR)</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -270,14 +270,14 @@ window.Quarto = {
   <li><a href="#next-time" id="toc-next-time" class="nav-link" data-scroll-target="#next-time">Next time</a></li>
   </ul></li>
   </ul>
-<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="03_SLR.html"><i class="bi bi-file-slides"></i>RevealJS</a></li></ul></div></nav>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="02_SLR.html"><i class="bi bi-file-slides"></i>RevealJS</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Lesson 3: Introduction to Simple Linear Regression (SLR)</h1>
+<h1 class="title">Lesson 2: Introduction to Simple Linear Regression (SLR)</h1>
 </div>
 
 
@@ -399,6 +399,9 @@ window.Quarto = {
 <div class="column" style="width:55%;">
 <div class="cell">
 <div class="cell-output cell-output-stderr">
+<pre><code>Warning: Missing `trust` will be set to FALSE by default for RData in 2.0.0.</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
 <pre><code>Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
 ℹ Please use `linewidth` instead.</code></pre>
 </div>
@@ -438,17 +441,17 @@ window.Quarto = {
 <h2 class="smaller anchored" data-anchor-id="reference-how-did-i-code-that">Reference: How did I code that?</h2>
 <p><img src="../img_slides/pause.png" class="absolute" data-top="83%" data-right="0%" width="120" height="120"></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>gapm <span class="sc">%&gt;%</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> cell_phones_100,</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">y =</span> life_exp)) <span class="sc">+</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">4</span>) <span class="sc">+</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">colour=</span><span class="st">"#F14124"</span>) <span class="sc">+</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Cell phones per 100 people"</span>,</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Life expectancy (years)"</span>,</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Relationship between life expectancy and cell phones"</span>) <span class="sc">+</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">27</span>), </span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">25</span>), </span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">25</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>gapm <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> cell_phones_100,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">y =</span> life_exp)) <span class="sc">+</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">4</span>) <span class="sc">+</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">colour=</span><span class="st">"#F14124"</span>) <span class="sc">+</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Cell phones per 100 people"</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Life expectancy (years)"</span>,</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Relationship between life expectancy and cell phones"</span>) <span class="sc">+</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">27</span>), </span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">25</span>), </span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">25</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
 </div>
@@ -488,7 +491,11 @@ window.Quarto = {
 <li>Load data</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"gapminder2022.RData"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>gapm <span class="ot">&lt;-</span> <span class="fu">import</span>(<span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"gapminder2022.RData"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clean_names</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: Missing `trust` will be set to FALSE by default for RData in 2.0.0.</code></pre>
+</div>
 </div>
 </section>
 <section id="get-to-know-the-data-23" class="level2">
@@ -497,7 +504,7 @@ window.Quarto = {
 <li>Glimpse of the data</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(gapm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(gapm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Rows: 105
 Columns: 11
@@ -523,10 +530,10 @@ $ basic_sani_80_above &lt;chr&gt; "Low access", "High access", "High access", "H
 <li>Get a sense of the summary statistics</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>gapm <span class="sc">%&gt;%</span> </span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(cell_phones_100,</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>         life_exp) <span class="sc">%&gt;%</span> </span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summary</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>gapm <span class="sc">|&gt;</span> </span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(cell_phones_100,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>         life_exp) <span class="sc">|&gt;</span> </span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summary</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> cell_phones_100     life_exp    
  Min.   : 32.06   Min.   :50.69  
@@ -544,27 +551,27 @@ $ basic_sani_80_above &lt;chr&gt; "Low access", "High access", "High access", "H
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>cell_phone_hist <span class="ot">=</span> gapm <span class="sc">%&gt;%</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> cell_phones_100)) <span class="sc">+</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>() <span class="sc">+</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Cell phones per 100 people"</span>,</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Number of territories"</span>,</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Distribution of cell phones per 100 people"</span>) <span class="sc">+</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>), </span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">18</span>), </span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>))</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>life_exp_hist <span class="ot">=</span> gapm <span class="sc">%&gt;%</span></span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> life_exp)) <span class="sc">+</span></span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>() <span class="sc">+</span></span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Life expectancy (years)"</span>,</span>
-<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Number of territories"</span>,</span>
-<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Distribution of life expectancy"</span>) <span class="sc">+</span></span>
-<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>), </span>
-<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">18</span>), </span>
-<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>))</span>
-<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a><span class="fu">grid.arrange</span>(cell_phone_hist, life_exp_hist, <span class="at">nrow=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>cell_phone_hist <span class="ot">&lt;-</span> gapm <span class="sc">|&gt;</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> cell_phones_100)) <span class="sc">+</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>() <span class="sc">+</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Cell phones per 100 people"</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Number of territories"</span>,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Distribution of cell phones per 100 people"</span>) <span class="sc">+</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>), </span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">18</span>), </span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>))</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>life_exp_hist <span class="ot">&lt;-</span> gapm <span class="sc">|&gt;</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> life_exp)) <span class="sc">+</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>() <span class="sc">+</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Life expectancy (years)"</span>,</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Number of territories"</span>,</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Distribution of life expectancy"</span>) <span class="sc">+</span></span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>), </span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">18</span>), </span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>))</span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a><span class="fu">grid.arrange</span>(cell_phone_hist, life_exp_hist, <span class="at">nrow=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stderr">
 <pre><code>`stat_bin()` using `bins = 30`. Pick better value `binwidth`.
@@ -1499,25 +1506,25 @@ SSE = \displaystyle\sum^n_{i=1} (Y_i - \widehat{\beta}_0-\widehat{\beta}_1X_i)^2
 <li>Let’s discuss the syntax of this function</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>model1 <span class="ot">&lt;-</span> gapm <span class="sc">%&gt;%</span> <span class="fu">lm</span>(<span class="at">formula =</span> life_exp <span class="sc">~</span> cell_phones_100)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>model1 <span class="ot">&lt;-</span> gapm <span class="sc">|&gt;</span> <span class="fu">lm</span>(<span class="at">formula =</span> life_exp <span class="sc">~</span> cell_phones_100)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>&nbsp;</p>
 <p>&nbsp;</p>
 <p>In the general form:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">lm</span>( Y <span class="sc">~</span> X, <span class="at">data =</span> dataset_name)</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>dataset_name <span class="sc">%&gt;%</span> <span class="fu">lm</span>( <span class="at">formula =</span> Y <span class="sc">~</span> X )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>dataset_name <span class="sc">|&gt;</span> <span class="fu">lm</span>(<span class="at">formula =</span> Y <span class="sc">~</span> X)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>dataset_name <span class="sc">|&gt;</span> <span class="fu">lm</span>( <span class="at">formula =</span> Y <span class="sc">~</span> X )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="regression-in-r-lm-summary" class="level2">
 <h2 class="anchored" data-anchor-id="regression-in-r-lm-summary">Regression in R: <code>lm()</code> + <code>summary()</code></h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>model1 <span class="ot">&lt;-</span> gapm <span class="sc">%&gt;%</span> <span class="fu">lm</span>(<span class="at">formula =</span> life_exp <span class="sc">~</span> cell_phones_100)</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>model1 <span class="ot">&lt;-</span> gapm <span class="sc">|&gt;</span> <span class="fu">lm</span>(<span class="at">formula =</span> life_exp <span class="sc">~</span> cell_phones_100)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
-lm(formula = life_exp ~ cell_phones_100, data = .)
+lm(formula = life_exp ~ cell_phones_100, data = gapm)
 
 Residuals:
     Min      1Q  Median      3Q     Max 
@@ -1540,27 +1547,27 @@ F-statistic: 30.76 on 1 and 103 DF,  p-value: 2.271e-07</code></pre>
 <h2 class="anchored" data-anchor-id="regression-in-r-lm-tidy">Regression in R: <code>lm()</code> + <code>tidy()</code></h2>
 <p>&nbsp;</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(model1) <span class="sc">%&gt;%</span> </span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">%&gt;%</span> </span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">45</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(model1) <span class="sc">|&gt;</span> </span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">45</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="shmtmshnto" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#shmtmshnto table {
+<div id="jrbcwjvvbd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#jrbcwjvvbd table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#shmtmshnto thead, #shmtmshnto tbody, #shmtmshnto tfoot, #shmtmshnto tr, #shmtmshnto td, #shmtmshnto th {
+#jrbcwjvvbd thead, #jrbcwjvvbd tbody, #jrbcwjvvbd tfoot, #jrbcwjvvbd tr, #jrbcwjvvbd td, #jrbcwjvvbd th {
   border-style: none;
 }
 
-#shmtmshnto p {
+#jrbcwjvvbd p {
   margin: 0;
   padding: 0;
 }
 
-#shmtmshnto .gt_table {
+#jrbcwjvvbd .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1586,12 +1593,12 @@ F-statistic: 30.76 on 1 and 103 DF,  p-value: 2.271e-07</code></pre>
   border-left-color: #D3D3D3;
 }
 
-#shmtmshnto .gt_caption {
+#jrbcwjvvbd .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#shmtmshnto .gt_title {
+#jrbcwjvvbd .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1603,7 +1610,7 @@ F-statistic: 30.76 on 1 and 103 DF,  p-value: 2.271e-07</code></pre>
   border-bottom-width: 0;
 }
 
-#shmtmshnto .gt_subtitle {
+#jrbcwjvvbd .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1615,7 +1622,7 @@ F-statistic: 30.76 on 1 and 103 DF,  p-value: 2.271e-07</code></pre>
   border-top-width: 0;
 }
 
-#shmtmshnto .gt_heading {
+#jrbcwjvvbd .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1627,13 +1634,13 @@ F-statistic: 30.76 on 1 and 103 DF,  p-value: 2.271e-07</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#shmtmshnto .gt_bottom_border {
+#jrbcwjvvbd .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#shmtmshnto .gt_col_headings {
+#jrbcwjvvbd .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1648,7 +1655,7 @@ F-statistic: 30.76 on 1 and 103 DF,  p-value: 2.271e-07</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#shmtmshnto .gt_col_heading {
+#jrbcwjvvbd .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1668,7 +1675,7 @@ F-statistic: 30.76 on 1 and 103 DF,  p-value: 2.271e-07</code></pre>
   overflow-x: hidden;
 }
 
-#shmtmshnto .gt_column_spanner_outer {
+#jrbcwjvvbd .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1680,15 +1687,15 @@ F-statistic: 30.76 on 1 and 103 DF,  p-value: 2.271e-07</code></pre>
   padding-right: 4px;
 }
 
-#shmtmshnto .gt_column_spanner_outer:first-child {
+#jrbcwjvvbd .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#shmtmshnto .gt_column_spanner_outer:last-child {
+#jrbcwjvvbd .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#shmtmshnto .gt_column_spanner {
+#jrbcwjvvbd .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1700,11 +1707,11 @@ F-statistic: 30.76 on 1 and 103 DF,  p-value: 2.271e-07</code></pre>
   width: 100%;
 }
 
-#shmtmshnto .gt_spanner_row {
+#jrbcwjvvbd .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#shmtmshnto .gt_group_heading {
+#jrbcwjvvbd .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1730,7 +1737,7 @@ F-statistic: 30.76 on 1 and 103 DF,  p-value: 2.271e-07</code></pre>
   text-align: left;
 }
 
-#shmtmshnto .gt_empty_group_heading {
+#jrbcwjvvbd .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1745,15 +1752,15 @@ F-statistic: 30.76 on 1 and 103 DF,  p-value: 2.271e-07</code></pre>
   vertical-align: middle;
 }
 
-#shmtmshnto .gt_from_md > :first-child {
+#jrbcwjvvbd .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#shmtmshnto .gt_from_md > :last-child {
+#jrbcwjvvbd .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#shmtmshnto .gt_row {
+#jrbcwjvvbd .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1772,7 +1779,7 @@ F-statistic: 30.76 on 1 and 103 DF,  p-value: 2.271e-07</code></pre>
   overflow-x: hidden;
 }
 
-#shmtmshnto .gt_stub {
+#jrbcwjvvbd .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1785,7 +1792,7 @@ F-statistic: 30.76 on 1 and 103 DF,  p-value: 2.271e-07</code></pre>
   padding-right: 5px;
 }
 
-#shmtmshnto .gt_stub_row_group {
+#jrbcwjvvbd .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1799,15 +1806,15 @@ F-statistic: 30.76 on 1 and 103 DF,  p-value: 2.271e-07</code></pre>
   vertical-align: top;
 }
 
-#shmtmshnto .gt_row_group_first td {
+#jrbcwjvvbd .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#shmtmshnto .gt_row_group_first th {
+#jrbcwjvvbd .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#shmtmshnto .gt_summary_row {
+#jrbcwjvvbd .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1817,16 +1824,16 @@ F-statistic: 30.76 on 1 and 103 DF,  p-value: 2.271e-07</code></pre>
   padding-right: 5px;
 }
 
-#shmtmshnto .gt_first_summary_row {
+#jrbcwjvvbd .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#shmtmshnto .gt_first_summary_row.thick {
+#jrbcwjvvbd .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#shmtmshnto .gt_last_summary_row {
+#jrbcwjvvbd .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1836,7 +1843,7 @@ F-statistic: 30.76 on 1 and 103 DF,  p-value: 2.271e-07</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#shmtmshnto .gt_grand_summary_row {
+#jrbcwjvvbd .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1846,7 +1853,7 @@ F-statistic: 30.76 on 1 and 103 DF,  p-value: 2.271e-07</code></pre>
   padding-right: 5px;
 }
 
-#shmtmshnto .gt_first_grand_summary_row {
+#jrbcwjvvbd .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1856,7 +1863,7 @@ F-statistic: 30.76 on 1 and 103 DF,  p-value: 2.271e-07</code></pre>
   border-top-color: #D3D3D3;
 }
 
-#shmtmshnto .gt_last_grand_summary_row_top {
+#jrbcwjvvbd .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1866,11 +1873,11 @@ F-statistic: 30.76 on 1 and 103 DF,  p-value: 2.271e-07</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#shmtmshnto .gt_striped {
+#jrbcwjvvbd .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#shmtmshnto .gt_table_body {
+#jrbcwjvvbd .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1879,7 +1886,7 @@ F-statistic: 30.76 on 1 and 103 DF,  p-value: 2.271e-07</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#shmtmshnto .gt_footnotes {
+#jrbcwjvvbd .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1893,7 +1900,7 @@ F-statistic: 30.76 on 1 and 103 DF,  p-value: 2.271e-07</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#shmtmshnto .gt_footnote {
+#jrbcwjvvbd .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1902,7 +1909,7 @@ F-statistic: 30.76 on 1 and 103 DF,  p-value: 2.271e-07</code></pre>
   padding-right: 5px;
 }
 
-#shmtmshnto .gt_sourcenotes {
+#jrbcwjvvbd .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1916,7 +1923,7 @@ F-statistic: 30.76 on 1 and 103 DF,  p-value: 2.271e-07</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#shmtmshnto .gt_sourcenote {
+#jrbcwjvvbd .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1924,72 +1931,72 @@ F-statistic: 30.76 on 1 and 103 DF,  p-value: 2.271e-07</code></pre>
   padding-right: 5px;
 }
 
-#shmtmshnto .gt_left {
+#jrbcwjvvbd .gt_left {
   text-align: left;
 }
 
-#shmtmshnto .gt_center {
+#jrbcwjvvbd .gt_center {
   text-align: center;
 }
 
-#shmtmshnto .gt_right {
+#jrbcwjvvbd .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#shmtmshnto .gt_font_normal {
+#jrbcwjvvbd .gt_font_normal {
   font-weight: normal;
 }
 
-#shmtmshnto .gt_font_bold {
+#jrbcwjvvbd .gt_font_bold {
   font-weight: bold;
 }
 
-#shmtmshnto .gt_font_italic {
+#jrbcwjvvbd .gt_font_italic {
   font-style: italic;
 }
 
-#shmtmshnto .gt_super {
+#jrbcwjvvbd .gt_super {
   font-size: 65%;
 }
 
-#shmtmshnto .gt_footnote_marks {
+#jrbcwjvvbd .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#shmtmshnto .gt_asterisk {
+#jrbcwjvvbd .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#shmtmshnto .gt_indent_1 {
+#jrbcwjvvbd .gt_indent_1 {
   text-indent: 5px;
 }
 
-#shmtmshnto .gt_indent_2 {
+#jrbcwjvvbd .gt_indent_2 {
   text-indent: 10px;
 }
 
-#shmtmshnto .gt_indent_3 {
+#jrbcwjvvbd .gt_indent_3 {
   text-indent: 15px;
 }
 
-#shmtmshnto .gt_indent_4 {
+#jrbcwjvvbd .gt_indent_4 {
   text-indent: 20px;
 }
 
-#shmtmshnto .gt_indent_5 {
+#jrbcwjvvbd .gt_indent_5 {
   text-indent: 25px;
 }
 
-#shmtmshnto .katex-display {
+#jrbcwjvvbd .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#shmtmshnto div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#jrbcwjvvbd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
