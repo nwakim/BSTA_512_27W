@@ -32,7 +32,7 @@ pacman::p_load(
 #### Loading my IAT dataset (as it's Rda file):
 
 ```{r}
-load(file = here("../TA_files/Project/data/IAT_data.rda"))
+load(file = here("../TA_files_BSTA_512/Project/data/IAT_data.rda"))
 ```
 
 #### Selecting the variables that I want to look at:

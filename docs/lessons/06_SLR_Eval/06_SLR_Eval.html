@@ -691,7 +691,7 @@ SSY &amp; = SSR + SSE \\
 <h2 class="anchored" data-anchor-id="analysis-of-variance-anova-table-in-r">Analysis of Variance (ANOVA) table in R</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit regression model:</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>model1 <span class="ot">&lt;-</span> gapm <span class="sc">%&gt;%</span> <span class="fu">lm</span>(<span class="at">formula =</span> life_exp <span class="sc">~</span> cell_phones_100)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>model1 <span class="ot">&lt;-</span> gapm <span class="sc">|&gt;</span> <span class="fu">lm</span>(<span class="at">formula =</span> life_exp <span class="sc">~</span> cell_phones_100)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(model1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -704,27 +704,27 @@ Residuals       103 3663.7   35.57
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(model1) <span class="sc">%&gt;%</span> <span class="fu">tidy</span>() <span class="sc">%&gt;%</span> <span class="fu">gt</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>   <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">40</span>) <span class="sc">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(model1) <span class="sc">|&gt;</span> <span class="fu">tidy</span>() <span class="sc">|&gt;</span> <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>   <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">40</span>) <span class="sc">|&gt;</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>   <span class="fu">fmt_number</span>(<span class="at">decimals =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="gfjcifxmrw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#gfjcifxmrw table {
+<div id="nzlrxzahxq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#nzlrxzahxq table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#gfjcifxmrw thead, #gfjcifxmrw tbody, #gfjcifxmrw tfoot, #gfjcifxmrw tr, #gfjcifxmrw td, #gfjcifxmrw th {
+#nzlrxzahxq thead, #nzlrxzahxq tbody, #nzlrxzahxq tfoot, #nzlrxzahxq tr, #nzlrxzahxq td, #nzlrxzahxq th {
   border-style: none;
 }
 
-#gfjcifxmrw p {
+#nzlrxzahxq p {
   margin: 0;
   padding: 0;
 }
 
-#gfjcifxmrw .gt_table {
+#nzlrxzahxq .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -750,12 +750,12 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
   border-left-color: #D3D3D3;
 }
 
-#gfjcifxmrw .gt_caption {
+#nzlrxzahxq .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#gfjcifxmrw .gt_title {
+#nzlrxzahxq .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -767,7 +767,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
   border-bottom-width: 0;
 }
 
-#gfjcifxmrw .gt_subtitle {
+#nzlrxzahxq .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -779,7 +779,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
   border-top-width: 0;
 }
 
-#gfjcifxmrw .gt_heading {
+#nzlrxzahxq .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -791,13 +791,13 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#gfjcifxmrw .gt_bottom_border {
+#nzlrxzahxq .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#gfjcifxmrw .gt_col_headings {
+#nzlrxzahxq .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -812,7 +812,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#gfjcifxmrw .gt_col_heading {
+#nzlrxzahxq .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -832,7 +832,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
   overflow-x: hidden;
 }
 
-#gfjcifxmrw .gt_column_spanner_outer {
+#nzlrxzahxq .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -844,15 +844,15 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
   padding-right: 4px;
 }
 
-#gfjcifxmrw .gt_column_spanner_outer:first-child {
+#nzlrxzahxq .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#gfjcifxmrw .gt_column_spanner_outer:last-child {
+#nzlrxzahxq .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#gfjcifxmrw .gt_column_spanner {
+#nzlrxzahxq .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -864,11 +864,11 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
   width: 100%;
 }
 
-#gfjcifxmrw .gt_spanner_row {
+#nzlrxzahxq .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#gfjcifxmrw .gt_group_heading {
+#nzlrxzahxq .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -894,7 +894,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
   text-align: left;
 }
 
-#gfjcifxmrw .gt_empty_group_heading {
+#nzlrxzahxq .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -909,15 +909,15 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
   vertical-align: middle;
 }
 
-#gfjcifxmrw .gt_from_md > :first-child {
+#nzlrxzahxq .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#gfjcifxmrw .gt_from_md > :last-child {
+#nzlrxzahxq .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#gfjcifxmrw .gt_row {
+#nzlrxzahxq .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -936,7 +936,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
   overflow-x: hidden;
 }
 
-#gfjcifxmrw .gt_stub {
+#nzlrxzahxq .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -949,7 +949,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
   padding-right: 5px;
 }
 
-#gfjcifxmrw .gt_stub_row_group {
+#nzlrxzahxq .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -963,15 +963,15 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
   vertical-align: top;
 }
 
-#gfjcifxmrw .gt_row_group_first td {
+#nzlrxzahxq .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#gfjcifxmrw .gt_row_group_first th {
+#nzlrxzahxq .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#gfjcifxmrw .gt_summary_row {
+#nzlrxzahxq .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -981,16 +981,16 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
   padding-right: 5px;
 }
 
-#gfjcifxmrw .gt_first_summary_row {
+#nzlrxzahxq .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#gfjcifxmrw .gt_first_summary_row.thick {
+#nzlrxzahxq .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#gfjcifxmrw .gt_last_summary_row {
+#nzlrxzahxq .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1000,7 +1000,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#gfjcifxmrw .gt_grand_summary_row {
+#nzlrxzahxq .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1010,7 +1010,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
   padding-right: 5px;
 }
 
-#gfjcifxmrw .gt_first_grand_summary_row {
+#nzlrxzahxq .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1020,7 +1020,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
   border-top-color: #D3D3D3;
 }
 
-#gfjcifxmrw .gt_last_grand_summary_row_top {
+#nzlrxzahxq .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1030,11 +1030,11 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#gfjcifxmrw .gt_striped {
+#nzlrxzahxq .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#gfjcifxmrw .gt_table_body {
+#nzlrxzahxq .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1043,7 +1043,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#gfjcifxmrw .gt_footnotes {
+#nzlrxzahxq .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1057,7 +1057,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#gfjcifxmrw .gt_footnote {
+#nzlrxzahxq .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1066,7 +1066,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
   padding-right: 5px;
 }
 
-#gfjcifxmrw .gt_sourcenotes {
+#nzlrxzahxq .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1080,7 +1080,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#gfjcifxmrw .gt_sourcenote {
+#nzlrxzahxq .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1088,72 +1088,72 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
   padding-right: 5px;
 }
 
-#gfjcifxmrw .gt_left {
+#nzlrxzahxq .gt_left {
   text-align: left;
 }
 
-#gfjcifxmrw .gt_center {
+#nzlrxzahxq .gt_center {
   text-align: center;
 }
 
-#gfjcifxmrw .gt_right {
+#nzlrxzahxq .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#gfjcifxmrw .gt_font_normal {
+#nzlrxzahxq .gt_font_normal {
   font-weight: normal;
 }
 
-#gfjcifxmrw .gt_font_bold {
+#nzlrxzahxq .gt_font_bold {
   font-weight: bold;
 }
 
-#gfjcifxmrw .gt_font_italic {
+#nzlrxzahxq .gt_font_italic {
   font-style: italic;
 }
 
-#gfjcifxmrw .gt_super {
+#nzlrxzahxq .gt_super {
   font-size: 65%;
 }
 
-#gfjcifxmrw .gt_footnote_marks {
+#nzlrxzahxq .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#gfjcifxmrw .gt_asterisk {
+#nzlrxzahxq .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#gfjcifxmrw .gt_indent_1 {
+#nzlrxzahxq .gt_indent_1 {
   text-indent: 5px;
 }
 
-#gfjcifxmrw .gt_indent_2 {
+#nzlrxzahxq .gt_indent_2 {
   text-indent: 10px;
 }
 
-#gfjcifxmrw .gt_indent_3 {
+#nzlrxzahxq .gt_indent_3 {
   text-indent: 15px;
 }
 
-#gfjcifxmrw .gt_indent_4 {
+#nzlrxzahxq .gt_indent_4 {
   text-indent: 20px;
 }
 
-#gfjcifxmrw .gt_indent_5 {
+#nzlrxzahxq .gt_indent_5 {
   text-indent: 25px;
 }
 
-#gfjcifxmrw .katex-display {
+#nzlrxzahxq .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#gfjcifxmrw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#nzlrxzahxq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1408,26 +1408,26 @@ H_0 &amp;: \beta_1 = 0\\
 <li>Calculate the <span style="color:#4FADF3"><strong>test statistic</strong></span></li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>anova_tab <span class="ot">=</span> <span class="fu">anova</span>(model1) <span class="sc">%&gt;%</span> <span class="fu">tidy</span>()</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>anova_tab <span class="sc">%&gt;%</span> <span class="fu">gt</span>() <span class="sc">%&gt;%</span> <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">40</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>anova_tab <span class="ot">&lt;-</span> <span class="fu">anova</span>(model1) <span class="sc">|&gt;</span> <span class="fu">tidy</span>()</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>anova_tab <span class="sc">|&gt;</span> <span class="fu">gt</span>() <span class="sc">|&gt;</span> <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">40</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="dcvprkzfhd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#dcvprkzfhd table {
+<div id="deaiqtozts" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#deaiqtozts table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#dcvprkzfhd thead, #dcvprkzfhd tbody, #dcvprkzfhd tfoot, #dcvprkzfhd tr, #dcvprkzfhd td, #dcvprkzfhd th {
+#deaiqtozts thead, #deaiqtozts tbody, #deaiqtozts tfoot, #deaiqtozts tr, #deaiqtozts td, #deaiqtozts th {
   border-style: none;
 }
 
-#dcvprkzfhd p {
+#deaiqtozts p {
   margin: 0;
   padding: 0;
 }
 
-#dcvprkzfhd .gt_table {
+#deaiqtozts .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1453,12 +1453,12 @@ H_0 &amp;: \beta_1 = 0\\
   border-left-color: #D3D3D3;
 }
 
-#dcvprkzfhd .gt_caption {
+#deaiqtozts .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#dcvprkzfhd .gt_title {
+#deaiqtozts .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1470,7 +1470,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-bottom-width: 0;
 }
 
-#dcvprkzfhd .gt_subtitle {
+#deaiqtozts .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1482,7 +1482,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-top-width: 0;
 }
 
-#dcvprkzfhd .gt_heading {
+#deaiqtozts .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1494,13 +1494,13 @@ H_0 &amp;: \beta_1 = 0\\
   border-right-color: #D3D3D3;
 }
 
-#dcvprkzfhd .gt_bottom_border {
+#deaiqtozts .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#dcvprkzfhd .gt_col_headings {
+#deaiqtozts .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1515,7 +1515,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-right-color: #D3D3D3;
 }
 
-#dcvprkzfhd .gt_col_heading {
+#deaiqtozts .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1535,7 +1535,7 @@ H_0 &amp;: \beta_1 = 0\\
   overflow-x: hidden;
 }
 
-#dcvprkzfhd .gt_column_spanner_outer {
+#deaiqtozts .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1547,15 +1547,15 @@ H_0 &amp;: \beta_1 = 0\\
   padding-right: 4px;
 }
 
-#dcvprkzfhd .gt_column_spanner_outer:first-child {
+#deaiqtozts .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#dcvprkzfhd .gt_column_spanner_outer:last-child {
+#deaiqtozts .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#dcvprkzfhd .gt_column_spanner {
+#deaiqtozts .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1567,11 +1567,11 @@ H_0 &amp;: \beta_1 = 0\\
   width: 100%;
 }
 
-#dcvprkzfhd .gt_spanner_row {
+#deaiqtozts .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#dcvprkzfhd .gt_group_heading {
+#deaiqtozts .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1597,7 +1597,7 @@ H_0 &amp;: \beta_1 = 0\\
   text-align: left;
 }
 
-#dcvprkzfhd .gt_empty_group_heading {
+#deaiqtozts .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1612,15 +1612,15 @@ H_0 &amp;: \beta_1 = 0\\
   vertical-align: middle;
 }
 
-#dcvprkzfhd .gt_from_md > :first-child {
+#deaiqtozts .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#dcvprkzfhd .gt_from_md > :last-child {
+#deaiqtozts .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#dcvprkzfhd .gt_row {
+#deaiqtozts .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1639,7 +1639,7 @@ H_0 &amp;: \beta_1 = 0\\
   overflow-x: hidden;
 }
 
-#dcvprkzfhd .gt_stub {
+#deaiqtozts .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1652,7 +1652,7 @@ H_0 &amp;: \beta_1 = 0\\
   padding-right: 5px;
 }
 
-#dcvprkzfhd .gt_stub_row_group {
+#deaiqtozts .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1666,15 +1666,15 @@ H_0 &amp;: \beta_1 = 0\\
   vertical-align: top;
 }
 
-#dcvprkzfhd .gt_row_group_first td {
+#deaiqtozts .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#dcvprkzfhd .gt_row_group_first th {
+#deaiqtozts .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#dcvprkzfhd .gt_summary_row {
+#deaiqtozts .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1684,16 +1684,16 @@ H_0 &amp;: \beta_1 = 0\\
   padding-right: 5px;
 }
 
-#dcvprkzfhd .gt_first_summary_row {
+#deaiqtozts .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#dcvprkzfhd .gt_first_summary_row.thick {
+#deaiqtozts .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#dcvprkzfhd .gt_last_summary_row {
+#deaiqtozts .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1703,7 +1703,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-bottom-color: #D3D3D3;
 }
 
-#dcvprkzfhd .gt_grand_summary_row {
+#deaiqtozts .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1713,7 +1713,7 @@ H_0 &amp;: \beta_1 = 0\\
   padding-right: 5px;
 }
 
-#dcvprkzfhd .gt_first_grand_summary_row {
+#deaiqtozts .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1723,7 +1723,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-top-color: #D3D3D3;
 }
 
-#dcvprkzfhd .gt_last_grand_summary_row_top {
+#deaiqtozts .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1733,11 +1733,11 @@ H_0 &amp;: \beta_1 = 0\\
   border-bottom-color: #D3D3D3;
 }
 
-#dcvprkzfhd .gt_striped {
+#deaiqtozts .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#dcvprkzfhd .gt_table_body {
+#deaiqtozts .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1746,7 +1746,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-bottom-color: #D3D3D3;
 }
 
-#dcvprkzfhd .gt_footnotes {
+#deaiqtozts .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1760,7 +1760,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-right-color: #D3D3D3;
 }
 
-#dcvprkzfhd .gt_footnote {
+#deaiqtozts .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1769,7 +1769,7 @@ H_0 &amp;: \beta_1 = 0\\
   padding-right: 5px;
 }
 
-#dcvprkzfhd .gt_sourcenotes {
+#deaiqtozts .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1783,7 +1783,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-right-color: #D3D3D3;
 }
 
-#dcvprkzfhd .gt_sourcenote {
+#deaiqtozts .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1791,72 +1791,72 @@ H_0 &amp;: \beta_1 = 0\\
   padding-right: 5px;
 }
 
-#dcvprkzfhd .gt_left {
+#deaiqtozts .gt_left {
   text-align: left;
 }
 
-#dcvprkzfhd .gt_center {
+#deaiqtozts .gt_center {
   text-align: center;
 }
 
-#dcvprkzfhd .gt_right {
+#deaiqtozts .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#dcvprkzfhd .gt_font_normal {
+#deaiqtozts .gt_font_normal {
   font-weight: normal;
 }
 
-#dcvprkzfhd .gt_font_bold {
+#deaiqtozts .gt_font_bold {
   font-weight: bold;
 }
 
-#dcvprkzfhd .gt_font_italic {
+#deaiqtozts .gt_font_italic {
   font-style: italic;
 }
 
-#dcvprkzfhd .gt_super {
+#deaiqtozts .gt_super {
   font-size: 65%;
 }
 
-#dcvprkzfhd .gt_footnote_marks {
+#deaiqtozts .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#dcvprkzfhd .gt_asterisk {
+#deaiqtozts .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#dcvprkzfhd .gt_indent_1 {
+#deaiqtozts .gt_indent_1 {
   text-indent: 5px;
 }
 
-#dcvprkzfhd .gt_indent_2 {
+#deaiqtozts .gt_indent_2 {
   text-indent: 10px;
 }
 
-#dcvprkzfhd .gt_indent_3 {
+#deaiqtozts .gt_indent_3 {
   text-indent: 15px;
 }
 
-#dcvprkzfhd .gt_indent_4 {
+#deaiqtozts .gt_indent_4 {
   text-indent: 20px;
 }
 
-#dcvprkzfhd .gt_indent_5 {
+#deaiqtozts .gt_indent_5 {
   text-indent: 25px;
 }
 
-#dcvprkzfhd .katex-display {
+#deaiqtozts .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#dcvprkzfhd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#deaiqtozts div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1905,7 +1905,7 @@ H_0 &amp;: \beta_1 = 0\\
 <p><strong>Option 2:</strong> Get the test statistic value (F) from the ANOVA table</p>
 <p><span class="math display">\[F = 30.759\]</span></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>F_stat <span class="ot">=</span> anova_tab<span class="sc">$</span>statistic[<span class="dv">1</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>F_stat <span class="ot">&lt;-</span> anova_tab<span class="sc">$</span>statistic[<span class="dv">1</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -1928,7 +1928,7 @@ H_0 &amp;: \beta_1 = 0\\
 </ul>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># p-value is ALWAYS the right tail for F-test</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">=</span> <span class="fu">nobs</span>(model1)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">nobs</span>(model1)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">pf</span>(F_stat, <span class="at">df1 =</span> <span class="dv">1</span>, <span class="at">df2 =</span> n<span class="dv">-2</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 2.271176e-07</code></pre>
@@ -1938,26 +1938,26 @@ H_0 &amp;: \beta_1 = 0\\
 <li><strong>Option 2:</strong> Use the ANOVA table</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(model1) <span class="sc">%&gt;%</span> <span class="fu">tidy</span>() <span class="sc">%&gt;%</span> <span class="fu">gt</span>() <span class="sc">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(model1) <span class="sc">|&gt;</span> <span class="fu">tidy</span>() <span class="sc">|&gt;</span> <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">40</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="wanmyliecz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#wanmyliecz table {
+<div id="gsaiczotvz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#gsaiczotvz table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#wanmyliecz thead, #wanmyliecz tbody, #wanmyliecz tfoot, #wanmyliecz tr, #wanmyliecz td, #wanmyliecz th {
+#gsaiczotvz thead, #gsaiczotvz tbody, #gsaiczotvz tfoot, #gsaiczotvz tr, #gsaiczotvz td, #gsaiczotvz th {
   border-style: none;
 }
 
-#wanmyliecz p {
+#gsaiczotvz p {
   margin: 0;
   padding: 0;
 }
 
-#wanmyliecz .gt_table {
+#gsaiczotvz .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1983,12 +1983,12 @@ H_0 &amp;: \beta_1 = 0\\
   border-left-color: #D3D3D3;
 }
 
-#wanmyliecz .gt_caption {
+#gsaiczotvz .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#wanmyliecz .gt_title {
+#gsaiczotvz .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2000,7 +2000,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-bottom-width: 0;
 }
 
-#wanmyliecz .gt_subtitle {
+#gsaiczotvz .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2012,7 +2012,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-top-width: 0;
 }
 
-#wanmyliecz .gt_heading {
+#gsaiczotvz .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2024,13 +2024,13 @@ H_0 &amp;: \beta_1 = 0\\
   border-right-color: #D3D3D3;
 }
 
-#wanmyliecz .gt_bottom_border {
+#gsaiczotvz .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#wanmyliecz .gt_col_headings {
+#gsaiczotvz .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2045,7 +2045,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-right-color: #D3D3D3;
 }
 
-#wanmyliecz .gt_col_heading {
+#gsaiczotvz .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2065,7 +2065,7 @@ H_0 &amp;: \beta_1 = 0\\
   overflow-x: hidden;
 }
 
-#wanmyliecz .gt_column_spanner_outer {
+#gsaiczotvz .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2077,15 +2077,15 @@ H_0 &amp;: \beta_1 = 0\\
   padding-right: 4px;
 }
 
-#wanmyliecz .gt_column_spanner_outer:first-child {
+#gsaiczotvz .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#wanmyliecz .gt_column_spanner_outer:last-child {
+#gsaiczotvz .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#wanmyliecz .gt_column_spanner {
+#gsaiczotvz .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2097,11 +2097,11 @@ H_0 &amp;: \beta_1 = 0\\
   width: 100%;
 }
 
-#wanmyliecz .gt_spanner_row {
+#gsaiczotvz .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#wanmyliecz .gt_group_heading {
+#gsaiczotvz .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2127,7 +2127,7 @@ H_0 &amp;: \beta_1 = 0\\
   text-align: left;
 }
 
-#wanmyliecz .gt_empty_group_heading {
+#gsaiczotvz .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2142,15 +2142,15 @@ H_0 &amp;: \beta_1 = 0\\
   vertical-align: middle;
 }
 
-#wanmyliecz .gt_from_md > :first-child {
+#gsaiczotvz .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#wanmyliecz .gt_from_md > :last-child {
+#gsaiczotvz .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#wanmyliecz .gt_row {
+#gsaiczotvz .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2169,7 +2169,7 @@ H_0 &amp;: \beta_1 = 0\\
   overflow-x: hidden;
 }
 
-#wanmyliecz .gt_stub {
+#gsaiczotvz .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2182,7 +2182,7 @@ H_0 &amp;: \beta_1 = 0\\
   padding-right: 5px;
 }
 
-#wanmyliecz .gt_stub_row_group {
+#gsaiczotvz .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2196,15 +2196,15 @@ H_0 &amp;: \beta_1 = 0\\
   vertical-align: top;
 }
 
-#wanmyliecz .gt_row_group_first td {
+#gsaiczotvz .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#wanmyliecz .gt_row_group_first th {
+#gsaiczotvz .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#wanmyliecz .gt_summary_row {
+#gsaiczotvz .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2214,16 +2214,16 @@ H_0 &amp;: \beta_1 = 0\\
   padding-right: 5px;
 }
 
-#wanmyliecz .gt_first_summary_row {
+#gsaiczotvz .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#wanmyliecz .gt_first_summary_row.thick {
+#gsaiczotvz .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#wanmyliecz .gt_last_summary_row {
+#gsaiczotvz .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2233,7 +2233,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-bottom-color: #D3D3D3;
 }
 
-#wanmyliecz .gt_grand_summary_row {
+#gsaiczotvz .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2243,7 +2243,7 @@ H_0 &amp;: \beta_1 = 0\\
   padding-right: 5px;
 }
 
-#wanmyliecz .gt_first_grand_summary_row {
+#gsaiczotvz .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2253,7 +2253,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-top-color: #D3D3D3;
 }
 
-#wanmyliecz .gt_last_grand_summary_row_top {
+#gsaiczotvz .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2263,11 +2263,11 @@ H_0 &amp;: \beta_1 = 0\\
   border-bottom-color: #D3D3D3;
 }
 
-#wanmyliecz .gt_striped {
+#gsaiczotvz .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#wanmyliecz .gt_table_body {
+#gsaiczotvz .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2276,7 +2276,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-bottom-color: #D3D3D3;
 }
 
-#wanmyliecz .gt_footnotes {
+#gsaiczotvz .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2290,7 +2290,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-right-color: #D3D3D3;
 }
 
-#wanmyliecz .gt_footnote {
+#gsaiczotvz .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2299,7 +2299,7 @@ H_0 &amp;: \beta_1 = 0\\
   padding-right: 5px;
 }
 
-#wanmyliecz .gt_sourcenotes {
+#gsaiczotvz .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2313,7 +2313,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-right-color: #D3D3D3;
 }
 
-#wanmyliecz .gt_sourcenote {
+#gsaiczotvz .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2321,72 +2321,72 @@ H_0 &amp;: \beta_1 = 0\\
   padding-right: 5px;
 }
 
-#wanmyliecz .gt_left {
+#gsaiczotvz .gt_left {
   text-align: left;
 }
 
-#wanmyliecz .gt_center {
+#gsaiczotvz .gt_center {
   text-align: center;
 }
 
-#wanmyliecz .gt_right {
+#gsaiczotvz .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#wanmyliecz .gt_font_normal {
+#gsaiczotvz .gt_font_normal {
   font-weight: normal;
 }
 
-#wanmyliecz .gt_font_bold {
+#gsaiczotvz .gt_font_bold {
   font-weight: bold;
 }
 
-#wanmyliecz .gt_font_italic {
+#gsaiczotvz .gt_font_italic {
   font-style: italic;
 }
 
-#wanmyliecz .gt_super {
+#gsaiczotvz .gt_super {
   font-size: 65%;
 }
 
-#wanmyliecz .gt_footnote_marks {
+#gsaiczotvz .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#wanmyliecz .gt_asterisk {
+#gsaiczotvz .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#wanmyliecz .gt_indent_1 {
+#gsaiczotvz .gt_indent_1 {
   text-indent: 5px;
 }
 
-#wanmyliecz .gt_indent_2 {
+#gsaiczotvz .gt_indent_2 {
   text-indent: 10px;
 }
 
-#wanmyliecz .gt_indent_3 {
+#gsaiczotvz .gt_indent_3 {
   text-indent: 15px;
 }
 
-#wanmyliecz .gt_indent_4 {
+#gsaiczotvz .gt_indent_4 {
   text-indent: 20px;
 }
 
-#wanmyliecz .gt_indent_5 {
+#gsaiczotvz .gt_indent_5 {
   text-indent: 25px;
 }
 
-#wanmyliecz .katex-display {
+#gsaiczotvz .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#wanmyliecz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#gsaiczotvz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2440,26 +2440,26 @@ H_0 &amp;: \beta_1 = 0\\
 <li>For the t-test:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(model1) <span class="sc">%&gt;%</span> <span class="fu">gt</span>() <span class="sc">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(model1) <span class="sc">|&gt;</span> <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">40</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="zewholroge" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#zewholroge table {
+<div id="itjwtnfufl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#itjwtnfufl table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#zewholroge thead, #zewholroge tbody, #zewholroge tfoot, #zewholroge tr, #zewholroge td, #zewholroge th {
+#itjwtnfufl thead, #itjwtnfufl tbody, #itjwtnfufl tfoot, #itjwtnfufl tr, #itjwtnfufl td, #itjwtnfufl th {
   border-style: none;
 }
 
-#zewholroge p {
+#itjwtnfufl p {
   margin: 0;
   padding: 0;
 }
 
-#zewholroge .gt_table {
+#itjwtnfufl .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2485,12 +2485,12 @@ H_0 &amp;: \beta_1 = 0\\
   border-left-color: #D3D3D3;
 }
 
-#zewholroge .gt_caption {
+#itjwtnfufl .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#zewholroge .gt_title {
+#itjwtnfufl .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2502,7 +2502,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-bottom-width: 0;
 }
 
-#zewholroge .gt_subtitle {
+#itjwtnfufl .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2514,7 +2514,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-top-width: 0;
 }
 
-#zewholroge .gt_heading {
+#itjwtnfufl .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2526,13 +2526,13 @@ H_0 &amp;: \beta_1 = 0\\
   border-right-color: #D3D3D3;
 }
 
-#zewholroge .gt_bottom_border {
+#itjwtnfufl .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#zewholroge .gt_col_headings {
+#itjwtnfufl .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2547,7 +2547,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-right-color: #D3D3D3;
 }
 
-#zewholroge .gt_col_heading {
+#itjwtnfufl .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2567,7 +2567,7 @@ H_0 &amp;: \beta_1 = 0\\
   overflow-x: hidden;
 }
 
-#zewholroge .gt_column_spanner_outer {
+#itjwtnfufl .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2579,15 +2579,15 @@ H_0 &amp;: \beta_1 = 0\\
   padding-right: 4px;
 }
 
-#zewholroge .gt_column_spanner_outer:first-child {
+#itjwtnfufl .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#zewholroge .gt_column_spanner_outer:last-child {
+#itjwtnfufl .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#zewholroge .gt_column_spanner {
+#itjwtnfufl .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2599,11 +2599,11 @@ H_0 &amp;: \beta_1 = 0\\
   width: 100%;
 }
 
-#zewholroge .gt_spanner_row {
+#itjwtnfufl .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#zewholroge .gt_group_heading {
+#itjwtnfufl .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2629,7 +2629,7 @@ H_0 &amp;: \beta_1 = 0\\
   text-align: left;
 }
 
-#zewholroge .gt_empty_group_heading {
+#itjwtnfufl .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2644,15 +2644,15 @@ H_0 &amp;: \beta_1 = 0\\
   vertical-align: middle;
 }
 
-#zewholroge .gt_from_md > :first-child {
+#itjwtnfufl .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#zewholroge .gt_from_md > :last-child {
+#itjwtnfufl .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#zewholroge .gt_row {
+#itjwtnfufl .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2671,7 +2671,7 @@ H_0 &amp;: \beta_1 = 0\\
   overflow-x: hidden;
 }
 
-#zewholroge .gt_stub {
+#itjwtnfufl .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2684,7 +2684,7 @@ H_0 &amp;: \beta_1 = 0\\
   padding-right: 5px;
 }
 
-#zewholroge .gt_stub_row_group {
+#itjwtnfufl .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2698,15 +2698,15 @@ H_0 &amp;: \beta_1 = 0\\
   vertical-align: top;
 }
 
-#zewholroge .gt_row_group_first td {
+#itjwtnfufl .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#zewholroge .gt_row_group_first th {
+#itjwtnfufl .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#zewholroge .gt_summary_row {
+#itjwtnfufl .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2716,16 +2716,16 @@ H_0 &amp;: \beta_1 = 0\\
   padding-right: 5px;
 }
 
-#zewholroge .gt_first_summary_row {
+#itjwtnfufl .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#zewholroge .gt_first_summary_row.thick {
+#itjwtnfufl .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#zewholroge .gt_last_summary_row {
+#itjwtnfufl .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2735,7 +2735,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-bottom-color: #D3D3D3;
 }
 
-#zewholroge .gt_grand_summary_row {
+#itjwtnfufl .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2745,7 +2745,7 @@ H_0 &amp;: \beta_1 = 0\\
   padding-right: 5px;
 }
 
-#zewholroge .gt_first_grand_summary_row {
+#itjwtnfufl .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2755,7 +2755,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-top-color: #D3D3D3;
 }
 
-#zewholroge .gt_last_grand_summary_row_top {
+#itjwtnfufl .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2765,11 +2765,11 @@ H_0 &amp;: \beta_1 = 0\\
   border-bottom-color: #D3D3D3;
 }
 
-#zewholroge .gt_striped {
+#itjwtnfufl .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#zewholroge .gt_table_body {
+#itjwtnfufl .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2778,7 +2778,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-bottom-color: #D3D3D3;
 }
 
-#zewholroge .gt_footnotes {
+#itjwtnfufl .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2792,7 +2792,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-right-color: #D3D3D3;
 }
 
-#zewholroge .gt_footnote {
+#itjwtnfufl .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2801,7 +2801,7 @@ H_0 &amp;: \beta_1 = 0\\
   padding-right: 5px;
 }
 
-#zewholroge .gt_sourcenotes {
+#itjwtnfufl .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2815,7 +2815,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-right-color: #D3D3D3;
 }
 
-#zewholroge .gt_sourcenote {
+#itjwtnfufl .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2823,72 +2823,72 @@ H_0 &amp;: \beta_1 = 0\\
   padding-right: 5px;
 }
 
-#zewholroge .gt_left {
+#itjwtnfufl .gt_left {
   text-align: left;
 }
 
-#zewholroge .gt_center {
+#itjwtnfufl .gt_center {
   text-align: center;
 }
 
-#zewholroge .gt_right {
+#itjwtnfufl .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#zewholroge .gt_font_normal {
+#itjwtnfufl .gt_font_normal {
   font-weight: normal;
 }
 
-#zewholroge .gt_font_bold {
+#itjwtnfufl .gt_font_bold {
   font-weight: bold;
 }
 
-#zewholroge .gt_font_italic {
+#itjwtnfufl .gt_font_italic {
   font-style: italic;
 }
 
-#zewholroge .gt_super {
+#itjwtnfufl .gt_super {
   font-size: 65%;
 }
 
-#zewholroge .gt_footnote_marks {
+#itjwtnfufl .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#zewholroge .gt_asterisk {
+#itjwtnfufl .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#zewholroge .gt_indent_1 {
+#itjwtnfufl .gt_indent_1 {
   text-indent: 5px;
 }
 
-#zewholroge .gt_indent_2 {
+#itjwtnfufl .gt_indent_2 {
   text-indent: 10px;
 }
 
-#zewholroge .gt_indent_3 {
+#itjwtnfufl .gt_indent_3 {
   text-indent: 15px;
 }
 
-#zewholroge .gt_indent_4 {
+#itjwtnfufl .gt_indent_4 {
   text-indent: 20px;
 }
 
-#zewholroge .gt_indent_5 {
+#itjwtnfufl .gt_indent_5 {
   text-indent: 25px;
 }
 
-#zewholroge .katex-display {
+#itjwtnfufl .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#zewholroge div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#itjwtnfufl div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2928,26 +2928,26 @@ H_0 &amp;: \beta_1 = 0\\
 <li>For the F-test:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(model1) <span class="sc">%&gt;%</span> <span class="fu">tidy</span>() <span class="sc">%&gt;%</span> <span class="fu">gt</span>() <span class="sc">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(model1) <span class="sc">|&gt;</span> <span class="fu">tidy</span>() <span class="sc">|&gt;</span> <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">40</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="ovtgtuarcp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ovtgtuarcp table {
+<div id="nyjlfbmflf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#nyjlfbmflf table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ovtgtuarcp thead, #ovtgtuarcp tbody, #ovtgtuarcp tfoot, #ovtgtuarcp tr, #ovtgtuarcp td, #ovtgtuarcp th {
+#nyjlfbmflf thead, #nyjlfbmflf tbody, #nyjlfbmflf tfoot, #nyjlfbmflf tr, #nyjlfbmflf td, #nyjlfbmflf th {
   border-style: none;
 }
 
-#ovtgtuarcp p {
+#nyjlfbmflf p {
   margin: 0;
   padding: 0;
 }
 
-#ovtgtuarcp .gt_table {
+#nyjlfbmflf .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2973,12 +2973,12 @@ H_0 &amp;: \beta_1 = 0\\
   border-left-color: #D3D3D3;
 }
 
-#ovtgtuarcp .gt_caption {
+#nyjlfbmflf .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ovtgtuarcp .gt_title {
+#nyjlfbmflf .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2990,7 +2990,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-bottom-width: 0;
 }
 
-#ovtgtuarcp .gt_subtitle {
+#nyjlfbmflf .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -3002,7 +3002,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-top-width: 0;
 }
 
-#ovtgtuarcp .gt_heading {
+#nyjlfbmflf .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -3014,13 +3014,13 @@ H_0 &amp;: \beta_1 = 0\\
   border-right-color: #D3D3D3;
 }
 
-#ovtgtuarcp .gt_bottom_border {
+#nyjlfbmflf .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ovtgtuarcp .gt_col_headings {
+#nyjlfbmflf .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3035,7 +3035,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-right-color: #D3D3D3;
 }
 
-#ovtgtuarcp .gt_col_heading {
+#nyjlfbmflf .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3055,7 +3055,7 @@ H_0 &amp;: \beta_1 = 0\\
   overflow-x: hidden;
 }
 
-#ovtgtuarcp .gt_column_spanner_outer {
+#nyjlfbmflf .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3067,15 +3067,15 @@ H_0 &amp;: \beta_1 = 0\\
   padding-right: 4px;
 }
 
-#ovtgtuarcp .gt_column_spanner_outer:first-child {
+#nyjlfbmflf .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ovtgtuarcp .gt_column_spanner_outer:last-child {
+#nyjlfbmflf .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ovtgtuarcp .gt_column_spanner {
+#nyjlfbmflf .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -3087,11 +3087,11 @@ H_0 &amp;: \beta_1 = 0\\
   width: 100%;
 }
 
-#ovtgtuarcp .gt_spanner_row {
+#nyjlfbmflf .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ovtgtuarcp .gt_group_heading {
+#nyjlfbmflf .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3117,7 +3117,7 @@ H_0 &amp;: \beta_1 = 0\\
   text-align: left;
 }
 
-#ovtgtuarcp .gt_empty_group_heading {
+#nyjlfbmflf .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -3132,15 +3132,15 @@ H_0 &amp;: \beta_1 = 0\\
   vertical-align: middle;
 }
 
-#ovtgtuarcp .gt_from_md > :first-child {
+#nyjlfbmflf .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ovtgtuarcp .gt_from_md > :last-child {
+#nyjlfbmflf .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ovtgtuarcp .gt_row {
+#nyjlfbmflf .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3159,7 +3159,7 @@ H_0 &amp;: \beta_1 = 0\\
   overflow-x: hidden;
 }
 
-#ovtgtuarcp .gt_stub {
+#nyjlfbmflf .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3172,7 +3172,7 @@ H_0 &amp;: \beta_1 = 0\\
   padding-right: 5px;
 }
 
-#ovtgtuarcp .gt_stub_row_group {
+#nyjlfbmflf .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3186,15 +3186,15 @@ H_0 &amp;: \beta_1 = 0\\
   vertical-align: top;
 }
 
-#ovtgtuarcp .gt_row_group_first td {
+#nyjlfbmflf .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ovtgtuarcp .gt_row_group_first th {
+#nyjlfbmflf .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ovtgtuarcp .gt_summary_row {
+#nyjlfbmflf .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3204,16 +3204,16 @@ H_0 &amp;: \beta_1 = 0\\
   padding-right: 5px;
 }
 
-#ovtgtuarcp .gt_first_summary_row {
+#nyjlfbmflf .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ovtgtuarcp .gt_first_summary_row.thick {
+#nyjlfbmflf .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ovtgtuarcp .gt_last_summary_row {
+#nyjlfbmflf .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3223,7 +3223,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-bottom-color: #D3D3D3;
 }
 
-#ovtgtuarcp .gt_grand_summary_row {
+#nyjlfbmflf .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3233,7 +3233,7 @@ H_0 &amp;: \beta_1 = 0\\
   padding-right: 5px;
 }
 
-#ovtgtuarcp .gt_first_grand_summary_row {
+#nyjlfbmflf .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3243,7 +3243,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-top-color: #D3D3D3;
 }
 
-#ovtgtuarcp .gt_last_grand_summary_row_top {
+#nyjlfbmflf .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3253,11 +3253,11 @@ H_0 &amp;: \beta_1 = 0\\
   border-bottom-color: #D3D3D3;
 }
 
-#ovtgtuarcp .gt_striped {
+#nyjlfbmflf .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ovtgtuarcp .gt_table_body {
+#nyjlfbmflf .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3266,7 +3266,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-bottom-color: #D3D3D3;
 }
 
-#ovtgtuarcp .gt_footnotes {
+#nyjlfbmflf .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3280,7 +3280,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-right-color: #D3D3D3;
 }
 
-#ovtgtuarcp .gt_footnote {
+#nyjlfbmflf .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -3289,7 +3289,7 @@ H_0 &amp;: \beta_1 = 0\\
   padding-right: 5px;
 }
 
-#ovtgtuarcp .gt_sourcenotes {
+#nyjlfbmflf .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3303,7 +3303,7 @@ H_0 &amp;: \beta_1 = 0\\
   border-right-color: #D3D3D3;
 }
 
-#ovtgtuarcp .gt_sourcenote {
+#nyjlfbmflf .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -3311,72 +3311,72 @@ H_0 &amp;: \beta_1 = 0\\
   padding-right: 5px;
 }
 
-#ovtgtuarcp .gt_left {
+#nyjlfbmflf .gt_left {
   text-align: left;
 }
 
-#ovtgtuarcp .gt_center {
+#nyjlfbmflf .gt_center {
   text-align: center;
 }
 
-#ovtgtuarcp .gt_right {
+#nyjlfbmflf .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ovtgtuarcp .gt_font_normal {
+#nyjlfbmflf .gt_font_normal {
   font-weight: normal;
 }
 
-#ovtgtuarcp .gt_font_bold {
+#nyjlfbmflf .gt_font_bold {
   font-weight: bold;
 }
 
-#ovtgtuarcp .gt_font_italic {
+#nyjlfbmflf .gt_font_italic {
   font-style: italic;
 }
 
-#ovtgtuarcp .gt_super {
+#nyjlfbmflf .gt_super {
   font-size: 65%;
 }
 
-#ovtgtuarcp .gt_footnote_marks {
+#nyjlfbmflf .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ovtgtuarcp .gt_asterisk {
+#nyjlfbmflf .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ovtgtuarcp .gt_indent_1 {
+#nyjlfbmflf .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ovtgtuarcp .gt_indent_2 {
+#nyjlfbmflf .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ovtgtuarcp .gt_indent_3 {
+#nyjlfbmflf .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ovtgtuarcp .gt_indent_4 {
+#nyjlfbmflf .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ovtgtuarcp .gt_indent_5 {
+#nyjlfbmflf .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ovtgtuarcp .katex-display {
+#nyjlfbmflf .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ovtgtuarcp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#nyjlfbmflf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3619,27 +3619,27 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
 <li>Calculate the <span style="color:#4FADF3"><strong>test statistic</strong></span></li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>model2 <span class="ot">&lt;-</span> gapm <span class="sc">%&gt;%</span> <span class="fu">lm</span>(<span class="at">formula =</span> life_exp <span class="sc">~</span> freedom_status)</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>anova_tab2 <span class="ot">=</span> <span class="fu">anova</span>(model2) <span class="sc">%&gt;%</span> <span class="fu">tidy</span>()</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>anova_tab2 <span class="sc">%&gt;%</span> <span class="fu">gt</span>() <span class="sc">%&gt;%</span> <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">40</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>model2 <span class="ot">&lt;-</span> gapm <span class="sc">|&gt;</span> <span class="fu">lm</span>(<span class="at">formula =</span> life_exp <span class="sc">~</span> freedom_status)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>anova_tab2 <span class="ot">&lt;-</span> <span class="fu">anova</span>(model2) <span class="sc">|&gt;</span> <span class="fu">tidy</span>()</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>anova_tab2 <span class="sc">|&gt;</span> <span class="fu">gt</span>() <span class="sc">|&gt;</span> <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">40</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="ovbzgeyxlv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ovbzgeyxlv table {
+<div id="iirxvnpjum" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#iirxvnpjum table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ovbzgeyxlv thead, #ovbzgeyxlv tbody, #ovbzgeyxlv tfoot, #ovbzgeyxlv tr, #ovbzgeyxlv td, #ovbzgeyxlv th {
+#iirxvnpjum thead, #iirxvnpjum tbody, #iirxvnpjum tfoot, #iirxvnpjum tr, #iirxvnpjum td, #iirxvnpjum th {
   border-style: none;
 }
 
-#ovbzgeyxlv p {
+#iirxvnpjum p {
   margin: 0;
   padding: 0;
 }
 
-#ovbzgeyxlv .gt_table {
+#iirxvnpjum .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -3665,12 +3665,12 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   border-left-color: #D3D3D3;
 }
 
-#ovbzgeyxlv .gt_caption {
+#iirxvnpjum .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ovbzgeyxlv .gt_title {
+#iirxvnpjum .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -3682,7 +3682,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   border-bottom-width: 0;
 }
 
-#ovbzgeyxlv .gt_subtitle {
+#iirxvnpjum .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -3694,7 +3694,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   border-top-width: 0;
 }
 
-#ovbzgeyxlv .gt_heading {
+#iirxvnpjum .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -3706,13 +3706,13 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   border-right-color: #D3D3D3;
 }
 
-#ovbzgeyxlv .gt_bottom_border {
+#iirxvnpjum .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ovbzgeyxlv .gt_col_headings {
+#iirxvnpjum .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3727,7 +3727,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   border-right-color: #D3D3D3;
 }
 
-#ovbzgeyxlv .gt_col_heading {
+#iirxvnpjum .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3747,7 +3747,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   overflow-x: hidden;
 }
 
-#ovbzgeyxlv .gt_column_spanner_outer {
+#iirxvnpjum .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3759,15 +3759,15 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   padding-right: 4px;
 }
 
-#ovbzgeyxlv .gt_column_spanner_outer:first-child {
+#iirxvnpjum .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ovbzgeyxlv .gt_column_spanner_outer:last-child {
+#iirxvnpjum .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ovbzgeyxlv .gt_column_spanner {
+#iirxvnpjum .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -3779,11 +3779,11 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   width: 100%;
 }
 
-#ovbzgeyxlv .gt_spanner_row {
+#iirxvnpjum .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ovbzgeyxlv .gt_group_heading {
+#iirxvnpjum .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3809,7 +3809,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   text-align: left;
 }
 
-#ovbzgeyxlv .gt_empty_group_heading {
+#iirxvnpjum .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -3824,15 +3824,15 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   vertical-align: middle;
 }
 
-#ovbzgeyxlv .gt_from_md > :first-child {
+#iirxvnpjum .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ovbzgeyxlv .gt_from_md > :last-child {
+#iirxvnpjum .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ovbzgeyxlv .gt_row {
+#iirxvnpjum .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3851,7 +3851,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   overflow-x: hidden;
 }
 
-#ovbzgeyxlv .gt_stub {
+#iirxvnpjum .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3864,7 +3864,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   padding-right: 5px;
 }
 
-#ovbzgeyxlv .gt_stub_row_group {
+#iirxvnpjum .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3878,15 +3878,15 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   vertical-align: top;
 }
 
-#ovbzgeyxlv .gt_row_group_first td {
+#iirxvnpjum .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ovbzgeyxlv .gt_row_group_first th {
+#iirxvnpjum .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ovbzgeyxlv .gt_summary_row {
+#iirxvnpjum .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3896,16 +3896,16 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   padding-right: 5px;
 }
 
-#ovbzgeyxlv .gt_first_summary_row {
+#iirxvnpjum .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ovbzgeyxlv .gt_first_summary_row.thick {
+#iirxvnpjum .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ovbzgeyxlv .gt_last_summary_row {
+#iirxvnpjum .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3915,7 +3915,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   border-bottom-color: #D3D3D3;
 }
 
-#ovbzgeyxlv .gt_grand_summary_row {
+#iirxvnpjum .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3925,7 +3925,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   padding-right: 5px;
 }
 
-#ovbzgeyxlv .gt_first_grand_summary_row {
+#iirxvnpjum .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3935,7 +3935,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   border-top-color: #D3D3D3;
 }
 
-#ovbzgeyxlv .gt_last_grand_summary_row_top {
+#iirxvnpjum .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3945,11 +3945,11 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   border-bottom-color: #D3D3D3;
 }
 
-#ovbzgeyxlv .gt_striped {
+#iirxvnpjum .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ovbzgeyxlv .gt_table_body {
+#iirxvnpjum .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3958,7 +3958,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   border-bottom-color: #D3D3D3;
 }
 
-#ovbzgeyxlv .gt_footnotes {
+#iirxvnpjum .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3972,7 +3972,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   border-right-color: #D3D3D3;
 }
 
-#ovbzgeyxlv .gt_footnote {
+#iirxvnpjum .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -3981,7 +3981,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   padding-right: 5px;
 }
 
-#ovbzgeyxlv .gt_sourcenotes {
+#iirxvnpjum .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3995,7 +3995,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   border-right-color: #D3D3D3;
 }
 
-#ovbzgeyxlv .gt_sourcenote {
+#iirxvnpjum .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -4003,72 +4003,72 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   padding-right: 5px;
 }
 
-#ovbzgeyxlv .gt_left {
+#iirxvnpjum .gt_left {
   text-align: left;
 }
 
-#ovbzgeyxlv .gt_center {
+#iirxvnpjum .gt_center {
   text-align: center;
 }
 
-#ovbzgeyxlv .gt_right {
+#iirxvnpjum .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ovbzgeyxlv .gt_font_normal {
+#iirxvnpjum .gt_font_normal {
   font-weight: normal;
 }
 
-#ovbzgeyxlv .gt_font_bold {
+#iirxvnpjum .gt_font_bold {
   font-weight: bold;
 }
 
-#ovbzgeyxlv .gt_font_italic {
+#iirxvnpjum .gt_font_italic {
   font-style: italic;
 }
 
-#ovbzgeyxlv .gt_super {
+#iirxvnpjum .gt_super {
   font-size: 65%;
 }
 
-#ovbzgeyxlv .gt_footnote_marks {
+#iirxvnpjum .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ovbzgeyxlv .gt_asterisk {
+#iirxvnpjum .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ovbzgeyxlv .gt_indent_1 {
+#iirxvnpjum .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ovbzgeyxlv .gt_indent_2 {
+#iirxvnpjum .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ovbzgeyxlv .gt_indent_3 {
+#iirxvnpjum .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ovbzgeyxlv .gt_indent_4 {
+#iirxvnpjum .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ovbzgeyxlv .gt_indent_5 {
+#iirxvnpjum .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ovbzgeyxlv .katex-display {
+#iirxvnpjum .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ovbzgeyxlv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#iirxvnpjum div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -4117,7 +4117,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
 <p><strong>Option 2:</strong> Get the test statistic value (F) from the ANOVA table</p>
 <p><span class="math display">\[F = 4.886\]</span></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>F_stat2 <span class="ot">=</span> anova_tab2<span class="sc">$</span>statistic[<span class="dv">1</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>F_stat2 <span class="ot">&lt;-</span> anova_tab2<span class="sc">$</span>statistic[<span class="dv">1</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -4140,7 +4140,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
 </ul>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># p-value is ALWAYS the right tail for F-test</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">=</span> <span class="fu">nobs</span>(model1)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">nobs</span>(model1)</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="fu">pf</span>(F_stat2, <span class="at">df1 =</span> <span class="dv">2</span>, <span class="at">df2 =</span> n<span class="dv">-3</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.009414324</code></pre>
@@ -4150,26 +4150,26 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
 <li><strong>Option 2:</strong> Use the ANOVA table</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(model2) <span class="sc">%&gt;%</span> <span class="fu">tidy</span>() <span class="sc">%&gt;%</span> <span class="fu">gt</span>() <span class="sc">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(model2) <span class="sc">|&gt;</span> <span class="fu">tidy</span>() <span class="sc">|&gt;</span> <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">40</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="wfgqmbzicb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#wfgqmbzicb table {
+<div id="ayqgseuuml" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ayqgseuuml table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#wfgqmbzicb thead, #wfgqmbzicb tbody, #wfgqmbzicb tfoot, #wfgqmbzicb tr, #wfgqmbzicb td, #wfgqmbzicb th {
+#ayqgseuuml thead, #ayqgseuuml tbody, #ayqgseuuml tfoot, #ayqgseuuml tr, #ayqgseuuml td, #ayqgseuuml th {
   border-style: none;
 }
 
-#wfgqmbzicb p {
+#ayqgseuuml p {
   margin: 0;
   padding: 0;
 }
 
-#wfgqmbzicb .gt_table {
+#ayqgseuuml .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -4195,12 +4195,12 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   border-left-color: #D3D3D3;
 }
 
-#wfgqmbzicb .gt_caption {
+#ayqgseuuml .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#wfgqmbzicb .gt_title {
+#ayqgseuuml .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -4212,7 +4212,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   border-bottom-width: 0;
 }
 
-#wfgqmbzicb .gt_subtitle {
+#ayqgseuuml .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -4224,7 +4224,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   border-top-width: 0;
 }
 
-#wfgqmbzicb .gt_heading {
+#ayqgseuuml .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -4236,13 +4236,13 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   border-right-color: #D3D3D3;
 }
 
-#wfgqmbzicb .gt_bottom_border {
+#ayqgseuuml .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#wfgqmbzicb .gt_col_headings {
+#ayqgseuuml .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -4257,7 +4257,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   border-right-color: #D3D3D3;
 }
 
-#wfgqmbzicb .gt_col_heading {
+#ayqgseuuml .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4277,7 +4277,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   overflow-x: hidden;
 }
 
-#wfgqmbzicb .gt_column_spanner_outer {
+#ayqgseuuml .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4289,15 +4289,15 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   padding-right: 4px;
 }
 
-#wfgqmbzicb .gt_column_spanner_outer:first-child {
+#ayqgseuuml .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#wfgqmbzicb .gt_column_spanner_outer:last-child {
+#ayqgseuuml .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#wfgqmbzicb .gt_column_spanner {
+#ayqgseuuml .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -4309,11 +4309,11 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   width: 100%;
 }
 
-#wfgqmbzicb .gt_spanner_row {
+#ayqgseuuml .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#wfgqmbzicb .gt_group_heading {
+#ayqgseuuml .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4339,7 +4339,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   text-align: left;
 }
 
-#wfgqmbzicb .gt_empty_group_heading {
+#ayqgseuuml .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -4354,15 +4354,15 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   vertical-align: middle;
 }
 
-#wfgqmbzicb .gt_from_md > :first-child {
+#ayqgseuuml .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#wfgqmbzicb .gt_from_md > :last-child {
+#ayqgseuuml .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#wfgqmbzicb .gt_row {
+#ayqgseuuml .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4381,7 +4381,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   overflow-x: hidden;
 }
 
-#wfgqmbzicb .gt_stub {
+#ayqgseuuml .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4394,7 +4394,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   padding-right: 5px;
 }
 
-#wfgqmbzicb .gt_stub_row_group {
+#ayqgseuuml .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4408,15 +4408,15 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   vertical-align: top;
 }
 
-#wfgqmbzicb .gt_row_group_first td {
+#ayqgseuuml .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#wfgqmbzicb .gt_row_group_first th {
+#ayqgseuuml .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#wfgqmbzicb .gt_summary_row {
+#ayqgseuuml .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -4426,16 +4426,16 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   padding-right: 5px;
 }
 
-#wfgqmbzicb .gt_first_summary_row {
+#ayqgseuuml .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#wfgqmbzicb .gt_first_summary_row.thick {
+#ayqgseuuml .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#wfgqmbzicb .gt_last_summary_row {
+#ayqgseuuml .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4445,7 +4445,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   border-bottom-color: #D3D3D3;
 }
 
-#wfgqmbzicb .gt_grand_summary_row {
+#ayqgseuuml .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -4455,7 +4455,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   padding-right: 5px;
 }
 
-#wfgqmbzicb .gt_first_grand_summary_row {
+#ayqgseuuml .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4465,7 +4465,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   border-top-color: #D3D3D3;
 }
 
-#wfgqmbzicb .gt_last_grand_summary_row_top {
+#ayqgseuuml .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4475,11 +4475,11 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   border-bottom-color: #D3D3D3;
 }
 
-#wfgqmbzicb .gt_striped {
+#ayqgseuuml .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#wfgqmbzicb .gt_table_body {
+#ayqgseuuml .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -4488,7 +4488,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   border-bottom-color: #D3D3D3;
 }
 
-#wfgqmbzicb .gt_footnotes {
+#ayqgseuuml .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -4502,7 +4502,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   border-right-color: #D3D3D3;
 }
 
-#wfgqmbzicb .gt_footnote {
+#ayqgseuuml .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -4511,7 +4511,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   padding-right: 5px;
 }
 
-#wfgqmbzicb .gt_sourcenotes {
+#ayqgseuuml .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -4525,7 +4525,7 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   border-right-color: #D3D3D3;
 }
 
-#wfgqmbzicb .gt_sourcenote {
+#ayqgseuuml .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -4533,72 +4533,72 @@ H_0 :&amp; \beta_1 = \beta_2 = 0\\
   padding-right: 5px;
 }
 
-#wfgqmbzicb .gt_left {
+#ayqgseuuml .gt_left {
   text-align: left;
 }
 
-#wfgqmbzicb .gt_center {
+#ayqgseuuml .gt_center {
   text-align: center;
 }
 
-#wfgqmbzicb .gt_right {
+#ayqgseuuml .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#wfgqmbzicb .gt_font_normal {
+#ayqgseuuml .gt_font_normal {
   font-weight: normal;
 }
 
-#wfgqmbzicb .gt_font_bold {
+#ayqgseuuml .gt_font_bold {
   font-weight: bold;
 }
 
-#wfgqmbzicb .gt_font_italic {
+#ayqgseuuml .gt_font_italic {
   font-style: italic;
 }
 
-#wfgqmbzicb .gt_super {
+#ayqgseuuml .gt_super {
   font-size: 65%;
 }
 
-#wfgqmbzicb .gt_footnote_marks {
+#ayqgseuuml .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#wfgqmbzicb .gt_asterisk {
+#ayqgseuuml .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#wfgqmbzicb .gt_indent_1 {
+#ayqgseuuml .gt_indent_1 {
   text-indent: 5px;
 }
 
-#wfgqmbzicb .gt_indent_2 {
+#ayqgseuuml .gt_indent_2 {
   text-indent: 10px;
 }
 
-#wfgqmbzicb .gt_indent_3 {
+#ayqgseuuml .gt_indent_3 {
   text-indent: 15px;
 }
 
-#wfgqmbzicb .gt_indent_4 {
+#ayqgseuuml .gt_indent_4 {
   text-indent: 20px;
 }
 
-#wfgqmbzicb .gt_indent_5 {
+#ayqgseuuml .gt_indent_5 {
   text-indent: 25px;
 }
 
-#wfgqmbzicb .katex-display {
+#ayqgseuuml .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#wfgqmbzicb div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ayqgseuuml div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -4728,7 +4728,7 @@ r  &amp; = \frac{\sum_{i=1}^n (X_i - \overline{X})(Y_i - \overline{Y})}{\Big(\su
 <div class="column" style="width:50%;">
 <p>We can find the correlation coefficient and square it:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>r <span class="ot">=</span> <span class="fu">cor</span>(<span class="at">x =</span> gapm<span class="sc">$</span>life_exp, </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="fu">cor</span>(<span class="at">x =</span> gapm<span class="sc">$</span>life_exp, </span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> gapm<span class="sc">$</span>cell_phones_100, </span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">use =</span>  <span class="st">"complete.obs"</span>)</span>
 <span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>r<span class="sc">^</span><span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -4739,8 +4739,8 @@ r  &amp; = \frac{\sum_{i=1}^n (X_i - \overline{X})(Y_i - \overline{Y})}{\Big(\su
 </div><div class="column" style="width:50%;">
 <p>We can pull the coefficient of determination from the model summary:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>model1_sum <span class="ot">=</span> <span class="fu">summary</span>(model1)</span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>r_squared <span class="ot">=</span> model1_sum<span class="sc">$</span>r.squared</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>model1_sum <span class="ot">&lt;-</span> <span class="fu">summary</span>(model1)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>r_squared <span class="ot">&lt;-</span> model1_sum<span class="sc">$</span>r.squared</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>r_squared</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.2299573</code></pre>

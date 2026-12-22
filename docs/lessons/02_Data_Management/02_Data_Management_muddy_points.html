@@ -205,7 +205,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 4, 2026</p>
+      <p class="date-modified">December 21, 2026</p>
     </div>
   </div>
     
@@ -282,7 +282,7 @@ Important
 </div>
 <p>To discuss these functions below, I want to use a different dataset than what we used for examples in class. I’m hoping this allows us to see each function from a different angle. I’ll use the dataset that we used for some of the <code>ggplot</code> examples: <code>mtcars</code>. Let’s load the tidyverse and take a look at the dataset:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(tidyverse)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(mtcars)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Rows: 32
@@ -311,7 +311,7 @@ $ carb &lt;dbl&gt; 4, 4, 1, 1, 2, 1, 4, 2, 2, 4, 4, 3, 3, 3, 4, 4, 4, 1, 2, 1, 1
 <h5 class="anchored" data-anchor-id="create-another-numeric-variable-by-manipulating-other-variables">Create another numeric variable by manipulating other variables</h5>
 <p>The <code>wt</code> variable is the weight of the car in tons. Let’s say we want the full weight in pounds (lbs). I’ll create a new variable that is 1000 times (1 ton = 1000 lbs) the weight in the dataset.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>mtcars1 <span class="ot">=</span> mtcars <span class="sc">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>mtcars1 <span class="ot">&lt;-</span> mtcars <span class="sc">|&gt;</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">weight_lb =</span> wt <span class="sc">*</span> <span class="dv">1000</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(mtcars1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -334,7 +334,7 @@ $ weight_lb &lt;dbl&gt; 2620, 2875, 2320, 3215, 3440, 3460, 3570, 3190, 3150, 34
 </div>
 <p>We can also perform several mutations at the same time. Let’s say we want the weight in pounds AND the horse power per cylinder (<code>hp</code> per <code>cyl</code>). We can perform both manipulations:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>mtcars2 <span class="ot">=</span> mtcars <span class="sc">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>mtcars2 <span class="ot">&lt;-</span> mtcars <span class="sc">|&gt;</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">weight_lb =</span> wt <span class="sc">*</span> <span class="dv">1000</span>, </span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">hp_per_cyl =</span> hp<span class="sc">/</span>cyl)</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -359,7 +359,7 @@ $ hp_per_cyl &lt;dbl&gt; 18.33333, 18.33333, 23.25000, 18.33333, 21.87500, 17.50
 </div>
 <p>You can even use the same syntax if you need to change a variable that depends on a previous mutation. Let’s say I want the ratio of weight in pounds to the car’s horse power.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>mtcars3 <span class="ot">=</span> mtcars <span class="sc">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>mtcars3 <span class="ot">&lt;-</span> mtcars <span class="sc">|&gt;</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">weight_lb =</span> wt <span class="sc">*</span> <span class="dv">1000</span>, </span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">w_to_hp =</span> weight_lb <span class="sc">/</span> hp)</span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -387,7 +387,7 @@ $ w_to_hp   &lt;dbl&gt; 23.81818, 26.13636, 24.94624, 29.22727, 19.65714, 32.952
 <h5 class="anchored" data-anchor-id="create-a-categorical-variable-by-creating-cases-from-other-variables">Create a categorical variable by creating cases from other variables</h5>
 <p>Recall in class we used mutate to label the numeric values of <code>am</code> to a categorical variable <code>transmission</code>. We create a new categorical variable from a binary, numeric variable.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>mtcars4 <span class="ot">=</span> mtcars <span class="sc">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>mtcars4 <span class="ot">&lt;-</span> mtcars <span class="sc">|&gt;</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">transmission =</span> <span class="fu">case_when</span>(am <span class="sc">==</span> <span class="dv">0</span> <span class="sc">~</span> <span class="st">"automatic"</span>,</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>                                  am <span class="sc">==</span> <span class="dv">1</span> <span class="sc">~</span> <span class="st">"manual"</span>))</span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(mtcars4)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -410,7 +410,7 @@ $ transmission &lt;chr&gt; "manual", "manual", "manual", "automatic", "automatic
 </div>
 <p>We can also create a categorical variable from a continuous numeric variable. Let’s say we want to divide the miles per gallon into three categories: low, medium, and high. We can use <code>mutate()</code> and <code>case_when()</code> to do so:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>mtcars5 <span class="ot">=</span> mtcars <span class="sc">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>mtcars5 <span class="ot">&lt;-</span> mtcars <span class="sc">|&gt;</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">mpg_cat =</span> <span class="fu">case_when</span>(mpg <span class="sc">&gt;</span> <span class="dv">22</span> <span class="sc">~</span> <span class="st">"high"</span>,</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>                             mpg <span class="sc">&gt;</span> <span class="dv">15</span> <span class="sc">~</span> <span class="st">"medium"</span>, </span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>                             <span class="at">.default =</span> <span class="st">"low"</span>))</span>
@@ -436,7 +436,7 @@ $ mpg_cat &lt;chr&gt; "medium", "medium", "high", "medium", "medium", "medium", 
 </section>
 </section>
 <section id="pipe" class="level4">
-<h4 class="anchored" data-anchor-id="pipe">pipe <code>%&gt;%</code></h4>
+<h4 class="anchored" data-anchor-id="pipe">pipe <code>|&gt;</code></h4>
 <p><a href="https://www.youtube.com/watch?v=ui3VZeuN8QY&amp;list=PLiC1doDIe9rC8RgWPAWqDETE-VbKOWfWl&amp;index=2&amp;ab_channel=DataDaft">Check out the videos explanation!</a> I can’t explain it much better!!</p>
 </section>
 <section id="select-everything-but-a-certain-variable" class="level4">
@@ -463,7 +463,7 @@ $ carb &lt;dbl&gt; 4, 4, 1, 1, 2, 1, 4, 2, 2, 4, 4, 3, 3, 3, 4, 4, 4, 1, 2, 1, 1
 </div>
 <p>Now we want to keep the following variables: <code>cyl</code>, <code>mpg</code>, <code>disp</code>, and <code>qsec</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>mtcars6 <span class="ot">=</span> mtcars <span class="sc">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>mtcars6 <span class="ot">&lt;-</span> mtcars <span class="sc">|&gt;</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(mpg, cyl, disp, qsec)</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(mtcars6)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -478,7 +478,7 @@ $ qsec &lt;dbl&gt; 16.46, 17.02, 18.61, 19.44, 17.02, 20.22, 15.84, 20.00, 22.90
 <p>In this case there was less typing to ID the variables we wanted to keep, so we inputted the column names. If we wanted to ID the variables we wanted to remove, what variables would identify to get the same remaining variables that are in <code>mtcars6</code>?</p>
 <p>So we want to remove the following variables:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>mtcars7 <span class="ot">=</span> mtcars <span class="sc">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>mtcars7 <span class="ot">&lt;-</span> mtcars <span class="sc">|&gt;</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>hp, <span class="sc">-</span>drat, <span class="sc">-</span>wt, <span class="sc">-</span>vs, <span class="sc">-</span>am, <span class="sc">-</span>gear, <span class="sc">-</span>carb)</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(mtcars7)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -503,7 +503,7 @@ $ qsec &lt;dbl&gt; 16.46, 17.02, 18.61, 19.44, 17.02, 20.22, 15.84, 20.00, 22.90
 <div class="callout-body-container callout-body">
 <p>When we are removing several variables, we can combine them into a vector to remove:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>mtcars8 <span class="ot">=</span> mtcars <span class="sc">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>mtcars8 <span class="ot">&lt;-</span> mtcars <span class="sc">|&gt;</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span><span class="fu">c</span>(hp, drat, wt, vs, am, gear, carb))</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(mtcars8)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -524,18 +524,21 @@ $ qsec &lt;dbl&gt; 16.46, 17.02, 18.61, 19.44, 17.02, 20.22, 15.84, 20.00, 22.90
 <p>I want to address the function with the faculty dataset from class.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Note, I've put the data in a folder "data" that is in the same folder as this page's file</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>staff <span class="ot">=</span> <span class="fu">read_csv</span>(<span class="fu">here</span>(<span class="st">"data/instructional-staff.csv"</span>))</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>staff <span class="ot">&lt;-</span> <span class="fu">import</span>(<span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"instructional-staff.csv"</span>), <span class="at">header=</span>T)</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>staff</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5 × 12
-  faculty_type    `1975` `1989` `1993` `1995` `1999` `2001` `2003` `2005` `2007`
-  &lt;chr&gt;            &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;
-1 Full-Time Tenu…   29     27.6   25     24.8   21.8   20.3   19.3   17.8   17.2
-2 Full-Time Tenu…   16.1   11.4   10.2    9.6    8.9    9.2    8.8    8.2    8  
-3 Full-Time Non-…   10.3   14.1   13.6   13.6   15.2   15.5   15     14.8   14.9
-4 Part-Time Facu…   24     30.4   33.1   33.2   35.5   36     37     39.3   40.5
-5 Graduate Stude…   20.5   16.5   18.1   18.8   18.7   19     20     19.9   19.5
-# ℹ 2 more variables: `2009` &lt;dbl&gt;, `2011` &lt;dbl&gt;</code></pre>
+<pre><code>                        faculty_type 1975 1989 1993 1995 1999 2001 2003 2005
+1          Full-Time Tenured Faculty 29.0 27.6 25.0 24.8 21.8 20.3 19.3 17.8
+2     Full-Time Tenure-Track Faculty 16.1 11.4 10.2  9.6  8.9  9.2  8.8  8.2
+3 Full-Time Non-Tenure-Track Faculty 10.3 14.1 13.6 13.6 15.2 15.5 15.0 14.8
+4                  Part-Time Faculty 24.0 30.4 33.1 33.2 35.5 36.0 37.0 39.3
+5         Graduate Student Employees 20.5 16.5 18.1 18.8 18.7 19.0 20.0 19.9
+  2007 2009 2011
+1 17.2 16.8 16.7
+2  8.0  7.6  7.4
+3 14.9 15.1 15.4
+4 40.5 41.1 41.3
+5 19.5 19.4 19.3</code></pre>
 </div>
 </div>
 <p>Note that I am not using <code>glimpse()</code> here because we only have 5 rows corresponding to the faculty type. What would a glimpse of the data look like?</p>
@@ -561,28 +564,26 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
 <p>Both views are indicators that the dataset is in a “wide” format where each year has its own column. We want our data to be in a tidy format, which means each column is a variable and each cell has a value. However, the years are actually values for a variable “year.” By using <code>pivot_longer()</code>, we can tell R to take those columns for years and make them their own column where year is the value. That means for a year like 1975, there are five numbers corresponding to the five faculty types. Those five numbers are the percentage of the specific faculty type in that year. So we want to end with columns: faculty type, year, and percentage.</p>
 <p>To start with an easier implementation of <code>pivot_longer()</code>, let’s remove the faculty type using <code>select()</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>staff2 <span class="ot">=</span> staff <span class="sc">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>staff2 <span class="ot">&lt;-</span> staff <span class="sc">|&gt;</span></span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>faculty_type)</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>staff2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5 × 11
-  `1975` `1989` `1993` `1995` `1999` `2001` `2003` `2005` `2007` `2009` `2011`
-   &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;
-1   29     27.6   25     24.8   21.8   20.3   19.3   17.8   17.2   16.8   16.7
-2   16.1   11.4   10.2    9.6    8.9    9.2    8.8    8.2    8      7.6    7.4
-3   10.3   14.1   13.6   13.6   15.2   15.5   15     14.8   14.9   15.1   15.4
-4   24     30.4   33.1   33.2   35.5   36     37     39.3   40.5   41.1   41.3
-5   20.5   16.5   18.1   18.8   18.7   19     20     19.9   19.5   19.4   19.3</code></pre>
+<pre><code>  1975 1989 1993 1995 1999 2001 2003 2005 2007 2009 2011
+1 29.0 27.6 25.0 24.8 21.8 20.3 19.3 17.8 17.2 16.8 16.7
+2 16.1 11.4 10.2  9.6  8.9  9.2  8.8  8.2  8.0  7.6  7.4
+3 10.3 14.1 13.6 13.6 15.2 15.5 15.0 14.8 14.9 15.1 15.4
+4 24.0 30.4 33.1 33.2 35.5 36.0 37.0 39.3 40.5 41.1 41.3
+5 20.5 16.5 18.1 18.8 18.7 19.0 20.0 19.9 19.5 19.4 19.3</code></pre>
 </div>
 </div>
 <p>Now we can pivot the years! We first identify the columns that we want to pivot. To pivot all the columns, we say <code>cols = everything()</code>. <code>pivot_longer()</code> knows you want the column names to now become values of a variable, but it does not know what to call that variable. So now we identify the new variable name of the column that will contain all the years (our old column names). We identify the new variable name with: <code>names_to</code>. Finally, we need to adress the old cell values that were under each year in our wide dataset. Those cell values will make up a new column/variable. Remember that each year had 5 values underneath it, so we need to include all 55 cell values. Similar to <code>names_to</code>, we need to identify the new column names for all those values. We use <code>values_to</code> to identify the column name for the cell values of our old wide formatted data.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>staff_long <span class="ot">=</span> staff2 <span class="sc">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>staff_long <span class="ot">&lt;-</span> staff2 <span class="sc">|&gt;</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">everything</span>(),    <span class="co"># columns to pivot</span></span>
 <span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"year"</span>,       <span class="co"># name of new column for variable names</span></span>
 <span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"percentage"</span> <span class="co"># name of new column for values</span></span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">percentage =</span> <span class="fu">as.numeric</span>(percentage))</span>
 <span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(staff_long, <span class="dv">20</span>) <span class="co"># I'm asking R to show me the first 20 rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -614,7 +615,7 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
 </div>
 <p>I included the first 20 rows so we could see that the years repeat. This is because there were 5 percentages for each year. While this is in the desired long format, we now see that we’re missing the information on faculty type. Each percentage in each year corresponded to a specific faculty type:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>staff_long <span class="sc">%&gt;%</span> <span class="fu">filter</span>(year <span class="sc">==</span> <span class="dv">1975</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>staff_long <span class="sc">|&gt;</span> <span class="fu">filter</span>(year <span class="sc">==</span> <span class="dv">1975</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 2
   year  percentage
@@ -631,25 +632,28 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>staff</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5 × 12
-  faculty_type    `1975` `1989` `1993` `1995` `1999` `2001` `2003` `2005` `2007`
-  &lt;chr&gt;            &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;
-1 Full-Time Tenu…   29     27.6   25     24.8   21.8   20.3   19.3   17.8   17.2
-2 Full-Time Tenu…   16.1   11.4   10.2    9.6    8.9    9.2    8.8    8.2    8  
-3 Full-Time Non-…   10.3   14.1   13.6   13.6   15.2   15.5   15     14.8   14.9
-4 Part-Time Facu…   24     30.4   33.1   33.2   35.5   36     37     39.3   40.5
-5 Graduate Stude…   20.5   16.5   18.1   18.8   18.7   19     20     19.9   19.5
-# ℹ 2 more variables: `2009` &lt;dbl&gt;, `2011` &lt;dbl&gt;</code></pre>
+<pre><code>                        faculty_type 1975 1989 1993 1995 1999 2001 2003 2005
+1          Full-Time Tenured Faculty 29.0 27.6 25.0 24.8 21.8 20.3 19.3 17.8
+2     Full-Time Tenure-Track Faculty 16.1 11.4 10.2  9.6  8.9  9.2  8.8  8.2
+3 Full-Time Non-Tenure-Track Faculty 10.3 14.1 13.6 13.6 15.2 15.5 15.0 14.8
+4                  Part-Time Faculty 24.0 30.4 33.1 33.2 35.5 36.0 37.0 39.3
+5         Graduate Student Employees 20.5 16.5 18.1 18.8 18.7 19.0 20.0 19.9
+  2007 2009 2011
+1 17.2 16.8 16.7
+2  8.0  7.6  7.4
+3 14.9 15.1 15.4
+4 40.5 41.1 41.3
+5 19.5 19.4 19.3</code></pre>
 </div>
 </div>
 <p>Now we can implement <code>pivot_longer()</code>. We will identify the columns we want to pivot as column 2 through 12 so we exclude the faculty type from the pivoting. BUT the really nice thing is that <code>pivot_longer()</code> will remember the percentages that correspond to a specific combination of faculty type and year! Let’s try it again:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>staff_long2 <span class="ot">=</span> staff <span class="sc">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>staff_long2 <span class="ot">&lt;-</span> staff <span class="sc">|&gt;</span></span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">12</span>,    <span class="co"># columns to pivot</span></span>
 <span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"year"</span>,       <span class="co"># name of new column for variable names</span></span>
 <span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"percentage"</span> <span class="co"># name of new column for values</span></span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">percentage =</span> <span class="fu">as.numeric</span>(percentage))</span>
 <span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(staff_long2, <span class="dv">20</span>) <span class="co"># I'm asking R to show me the first 20 rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -684,12 +688,12 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
 <li>In this one, we name the column years. It’s like 2:12, but it’s helpful when it’s hard to see what number the column is. Also, this is a special case because the columns are numbers, so we need to use ’ to wrap around the year. In the <code>mtcars</code> dataset, a similar approach would be <code>cyl:vs</code> to select all the variables between <code>cyl</code> and <code>vs</code>. You can also make a vector of variable names if they are not next to each other.</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>staff_long3 <span class="ot">=</span> staff <span class="sc">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>staff_long3 <span class="ot">&lt;-</span> staff <span class="sc">|&gt;</span></span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
 <span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="st">'1975'</span><span class="sc">:</span><span class="st">'2011'</span>,    <span class="co"># columns to pivot</span></span>
 <span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"year"</span>,       <span class="co"># name of new column for variable names</span></span>
 <span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"percentage"</span> <span class="co"># name of new column for values</span></span>
-<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">percentage =</span> <span class="fu">as.numeric</span>(percentage))</span>
 <span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(staff_long3, <span class="dv">20</span>) <span class="co"># I'm asking R to show me the first 20 rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -723,12 +727,12 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
 <li>This one is the same as our in-class code. We “remove” faculty type from our identified columns</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>staff_long4 <span class="ot">=</span> staff <span class="sc">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>staff_long4 <span class="ot">&lt;-</span> staff <span class="sc">|&gt;</span></span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="sc">-</span>faculty_type,    <span class="co"># columns to pivot</span></span>
 <span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"year"</span>,       <span class="co"># name of new column for variable names</span></span>
 <span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"percentage"</span> <span class="co"># name of new column for values</span></span>
-<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">percentage =</span> <span class="fu">as.numeric</span>(percentage))</span>
 <span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(staff_long4, <span class="dv">20</span>) <span class="co"># I'm asking R to show me the first 20 rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -770,40 +774,44 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
 <p>So turns out, it worked!!</p>
 <p>Here’s the code:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)  <span class="do">## Need to load to use selec() and %&gt;%</span></span>
-<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gtsummary)  <span class="do">## Needed package for tbl_summary()</span></span>
-<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<span class="st">"dds.discr"</span>)</span>
-<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>dds.discr1 <span class="ot">=</span> dds.discr <span class="sc">%&gt;%</span> </span>
-<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">SAB =</span> gender, </span>
-<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>         <span class="at">R_E =</span> ethnicity)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  tidyverse, <span class="do">## Need to load to use selec() and the pipe</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>  gtsummary, <span class="do">## Needed package for tbl_summary()</span></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>  rio,</span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>  here</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<span class="st">"dds.discr"</span>)</span>
 <span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a>dds.discr1 <span class="sc">%&gt;%</span></span>
-<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>id, <span class="sc">-</span>age.cohort) <span class="sc">%&gt;%</span></span>
-<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tbl_summary</span>(<span class="at">label =</span> <span class="fu">c</span>(age <span class="sc">~</span> <span class="st">"Age"</span>, </span>
-<span id="cb39-13"><a href="#cb39-13" aria-hidden="true" tabindex="-1"></a>                        R_E <span class="sc">~</span> <span class="st">"Race/Ethnicity"</span>, </span>
-<span id="cb39-14"><a href="#cb39-14" aria-hidden="true" tabindex="-1"></a>                        SAB <span class="sc">~</span> <span class="st">"Sex Assigned at Birth"</span>, </span>
-<span id="cb39-15"><a href="#cb39-15" aria-hidden="true" tabindex="-1"></a>                        expenditures <span class="sc">~</span> <span class="st">"Expenditures"</span>) ,</span>
-<span id="cb39-16"><a href="#cb39-16" aria-hidden="true" tabindex="-1"></a>              <span class="at">statistic =</span> <span class="fu">list</span>(<span class="fu">all_continuous</span>() <span class="sc">~</span> <span class="st">"{mean} ({sd})"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a>dds.discr1 <span class="ot">&lt;-</span> dds.discr <span class="sc">|&gt;</span> </span>
+<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">SAB =</span> gender, </span>
+<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a>         <span class="at">R_E =</span> ethnicity)</span>
+<span id="cb39-13"><a href="#cb39-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-14"><a href="#cb39-14" aria-hidden="true" tabindex="-1"></a>dds.discr1 <span class="sc">|&gt;</span></span>
+<span id="cb39-15"><a href="#cb39-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>id, <span class="sc">-</span>age.cohort) <span class="sc">|&gt;</span></span>
+<span id="cb39-16"><a href="#cb39-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tbl_summary</span>(<span class="at">label =</span> <span class="fu">c</span>(age <span class="sc">~</span> <span class="st">"Age"</span>, </span>
+<span id="cb39-17"><a href="#cb39-17" aria-hidden="true" tabindex="-1"></a>                        R_E <span class="sc">~</span> <span class="st">"Race/Ethnicity"</span>, </span>
+<span id="cb39-18"><a href="#cb39-18" aria-hidden="true" tabindex="-1"></a>                        SAB <span class="sc">~</span> <span class="st">"Sex Assigned at Birth"</span>, </span>
+<span id="cb39-19"><a href="#cb39-19" aria-hidden="true" tabindex="-1"></a>                        expenditures <span class="sc">~</span> <span class="st">"Expenditures"</span>) ,</span>
+<span id="cb39-20"><a href="#cb39-20" aria-hidden="true" tabindex="-1"></a>              <span class="at">statistic =</span> <span class="fu">list</span>(<span class="fu">all_continuous</span>() <span class="sc">~</span> <span class="st">"{mean} ({sd})"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="nclnddmvzt" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#nclnddmvzt table {
+<div id="bphcvzuzsb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#bphcvzuzsb table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#nclnddmvzt thead, #nclnddmvzt tbody, #nclnddmvzt tfoot, #nclnddmvzt tr, #nclnddmvzt td, #nclnddmvzt th {
+#bphcvzuzsb thead, #bphcvzuzsb tbody, #bphcvzuzsb tfoot, #bphcvzuzsb tr, #bphcvzuzsb td, #bphcvzuzsb th {
   border-style: none;
 }
 
-#nclnddmvzt p {
+#bphcvzuzsb p {
   margin: 0;
   padding: 0;
 }
 
-#nclnddmvzt .gt_table {
+#bphcvzuzsb .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -829,12 +837,12 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
   border-left-color: #D3D3D3;
 }
 
-#nclnddmvzt .gt_caption {
+#bphcvzuzsb .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#nclnddmvzt .gt_title {
+#bphcvzuzsb .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -846,7 +854,7 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
   border-bottom-width: 0;
 }
 
-#nclnddmvzt .gt_subtitle {
+#bphcvzuzsb .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -858,7 +866,7 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
   border-top-width: 0;
 }
 
-#nclnddmvzt .gt_heading {
+#bphcvzuzsb .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -870,13 +878,13 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#nclnddmvzt .gt_bottom_border {
+#bphcvzuzsb .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#nclnddmvzt .gt_col_headings {
+#bphcvzuzsb .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -891,7 +899,7 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#nclnddmvzt .gt_col_heading {
+#bphcvzuzsb .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -911,7 +919,7 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
   overflow-x: hidden;
 }
 
-#nclnddmvzt .gt_column_spanner_outer {
+#bphcvzuzsb .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -923,15 +931,15 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
   padding-right: 4px;
 }
 
-#nclnddmvzt .gt_column_spanner_outer:first-child {
+#bphcvzuzsb .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#nclnddmvzt .gt_column_spanner_outer:last-child {
+#bphcvzuzsb .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#nclnddmvzt .gt_column_spanner {
+#bphcvzuzsb .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -943,11 +951,11 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
   width: 100%;
 }
 
-#nclnddmvzt .gt_spanner_row {
+#bphcvzuzsb .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#nclnddmvzt .gt_group_heading {
+#bphcvzuzsb .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -973,7 +981,7 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
   text-align: left;
 }
 
-#nclnddmvzt .gt_empty_group_heading {
+#bphcvzuzsb .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -988,15 +996,15 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
   vertical-align: middle;
 }
 
-#nclnddmvzt .gt_from_md > :first-child {
+#bphcvzuzsb .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#nclnddmvzt .gt_from_md > :last-child {
+#bphcvzuzsb .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#nclnddmvzt .gt_row {
+#bphcvzuzsb .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1015,7 +1023,7 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
   overflow-x: hidden;
 }
 
-#nclnddmvzt .gt_stub {
+#bphcvzuzsb .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1028,7 +1036,7 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
   padding-right: 5px;
 }
 
-#nclnddmvzt .gt_stub_row_group {
+#bphcvzuzsb .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1042,15 +1050,15 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
   vertical-align: top;
 }
 
-#nclnddmvzt .gt_row_group_first td {
+#bphcvzuzsb .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#nclnddmvzt .gt_row_group_first th {
+#bphcvzuzsb .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#nclnddmvzt .gt_summary_row {
+#bphcvzuzsb .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1060,16 +1068,16 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
   padding-right: 5px;
 }
 
-#nclnddmvzt .gt_first_summary_row {
+#bphcvzuzsb .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#nclnddmvzt .gt_first_summary_row.thick {
+#bphcvzuzsb .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#nclnddmvzt .gt_last_summary_row {
+#bphcvzuzsb .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1079,7 +1087,7 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#nclnddmvzt .gt_grand_summary_row {
+#bphcvzuzsb .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1089,7 +1097,7 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
   padding-right: 5px;
 }
 
-#nclnddmvzt .gt_first_grand_summary_row {
+#bphcvzuzsb .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1099,7 +1107,7 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
   border-top-color: #D3D3D3;
 }
 
-#nclnddmvzt .gt_last_grand_summary_row_top {
+#bphcvzuzsb .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1109,11 +1117,11 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#nclnddmvzt .gt_striped {
+#bphcvzuzsb .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#nclnddmvzt .gt_table_body {
+#bphcvzuzsb .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1122,7 +1130,7 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#nclnddmvzt .gt_footnotes {
+#bphcvzuzsb .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1136,7 +1144,7 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#nclnddmvzt .gt_footnote {
+#bphcvzuzsb .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1145,7 +1153,7 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
   padding-right: 5px;
 }
 
-#nclnddmvzt .gt_sourcenotes {
+#bphcvzuzsb .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1159,7 +1167,7 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#nclnddmvzt .gt_sourcenote {
+#bphcvzuzsb .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1167,72 +1175,72 @@ $ `2011`       &lt;dbl&gt; 16.7, 7.4, 15.4, 41.3, 19.3</code></pre>
   padding-right: 5px;
 }
 
-#nclnddmvzt .gt_left {
+#bphcvzuzsb .gt_left {
   text-align: left;
 }
 
-#nclnddmvzt .gt_center {
+#bphcvzuzsb .gt_center {
   text-align: center;
 }
 
-#nclnddmvzt .gt_right {
+#bphcvzuzsb .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#nclnddmvzt .gt_font_normal {
+#bphcvzuzsb .gt_font_normal {
   font-weight: normal;
 }
 
-#nclnddmvzt .gt_font_bold {
+#bphcvzuzsb .gt_font_bold {
   font-weight: bold;
 }
 
-#nclnddmvzt .gt_font_italic {
+#bphcvzuzsb .gt_font_italic {
   font-style: italic;
 }
 
-#nclnddmvzt .gt_super {
+#bphcvzuzsb .gt_super {
   font-size: 65%;
 }
 
-#nclnddmvzt .gt_footnote_marks {
+#bphcvzuzsb .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#nclnddmvzt .gt_asterisk {
+#bphcvzuzsb .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#nclnddmvzt .gt_indent_1 {
+#bphcvzuzsb .gt_indent_1 {
   text-indent: 5px;
 }
 
-#nclnddmvzt .gt_indent_2 {
+#bphcvzuzsb .gt_indent_2 {
   text-indent: 10px;
 }
 
-#nclnddmvzt .gt_indent_3 {
+#bphcvzuzsb .gt_indent_3 {
   text-indent: 15px;
 }
 
-#nclnddmvzt .gt_indent_4 {
+#bphcvzuzsb .gt_indent_4 {
   text-indent: 20px;
 }
 
-#nclnddmvzt .gt_indent_5 {
+#bphcvzuzsb .gt_indent_5 {
   text-indent: 25px;
 }
 
-#nclnddmvzt .katex-display {
+#bphcvzuzsb .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#nclnddmvzt div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#bphcvzuzsb div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>

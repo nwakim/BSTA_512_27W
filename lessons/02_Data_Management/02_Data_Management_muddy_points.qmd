@@ -13,7 +13,22 @@ editor_options:
 #| echo: false
 #| message: false
 
-pacman::p_load(here)
+pacman::p_load(
+  tidyverse,
+  rstatix,
+  broom,
+  gt,
+  janitor,
+  readxl,
+  gridExtra,
+  ggfortify, # autoplot(model)
+  gtsummary,
+  describedata, # gladder()
+  haven,
+  here,
+  Sleuth3,
+  rio
+)
 ```
 
 ## Muddy points Winter 2026
@@ -172,7 +187,7 @@ I want to address the function with the faculty dataset from class.
 #| message: false
 
 # Note, I've put the data in a folder "data" that is in the same folder as this page's file
-staff <- import(here("data", "instructional-staff.csv"))
+staff <- import(here("data", "instructional-staff.csv"), header=T)
 staff
 ```
 

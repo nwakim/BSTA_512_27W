@@ -643,10 +643,10 @@ SSY &amp;= SSR + SSE
 <li><p>Using our simple linear regression model as an example:</p></li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>slr1 <span class="ot">&lt;-</span> gapm <span class="sc">%&gt;%</span> </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>slr1 <span class="ot">&lt;-</span> gapm <span class="sc">|&gt;</span> </span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">lm</span>(<span class="at">formula =</span> life_exp <span class="sc">~</span> cell_phones_100)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>aug_slr1 <span class="ot">=</span> <span class="fu">augment</span>(slr1)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>SS_dev_slr <span class="ot">=</span> gapm <span class="sc">%&gt;%</span> <span class="fu">select</span>(life_exp) <span class="sc">%&gt;%</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>aug_slr1 <span class="ot">&lt;-</span> <span class="fu">augment</span>(slr1)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>SS_dev_slr <span class="ot">&lt;-</span> gapm <span class="sc">|&gt;</span> <span class="fu">select</span>(life_exp) <span class="sc">|&gt;</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">SSY_dev =</span> life_exp <span class="sc">-</span> <span class="fu">mean</span>(life_exp),</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>         <span class="at">y_hat =</span> aug_slr1<span class="sc">$</span>.fitted, </span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>         <span class="at">SSR_dev =</span> y_hat <span class="sc">-</span> <span class="fu">mean</span>(life_exp), </span>
@@ -658,9 +658,9 @@ SSY &amp;= SSR + SSE
 <div class="cell">
 <details class="code-fold">
 <summary>Code to make the below plots</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>SSY_plot <span class="ot">=</span> <span class="fu">ggplot</span>(SS_dev_slr, <span class="fu">aes</span>(SSY_dev)) <span class="sc">+</span> <span class="fu">geom_histogram</span>() <span class="sc">+</span> <span class="fu">xlim</span>(<span class="sc">-</span><span class="dv">30</span>, <span class="dv">30</span>) <span class="sc">+</span> <span class="fu">ylim</span>(<span class="dv">0</span>, <span class="dv">35</span>) <span class="sc">+</span> <span class="fu">xlab</span>(<span class="fu">expression</span>(Y[i] <span class="sc">-</span> <span class="fu">bar</span>(Y)))</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>SSR_plot <span class="ot">=</span> <span class="fu">ggplot</span>(SS_dev_slr, <span class="fu">aes</span>(SSR_dev)) <span class="sc">+</span> <span class="fu">geom_histogram</span>() <span class="sc">+</span> <span class="fu">xlim</span>(<span class="sc">-</span><span class="dv">30</span>, <span class="dv">30</span>) <span class="sc">+</span> <span class="fu">ylim</span>(<span class="dv">0</span>, <span class="dv">35</span>) <span class="sc">+</span><span class="fu">xlab</span>(<span class="fu">expression</span>(<span class="fu">hat</span>(Y)[i] <span class="sc">-</span> <span class="fu">bar</span>(Y)))</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>SSE_plot <span class="ot">=</span> <span class="fu">ggplot</span>(SS_dev_slr, <span class="fu">aes</span>(SSE_dev)) <span class="sc">+</span> <span class="fu">geom_histogram</span>() <span class="sc">+</span> <span class="fu">xlim</span>(<span class="sc">-</span><span class="dv">30</span>, <span class="dv">30</span>) <span class="sc">+</span> <span class="fu">ylim</span>(<span class="dv">0</span>, <span class="dv">35</span>) <span class="sc">+</span> <span class="fu">xlab</span>(<span class="fu">expression</span>(Y[i] <span class="sc">-</span> <span class="fu">hat</span>(Y)[i]))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>SSY_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(SS_dev_slr, <span class="fu">aes</span>(SSY_dev)) <span class="sc">+</span> <span class="fu">geom_histogram</span>() <span class="sc">+</span> <span class="fu">xlim</span>(<span class="sc">-</span><span class="dv">30</span>, <span class="dv">30</span>) <span class="sc">+</span> <span class="fu">ylim</span>(<span class="dv">0</span>, <span class="dv">35</span>) <span class="sc">+</span> <span class="fu">xlab</span>(<span class="fu">expression</span>(Y[i] <span class="sc">-</span> <span class="fu">bar</span>(Y)))</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>SSR_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(SS_dev_slr, <span class="fu">aes</span>(SSR_dev)) <span class="sc">+</span> <span class="fu">geom_histogram</span>() <span class="sc">+</span> <span class="fu">xlim</span>(<span class="sc">-</span><span class="dv">30</span>, <span class="dv">30</span>) <span class="sc">+</span> <span class="fu">ylim</span>(<span class="dv">0</span>, <span class="dv">35</span>) <span class="sc">+</span><span class="fu">xlab</span>(<span class="fu">expression</span>(<span class="fu">hat</span>(Y)[i] <span class="sc">-</span> <span class="fu">bar</span>(Y)))</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>SSE_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(SS_dev_slr, <span class="fu">aes</span>(SSE_dev)) <span class="sc">+</span> <span class="fu">geom_histogram</span>() <span class="sc">+</span> <span class="fu">xlim</span>(<span class="sc">-</span><span class="dv">30</span>, <span class="dv">30</span>) <span class="sc">+</span> <span class="fu">ylim</span>(<span class="dv">0</span>, <span class="dv">35</span>) <span class="sc">+</span> <span class="fu">xlab</span>(<span class="fu">expression</span>(Y[i] <span class="sc">-</span> <span class="fu">hat</span>(Y)[i]))</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">grid.arrange</span>(SSY_plot, SSR_plot, SSE_plot, <span class="at">nrow =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
@@ -717,10 +717,10 @@ SSY &amp;= SSR + SSE
 <li><p>Using our simple linear regression model as an example:</p></li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>mlr1 <span class="ot">&lt;-</span> gapm <span class="sc">%&gt;%</span> </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>mlr1 <span class="ot">&lt;-</span> gapm <span class="sc">|&gt;</span> </span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">lm</span>(<span class="at">formula =</span> life_exp <span class="sc">~</span> cell_phones_100 <span class="sc">+</span> vax_rate)</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>aug_mlr1 <span class="ot">=</span> <span class="fu">augment</span>(mlr1)</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>SS_df <span class="ot">=</span> gapm <span class="sc">%&gt;%</span> <span class="fu">select</span>(life_exp) <span class="sc">%&gt;%</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>aug_mlr1 <span class="ot">&lt;-</span> <span class="fu">augment</span>(mlr1)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>SS_df <span class="ot">&lt;-</span> gapm <span class="sc">|&gt;</span> <span class="fu">select</span>(life_exp) <span class="sc">|&gt;</span></span>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">SSY_dev =</span> life_exp <span class="sc">-</span> <span class="fu">mean</span>(life_exp),</span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>         <span class="at">y_hat =</span> aug_mlr1<span class="sc">$</span>.fitted, </span>
 <span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>         <span class="at">SSR_dev =</span> y_hat <span class="sc">-</span> <span class="fu">mean</span>(life_exp), </span>
@@ -732,9 +732,9 @@ SSY &amp;= SSR + SSE
 <div class="cell">
 <details class="code-fold">
 <summary>Code to make the below plots</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>SSY_plot <span class="ot">=</span> <span class="fu">ggplot</span>(SS_df, <span class="fu">aes</span>(SSY_dev)) <span class="sc">+</span> <span class="fu">geom_histogram</span>() <span class="sc">+</span> <span class="fu">xlim</span>(<span class="sc">-</span><span class="dv">30</span>, <span class="dv">30</span>) <span class="sc">+</span> <span class="fu">ylim</span>(<span class="dv">0</span>, <span class="dv">35</span>) <span class="sc">+</span> <span class="fu">xlab</span>(<span class="fu">expression</span>(Y[i] <span class="sc">-</span> <span class="fu">bar</span>(Y)))</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>SSR_plot <span class="ot">=</span> <span class="fu">ggplot</span>(SS_df, <span class="fu">aes</span>(SSR_dev)) <span class="sc">+</span> <span class="fu">geom_histogram</span>() <span class="sc">+</span> <span class="fu">xlim</span>(<span class="sc">-</span><span class="dv">30</span>, <span class="dv">30</span>) <span class="sc">+</span> <span class="fu">ylim</span>(<span class="dv">0</span>, <span class="dv">35</span>) <span class="sc">+</span><span class="fu">xlab</span>(<span class="fu">expression</span>(<span class="fu">hat</span>(Y)[i] <span class="sc">-</span> <span class="fu">bar</span>(Y)))</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>SSE_plot <span class="ot">=</span> <span class="fu">ggplot</span>(SS_df, <span class="fu">aes</span>(SSE_dev)) <span class="sc">+</span> <span class="fu">geom_histogram</span>() <span class="sc">+</span> <span class="fu">xlim</span>(<span class="sc">-</span><span class="dv">30</span>, <span class="dv">30</span>) <span class="sc">+</span> <span class="fu">ylim</span>(<span class="dv">0</span>, <span class="dv">35</span>) <span class="sc">+</span> <span class="fu">xlab</span>(<span class="fu">expression</span>(Y[i] <span class="sc">-</span> <span class="fu">hat</span>(Y)[i]))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>SSY_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(SS_df, <span class="fu">aes</span>(SSY_dev)) <span class="sc">+</span> <span class="fu">geom_histogram</span>() <span class="sc">+</span> <span class="fu">xlim</span>(<span class="sc">-</span><span class="dv">30</span>, <span class="dv">30</span>) <span class="sc">+</span> <span class="fu">ylim</span>(<span class="dv">0</span>, <span class="dv">35</span>) <span class="sc">+</span> <span class="fu">xlab</span>(<span class="fu">expression</span>(Y[i] <span class="sc">-</span> <span class="fu">bar</span>(Y)))</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>SSR_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(SS_df, <span class="fu">aes</span>(SSR_dev)) <span class="sc">+</span> <span class="fu">geom_histogram</span>() <span class="sc">+</span> <span class="fu">xlim</span>(<span class="sc">-</span><span class="dv">30</span>, <span class="dv">30</span>) <span class="sc">+</span> <span class="fu">ylim</span>(<span class="dv">0</span>, <span class="dv">35</span>) <span class="sc">+</span><span class="fu">xlab</span>(<span class="fu">expression</span>(<span class="fu">hat</span>(Y)[i] <span class="sc">-</span> <span class="fu">bar</span>(Y)))</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>SSE_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(SS_df, <span class="fu">aes</span>(SSE_dev)) <span class="sc">+</span> <span class="fu">geom_histogram</span>() <span class="sc">+</span> <span class="fu">xlim</span>(<span class="sc">-</span><span class="dv">30</span>, <span class="dv">30</span>) <span class="sc">+</span> <span class="fu">ylim</span>(<span class="dv">0</span>, <span class="dv">35</span>) <span class="sc">+</span> <span class="fu">xlab</span>(<span class="fu">expression</span>(Y[i] <span class="sc">-</span> <span class="fu">hat</span>(Y)[i]))</span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">grid.arrange</span>(SSY_plot, SSR_plot, SSE_plot, <span class="at">nrow =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
@@ -914,26 +914,26 @@ F = \dfrac{\frac{SSE_{red} - SSE_{full}}{df_{red} - df_{full}}}{\frac{SSE_{full}
 <p>New population model for example:</p>
 <p><span class="math display">\[\text{LE} = \beta_0 + \beta_1 \text{CP} + \beta_2 \text{VR} + \epsilon\]</span></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>mlr1 <span class="ot">&lt;-</span> gapm <span class="sc">%&gt;%</span> <span class="fu">lm</span>(<span class="at">formula =</span> life_exp <span class="sc">~</span> cell_phones_100 <span class="sc">+</span> vax_rate)</span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(mlr1, <span class="at">conf.int=</span>T) <span class="sc">%&gt;%</span> <span class="fu">gt</span>() <span class="sc">%&gt;%</span> <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">35</span>) <span class="sc">%&gt;%</span> <span class="fu">fmt_number</span>(<span class="at">decimals =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>mlr1 <span class="ot">&lt;-</span> gapm <span class="sc">|&gt;</span> <span class="fu">lm</span>(<span class="at">formula =</span> life_exp <span class="sc">~</span> cell_phones_100 <span class="sc">+</span> vax_rate)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(mlr1, <span class="at">conf.int=</span>T) <span class="sc">|&gt;</span> <span class="fu">gt</span>() <span class="sc">|&gt;</span> <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">35</span>) <span class="sc">|&gt;</span> <span class="fu">fmt_number</span>(<span class="at">decimals =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="qbvevphxnj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#qbvevphxnj table {
+<div id="lkcrwifktq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#lkcrwifktq table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#qbvevphxnj thead, #qbvevphxnj tbody, #qbvevphxnj tfoot, #qbvevphxnj tr, #qbvevphxnj td, #qbvevphxnj th {
+#lkcrwifktq thead, #lkcrwifktq tbody, #lkcrwifktq tfoot, #lkcrwifktq tr, #lkcrwifktq td, #lkcrwifktq th {
   border-style: none;
 }
 
-#qbvevphxnj p {
+#lkcrwifktq p {
   margin: 0;
   padding: 0;
 }
 
-#qbvevphxnj .gt_table {
+#lkcrwifktq .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -959,12 +959,12 @@ F = \dfrac{\frac{SSE_{red} - SSE_{full}}{df_{red} - df_{full}}}{\frac{SSE_{full}
   border-left-color: #D3D3D3;
 }
 
-#qbvevphxnj .gt_caption {
+#lkcrwifktq .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#qbvevphxnj .gt_title {
+#lkcrwifktq .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -976,7 +976,7 @@ F = \dfrac{\frac{SSE_{red} - SSE_{full}}{df_{red} - df_{full}}}{\frac{SSE_{full}
   border-bottom-width: 0;
 }
 
-#qbvevphxnj .gt_subtitle {
+#lkcrwifktq .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -988,7 +988,7 @@ F = \dfrac{\frac{SSE_{red} - SSE_{full}}{df_{red} - df_{full}}}{\frac{SSE_{full}
   border-top-width: 0;
 }
 
-#qbvevphxnj .gt_heading {
+#lkcrwifktq .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1000,13 +1000,13 @@ F = \dfrac{\frac{SSE_{red} - SSE_{full}}{df_{red} - df_{full}}}{\frac{SSE_{full}
   border-right-color: #D3D3D3;
 }
 
-#qbvevphxnj .gt_bottom_border {
+#lkcrwifktq .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#qbvevphxnj .gt_col_headings {
+#lkcrwifktq .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1021,7 +1021,7 @@ F = \dfrac{\frac{SSE_{red} - SSE_{full}}{df_{red} - df_{full}}}{\frac{SSE_{full}
   border-right-color: #D3D3D3;
 }
 
-#qbvevphxnj .gt_col_heading {
+#lkcrwifktq .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1041,7 +1041,7 @@ F = \dfrac{\frac{SSE_{red} - SSE_{full}}{df_{red} - df_{full}}}{\frac{SSE_{full}
   overflow-x: hidden;
 }
 
-#qbvevphxnj .gt_column_spanner_outer {
+#lkcrwifktq .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1053,15 +1053,15 @@ F = \dfrac{\frac{SSE_{red} - SSE_{full}}{df_{red} - df_{full}}}{\frac{SSE_{full}
   padding-right: 4px;
 }
 
-#qbvevphxnj .gt_column_spanner_outer:first-child {
+#lkcrwifktq .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#qbvevphxnj .gt_column_spanner_outer:last-child {
+#lkcrwifktq .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#qbvevphxnj .gt_column_spanner {
+#lkcrwifktq .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1073,11 +1073,11 @@ F = \dfrac{\frac{SSE_{red} - SSE_{full}}{df_{red} - df_{full}}}{\frac{SSE_{full}
   width: 100%;
 }
 
-#qbvevphxnj .gt_spanner_row {
+#lkcrwifktq .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#qbvevphxnj .gt_group_heading {
+#lkcrwifktq .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1103,7 +1103,7 @@ F = \dfrac{\frac{SSE_{red} - SSE_{full}}{df_{red} - df_{full}}}{\frac{SSE_{full}
   text-align: left;
 }
 
-#qbvevphxnj .gt_empty_group_heading {
+#lkcrwifktq .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1118,15 +1118,15 @@ F = \dfrac{\frac{SSE_{red} - SSE_{full}}{df_{red} - df_{full}}}{\frac{SSE_{full}
   vertical-align: middle;
 }
 
-#qbvevphxnj .gt_from_md > :first-child {
+#lkcrwifktq .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#qbvevphxnj .gt_from_md > :last-child {
+#lkcrwifktq .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#qbvevphxnj .gt_row {
+#lkcrwifktq .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1145,7 +1145,7 @@ F = \dfrac{\frac{SSE_{red} - SSE_{full}}{df_{red} - df_{full}}}{\frac{SSE_{full}
   overflow-x: hidden;
 }
 
-#qbvevphxnj .gt_stub {
+#lkcrwifktq .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1158,7 +1158,7 @@ F = \dfrac{\frac{SSE_{red} - SSE_{full}}{df_{red} - df_{full}}}{\frac{SSE_{full}
   padding-right: 5px;
 }
 
-#qbvevphxnj .gt_stub_row_group {
+#lkcrwifktq .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1172,15 +1172,15 @@ F = \dfrac{\frac{SSE_{red} - SSE_{full}}{df_{red} - df_{full}}}{\frac{SSE_{full}
   vertical-align: top;
 }
 
-#qbvevphxnj .gt_row_group_first td {
+#lkcrwifktq .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#qbvevphxnj .gt_row_group_first th {
+#lkcrwifktq .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#qbvevphxnj .gt_summary_row {
+#lkcrwifktq .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1190,16 +1190,16 @@ F = \dfrac{\frac{SSE_{red} - SSE_{full}}{df_{red} - df_{full}}}{\frac{SSE_{full}
   padding-right: 5px;
 }
 
-#qbvevphxnj .gt_first_summary_row {
+#lkcrwifktq .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#qbvevphxnj .gt_first_summary_row.thick {
+#lkcrwifktq .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#qbvevphxnj .gt_last_summary_row {
+#lkcrwifktq .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1209,7 +1209,7 @@ F = \dfrac{\frac{SSE_{red} - SSE_{full}}{df_{red} - df_{full}}}{\frac{SSE_{full}
   border-bottom-color: #D3D3D3;
 }
 
-#qbvevphxnj .gt_grand_summary_row {
+#lkcrwifktq .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1219,7 +1219,7 @@ F = \dfrac{\frac{SSE_{red} - SSE_{full}}{df_{red} - df_{full}}}{\frac{SSE_{full}
   padding-right: 5px;
 }
 
-#qbvevphxnj .gt_first_grand_summary_row {
+#lkcrwifktq .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1229,7 +1229,7 @@ F = \dfrac{\frac{SSE_{red} - SSE_{full}}{df_{red} - df_{full}}}{\frac{SSE_{full}
   border-top-color: #D3D3D3;
 }
 
-#qbvevphxnj .gt_last_grand_summary_row_top {
+#lkcrwifktq .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1239,11 +1239,11 @@ F = \dfrac{\frac{SSE_{red} - SSE_{full}}{df_{red} - df_{full}}}{\frac{SSE_{full}
   border-bottom-color: #D3D3D3;
 }
 
-#qbvevphxnj .gt_striped {
+#lkcrwifktq .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#qbvevphxnj .gt_table_body {
+#lkcrwifktq .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1252,7 +1252,7 @@ F = \dfrac{\frac{SSE_{red} - SSE_{full}}{df_{red} - df_{full}}}{\frac{SSE_{full}
   border-bottom-color: #D3D3D3;
 }
 
-#qbvevphxnj .gt_footnotes {
+#lkcrwifktq .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1266,7 +1266,7 @@ F = \dfrac{\frac{SSE_{red} - SSE_{full}}{df_{red} - df_{full}}}{\frac{SSE_{full}
   border-right-color: #D3D3D3;
 }
 
-#qbvevphxnj .gt_footnote {
+#lkcrwifktq .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1275,7 +1275,7 @@ F = \dfrac{\frac{SSE_{red} - SSE_{full}}{df_{red} - df_{full}}}{\frac{SSE_{full}
   padding-right: 5px;
 }
 
-#qbvevphxnj .gt_sourcenotes {
+#lkcrwifktq .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1289,7 +1289,7 @@ F = \dfrac{\frac{SSE_{red} - SSE_{full}}{df_{red} - df_{full}}}{\frac{SSE_{full}
   border-right-color: #D3D3D3;
 }
 
-#qbvevphxnj .gt_sourcenote {
+#lkcrwifktq .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1297,72 +1297,72 @@ F = \dfrac{\frac{SSE_{red} - SSE_{full}}{df_{red} - df_{full}}}{\frac{SSE_{full}
   padding-right: 5px;
 }
 
-#qbvevphxnj .gt_left {
+#lkcrwifktq .gt_left {
   text-align: left;
 }
 
-#qbvevphxnj .gt_center {
+#lkcrwifktq .gt_center {
   text-align: center;
 }
 
-#qbvevphxnj .gt_right {
+#lkcrwifktq .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#qbvevphxnj .gt_font_normal {
+#lkcrwifktq .gt_font_normal {
   font-weight: normal;
 }
 
-#qbvevphxnj .gt_font_bold {
+#lkcrwifktq .gt_font_bold {
   font-weight: bold;
 }
 
-#qbvevphxnj .gt_font_italic {
+#lkcrwifktq .gt_font_italic {
   font-style: italic;
 }
 
-#qbvevphxnj .gt_super {
+#lkcrwifktq .gt_super {
   font-size: 65%;
 }
 
-#qbvevphxnj .gt_footnote_marks {
+#lkcrwifktq .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#qbvevphxnj .gt_asterisk {
+#lkcrwifktq .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#qbvevphxnj .gt_indent_1 {
+#lkcrwifktq .gt_indent_1 {
   text-indent: 5px;
 }
 
-#qbvevphxnj .gt_indent_2 {
+#lkcrwifktq .gt_indent_2 {
   text-indent: 10px;
 }
 
-#qbvevphxnj .gt_indent_3 {
+#lkcrwifktq .gt_indent_3 {
   text-indent: 15px;
 }
 
-#qbvevphxnj .gt_indent_4 {
+#lkcrwifktq .gt_indent_4 {
   text-indent: 20px;
 }
 
-#qbvevphxnj .gt_indent_5 {
+#lkcrwifktq .gt_indent_5 {
   text-indent: 25px;
 }
 
-#qbvevphxnj .katex-display {
+#lkcrwifktq .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#qbvevphxnj div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#lkcrwifktq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1620,23 +1620,23 @@ H_0 &amp;: \beta_1=\beta_2= \ldots=\beta_k=0\\
 <li>Fit and get augmented values for reduced model:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>mod_red1 <span class="ot">=</span> gapm <span class="sc">%&gt;%</span> </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>mod_red1 <span class="ot">&lt;-</span> gapm <span class="sc">|&gt;</span> </span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">lm</span>(<span class="at">formula =</span> life_exp <span class="sc">~</span> <span class="dv">1</span>)</span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>aug_red1  <span class="ot">=</span> <span class="fu">augment</span>(mod_red1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>aug_red1  <span class="ot">&lt;-</span> <span class="fu">augment</span>(mod_red1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>Fit and get augmented values for full model:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>mod_full1 <span class="ot">=</span> gapm <span class="sc">%&gt;%</span> </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>mod_full1 <span class="ot">&lt;-</span> gapm <span class="sc">|&gt;</span> </span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">lm</span>(<span class="at">formula =</span> life_exp <span class="sc">~</span> cell_phones_100 <span class="sc">+</span> vax_rate)</span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>aug_full1  <span class="ot">=</span> <span class="fu">augment</span>(mod_full1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>aug_full1  <span class="ot">&lt;-</span> <span class="fu">augment</span>(mod_full1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>Calculate the deviances for each model:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>SS_df2 <span class="ot">=</span> gapm <span class="sc">%&gt;%</span> <span class="fu">select</span>(life_exp) <span class="sc">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>SS_df2 <span class="ot">&lt;-</span> gapm <span class="sc">|&gt;</span> <span class="fu">select</span>(life_exp) <span class="sc">|&gt;</span></span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">SSY_diff_r1 =</span> life_exp <span class="sc">-</span> <span class="fu">mean</span>(life_exp),</span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">SSR_diff_r1 =</span> aug_red1<span class="sc">$</span>.fitted <span class="sc">-</span> <span class="fu">mean</span>(life_exp), </span>
 <span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>         <span class="at">SSE_diff_r1 =</span> aug_red1<span class="sc">$</span>.resid, </span>
@@ -1773,26 +1773,26 @@ H_0 &amp;: \beta_1=\beta_2=0\\
 <p>The calculated <strong>test statistic</strong> is</p>
 <p><span class="math display">\[F^ = \dfrac{\frac{SSE(R) - SSE(F)}{df_R - df_F}}{\frac{SSE(F)}{df_F}}=44.443\]</span> OR use ANOVA table:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(mod_red1, mod_full1) <span class="sc">%&gt;%</span> <span class="fu">tidy</span>() <span class="sc">%&gt;%</span> <span class="fu">gt</span>() <span class="sc">%&gt;%</span> </span>
-<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">35</span>) <span class="sc">%&gt;%</span> <span class="fu">fmt_number</span>(<span class="at">decimals =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(mod_red1, mod_full1) <span class="sc">|&gt;</span> <span class="fu">tidy</span>() <span class="sc">|&gt;</span> <span class="fu">gt</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">35</span>) <span class="sc">|&gt;</span> <span class="fu">fmt_number</span>(<span class="at">decimals =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="wbszbsgkwd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#wbszbsgkwd table {
+<div id="ltxduskcrh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ltxduskcrh table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#wbszbsgkwd thead, #wbszbsgkwd tbody, #wbszbsgkwd tfoot, #wbszbsgkwd tr, #wbszbsgkwd td, #wbszbsgkwd th {
+#ltxduskcrh thead, #ltxduskcrh tbody, #ltxduskcrh tfoot, #ltxduskcrh tr, #ltxduskcrh td, #ltxduskcrh th {
   border-style: none;
 }
 
-#wbszbsgkwd p {
+#ltxduskcrh p {
   margin: 0;
   padding: 0;
 }
 
-#wbszbsgkwd .gt_table {
+#ltxduskcrh .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1818,12 +1818,12 @@ H_0 &amp;: \beta_1=\beta_2=0\\
   border-left-color: #D3D3D3;
 }
 
-#wbszbsgkwd .gt_caption {
+#ltxduskcrh .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#wbszbsgkwd .gt_title {
+#ltxduskcrh .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1835,7 +1835,7 @@ H_0 &amp;: \beta_1=\beta_2=0\\
   border-bottom-width: 0;
 }
 
-#wbszbsgkwd .gt_subtitle {
+#ltxduskcrh .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1847,7 +1847,7 @@ H_0 &amp;: \beta_1=\beta_2=0\\
   border-top-width: 0;
 }
 
-#wbszbsgkwd .gt_heading {
+#ltxduskcrh .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1859,13 +1859,13 @@ H_0 &amp;: \beta_1=\beta_2=0\\
   border-right-color: #D3D3D3;
 }
 
-#wbszbsgkwd .gt_bottom_border {
+#ltxduskcrh .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#wbszbsgkwd .gt_col_headings {
+#ltxduskcrh .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1880,7 +1880,7 @@ H_0 &amp;: \beta_1=\beta_2=0\\
   border-right-color: #D3D3D3;
 }
 
-#wbszbsgkwd .gt_col_heading {
+#ltxduskcrh .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1900,7 +1900,7 @@ H_0 &amp;: \beta_1=\beta_2=0\\
   overflow-x: hidden;
 }
 
-#wbszbsgkwd .gt_column_spanner_outer {
+#ltxduskcrh .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1912,15 +1912,15 @@ H_0 &amp;: \beta_1=\beta_2=0\\
   padding-right: 4px;
 }
 
-#wbszbsgkwd .gt_column_spanner_outer:first-child {
+#ltxduskcrh .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#wbszbsgkwd .gt_column_spanner_outer:last-child {
+#ltxduskcrh .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#wbszbsgkwd .gt_column_spanner {
+#ltxduskcrh .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1932,11 +1932,11 @@ H_0 &amp;: \beta_1=\beta_2=0\\
   width: 100%;
 }
 
-#wbszbsgkwd .gt_spanner_row {
+#ltxduskcrh .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#wbszbsgkwd .gt_group_heading {
+#ltxduskcrh .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1962,7 +1962,7 @@ H_0 &amp;: \beta_1=\beta_2=0\\
   text-align: left;
 }
 
-#wbszbsgkwd .gt_empty_group_heading {
+#ltxduskcrh .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1977,15 +1977,15 @@ H_0 &amp;: \beta_1=\beta_2=0\\
   vertical-align: middle;
 }
 
-#wbszbsgkwd .gt_from_md > :first-child {
+#ltxduskcrh .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#wbszbsgkwd .gt_from_md > :last-child {
+#ltxduskcrh .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#wbszbsgkwd .gt_row {
+#ltxduskcrh .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2004,7 +2004,7 @@ H_0 &amp;: \beta_1=\beta_2=0\\
   overflow-x: hidden;
 }
 
-#wbszbsgkwd .gt_stub {
+#ltxduskcrh .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2017,7 +2017,7 @@ H_0 &amp;: \beta_1=\beta_2=0\\
   padding-right: 5px;
 }
 
-#wbszbsgkwd .gt_stub_row_group {
+#ltxduskcrh .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2031,15 +2031,15 @@ H_0 &amp;: \beta_1=\beta_2=0\\
   vertical-align: top;
 }
 
-#wbszbsgkwd .gt_row_group_first td {
+#ltxduskcrh .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#wbszbsgkwd .gt_row_group_first th {
+#ltxduskcrh .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#wbszbsgkwd .gt_summary_row {
+#ltxduskcrh .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2049,16 +2049,16 @@ H_0 &amp;: \beta_1=\beta_2=0\\
   padding-right: 5px;
 }
 
-#wbszbsgkwd .gt_first_summary_row {
+#ltxduskcrh .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#wbszbsgkwd .gt_first_summary_row.thick {
+#ltxduskcrh .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#wbszbsgkwd .gt_last_summary_row {
+#ltxduskcrh .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2068,7 +2068,7 @@ H_0 &amp;: \beta_1=\beta_2=0\\
   border-bottom-color: #D3D3D3;
 }
 
-#wbszbsgkwd .gt_grand_summary_row {
+#ltxduskcrh .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2078,7 +2078,7 @@ H_0 &amp;: \beta_1=\beta_2=0\\
   padding-right: 5px;
 }
 
-#wbszbsgkwd .gt_first_grand_summary_row {
+#ltxduskcrh .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2088,7 +2088,7 @@ H_0 &amp;: \beta_1=\beta_2=0\\
   border-top-color: #D3D3D3;
 }
 
-#wbszbsgkwd .gt_last_grand_summary_row_top {
+#ltxduskcrh .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2098,11 +2098,11 @@ H_0 &amp;: \beta_1=\beta_2=0\\
   border-bottom-color: #D3D3D3;
 }
 
-#wbszbsgkwd .gt_striped {
+#ltxduskcrh .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#wbszbsgkwd .gt_table_body {
+#ltxduskcrh .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2111,7 +2111,7 @@ H_0 &amp;: \beta_1=\beta_2=0\\
   border-bottom-color: #D3D3D3;
 }
 
-#wbszbsgkwd .gt_footnotes {
+#ltxduskcrh .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2125,7 +2125,7 @@ H_0 &amp;: \beta_1=\beta_2=0\\
   border-right-color: #D3D3D3;
 }
 
-#wbszbsgkwd .gt_footnote {
+#ltxduskcrh .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2134,7 +2134,7 @@ H_0 &amp;: \beta_1=\beta_2=0\\
   padding-right: 5px;
 }
 
-#wbszbsgkwd .gt_sourcenotes {
+#ltxduskcrh .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2148,7 +2148,7 @@ H_0 &amp;: \beta_1=\beta_2=0\\
   border-right-color: #D3D3D3;
 }
 
-#wbszbsgkwd .gt_sourcenote {
+#ltxduskcrh .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2156,72 +2156,72 @@ H_0 &amp;: \beta_1=\beta_2=0\\
   padding-right: 5px;
 }
 
-#wbszbsgkwd .gt_left {
+#ltxduskcrh .gt_left {
   text-align: left;
 }
 
-#wbszbsgkwd .gt_center {
+#ltxduskcrh .gt_center {
   text-align: center;
 }
 
-#wbszbsgkwd .gt_right {
+#ltxduskcrh .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#wbszbsgkwd .gt_font_normal {
+#ltxduskcrh .gt_font_normal {
   font-weight: normal;
 }
 
-#wbszbsgkwd .gt_font_bold {
+#ltxduskcrh .gt_font_bold {
   font-weight: bold;
 }
 
-#wbszbsgkwd .gt_font_italic {
+#ltxduskcrh .gt_font_italic {
   font-style: italic;
 }
 
-#wbszbsgkwd .gt_super {
+#ltxduskcrh .gt_super {
   font-size: 65%;
 }
 
-#wbszbsgkwd .gt_footnote_marks {
+#ltxduskcrh .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#wbszbsgkwd .gt_asterisk {
+#ltxduskcrh .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#wbszbsgkwd .gt_indent_1 {
+#ltxduskcrh .gt_indent_1 {
   text-indent: 5px;
 }
 
-#wbszbsgkwd .gt_indent_2 {
+#ltxduskcrh .gt_indent_2 {
   text-indent: 10px;
 }
 
-#wbszbsgkwd .gt_indent_3 {
+#ltxduskcrh .gt_indent_3 {
   text-indent: 15px;
 }
 
-#wbszbsgkwd .gt_indent_4 {
+#ltxduskcrh .gt_indent_4 {
   text-indent: 20px;
 }
 
-#wbszbsgkwd .gt_indent_5 {
+#ltxduskcrh .gt_indent_5 {
   text-indent: 25px;
 }
 
-#wbszbsgkwd .katex-display {
+#ltxduskcrh .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#wbszbsgkwd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ltxduskcrh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2550,26 +2550,26 @@ H_0 &amp;: \beta_2=0\\
 <p>The calculated <strong>test statistic</strong> is</p>
 <p><span class="math display">\[F^ = \dfrac{\frac{SSE(R) - SSE(F)}{df_R - df_F}}{\frac{SSE(F)}{df_F}}\]</span> ANOVA table:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(mod_red2, mod_full2) <span class="sc">%&gt;%</span> <span class="fu">tidy</span>() <span class="sc">%&gt;%</span> <span class="fu">gt</span>() <span class="sc">%&gt;%</span> </span>
-<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">35</span>) <span class="sc">%&gt;%</span> <span class="fu">fmt_number</span>(<span class="at">decimals =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(mod_red2, mod_full2) <span class="sc">|&gt;</span> <span class="fu">tidy</span>() <span class="sc">|&gt;</span> <span class="fu">gt</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">35</span>) <span class="sc">|&gt;</span> <span class="fu">fmt_number</span>(<span class="at">decimals =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="mibqodgsxv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#mibqodgsxv table {
+<div id="xllkarjpoz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#xllkarjpoz table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#mibqodgsxv thead, #mibqodgsxv tbody, #mibqodgsxv tfoot, #mibqodgsxv tr, #mibqodgsxv td, #mibqodgsxv th {
+#xllkarjpoz thead, #xllkarjpoz tbody, #xllkarjpoz tfoot, #xllkarjpoz tr, #xllkarjpoz td, #xllkarjpoz th {
   border-style: none;
 }
 
-#mibqodgsxv p {
+#xllkarjpoz p {
   margin: 0;
   padding: 0;
 }
 
-#mibqodgsxv .gt_table {
+#xllkarjpoz .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2595,12 +2595,12 @@ H_0 &amp;: \beta_2=0\\
   border-left-color: #D3D3D3;
 }
 
-#mibqodgsxv .gt_caption {
+#xllkarjpoz .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#mibqodgsxv .gt_title {
+#xllkarjpoz .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2612,7 +2612,7 @@ H_0 &amp;: \beta_2=0\\
   border-bottom-width: 0;
 }
 
-#mibqodgsxv .gt_subtitle {
+#xllkarjpoz .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2624,7 +2624,7 @@ H_0 &amp;: \beta_2=0\\
   border-top-width: 0;
 }
 
-#mibqodgsxv .gt_heading {
+#xllkarjpoz .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2636,13 +2636,13 @@ H_0 &amp;: \beta_2=0\\
   border-right-color: #D3D3D3;
 }
 
-#mibqodgsxv .gt_bottom_border {
+#xllkarjpoz .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#mibqodgsxv .gt_col_headings {
+#xllkarjpoz .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2657,7 +2657,7 @@ H_0 &amp;: \beta_2=0\\
   border-right-color: #D3D3D3;
 }
 
-#mibqodgsxv .gt_col_heading {
+#xllkarjpoz .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2677,7 +2677,7 @@ H_0 &amp;: \beta_2=0\\
   overflow-x: hidden;
 }
 
-#mibqodgsxv .gt_column_spanner_outer {
+#xllkarjpoz .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2689,15 +2689,15 @@ H_0 &amp;: \beta_2=0\\
   padding-right: 4px;
 }
 
-#mibqodgsxv .gt_column_spanner_outer:first-child {
+#xllkarjpoz .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#mibqodgsxv .gt_column_spanner_outer:last-child {
+#xllkarjpoz .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#mibqodgsxv .gt_column_spanner {
+#xllkarjpoz .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2709,11 +2709,11 @@ H_0 &amp;: \beta_2=0\\
   width: 100%;
 }
 
-#mibqodgsxv .gt_spanner_row {
+#xllkarjpoz .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#mibqodgsxv .gt_group_heading {
+#xllkarjpoz .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2739,7 +2739,7 @@ H_0 &amp;: \beta_2=0\\
   text-align: left;
 }
 
-#mibqodgsxv .gt_empty_group_heading {
+#xllkarjpoz .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2754,15 +2754,15 @@ H_0 &amp;: \beta_2=0\\
   vertical-align: middle;
 }
 
-#mibqodgsxv .gt_from_md > :first-child {
+#xllkarjpoz .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#mibqodgsxv .gt_from_md > :last-child {
+#xllkarjpoz .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#mibqodgsxv .gt_row {
+#xllkarjpoz .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2781,7 +2781,7 @@ H_0 &amp;: \beta_2=0\\
   overflow-x: hidden;
 }
 
-#mibqodgsxv .gt_stub {
+#xllkarjpoz .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2794,7 +2794,7 @@ H_0 &amp;: \beta_2=0\\
   padding-right: 5px;
 }
 
-#mibqodgsxv .gt_stub_row_group {
+#xllkarjpoz .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2808,15 +2808,15 @@ H_0 &amp;: \beta_2=0\\
   vertical-align: top;
 }
 
-#mibqodgsxv .gt_row_group_first td {
+#xllkarjpoz .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#mibqodgsxv .gt_row_group_first th {
+#xllkarjpoz .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#mibqodgsxv .gt_summary_row {
+#xllkarjpoz .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2826,16 +2826,16 @@ H_0 &amp;: \beta_2=0\\
   padding-right: 5px;
 }
 
-#mibqodgsxv .gt_first_summary_row {
+#xllkarjpoz .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#mibqodgsxv .gt_first_summary_row.thick {
+#xllkarjpoz .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#mibqodgsxv .gt_last_summary_row {
+#xllkarjpoz .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2845,7 +2845,7 @@ H_0 &amp;: \beta_2=0\\
   border-bottom-color: #D3D3D3;
 }
 
-#mibqodgsxv .gt_grand_summary_row {
+#xllkarjpoz .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2855,7 +2855,7 @@ H_0 &amp;: \beta_2=0\\
   padding-right: 5px;
 }
 
-#mibqodgsxv .gt_first_grand_summary_row {
+#xllkarjpoz .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2865,7 +2865,7 @@ H_0 &amp;: \beta_2=0\\
   border-top-color: #D3D3D3;
 }
 
-#mibqodgsxv .gt_last_grand_summary_row_top {
+#xllkarjpoz .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2875,11 +2875,11 @@ H_0 &amp;: \beta_2=0\\
   border-bottom-color: #D3D3D3;
 }
 
-#mibqodgsxv .gt_striped {
+#xllkarjpoz .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#mibqodgsxv .gt_table_body {
+#xllkarjpoz .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2888,7 +2888,7 @@ H_0 &amp;: \beta_2=0\\
   border-bottom-color: #D3D3D3;
 }
 
-#mibqodgsxv .gt_footnotes {
+#xllkarjpoz .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2902,7 +2902,7 @@ H_0 &amp;: \beta_2=0\\
   border-right-color: #D3D3D3;
 }
 
-#mibqodgsxv .gt_footnote {
+#xllkarjpoz .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2911,7 +2911,7 @@ H_0 &amp;: \beta_2=0\\
   padding-right: 5px;
 }
 
-#mibqodgsxv .gt_sourcenotes {
+#xllkarjpoz .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2925,7 +2925,7 @@ H_0 &amp;: \beta_2=0\\
   border-right-color: #D3D3D3;
 }
 
-#mibqodgsxv .gt_sourcenote {
+#xllkarjpoz .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2933,72 +2933,72 @@ H_0 &amp;: \beta_2=0\\
   padding-right: 5px;
 }
 
-#mibqodgsxv .gt_left {
+#xllkarjpoz .gt_left {
   text-align: left;
 }
 
-#mibqodgsxv .gt_center {
+#xllkarjpoz .gt_center {
   text-align: center;
 }
 
-#mibqodgsxv .gt_right {
+#xllkarjpoz .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#mibqodgsxv .gt_font_normal {
+#xllkarjpoz .gt_font_normal {
   font-weight: normal;
 }
 
-#mibqodgsxv .gt_font_bold {
+#xllkarjpoz .gt_font_bold {
   font-weight: bold;
 }
 
-#mibqodgsxv .gt_font_italic {
+#xllkarjpoz .gt_font_italic {
   font-style: italic;
 }
 
-#mibqodgsxv .gt_super {
+#xllkarjpoz .gt_super {
   font-size: 65%;
 }
 
-#mibqodgsxv .gt_footnote_marks {
+#xllkarjpoz .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#mibqodgsxv .gt_asterisk {
+#xllkarjpoz .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#mibqodgsxv .gt_indent_1 {
+#xllkarjpoz .gt_indent_1 {
   text-indent: 5px;
 }
 
-#mibqodgsxv .gt_indent_2 {
+#xllkarjpoz .gt_indent_2 {
   text-indent: 10px;
 }
 
-#mibqodgsxv .gt_indent_3 {
+#xllkarjpoz .gt_indent_3 {
   text-indent: 15px;
 }
 
-#mibqodgsxv .gt_indent_4 {
+#xllkarjpoz .gt_indent_4 {
   text-indent: 20px;
 }
 
-#mibqodgsxv .gt_indent_5 {
+#xllkarjpoz .gt_indent_5 {
   text-indent: 25px;
 }
 
-#mibqodgsxv .katex-display {
+#xllkarjpoz .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#mibqodgsxv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#xllkarjpoz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3319,26 +3319,26 @@ H_0 &amp;: \beta_2=\beta_3=0\\
 <p>The calculated <strong>test statistic</strong> is</p>
 <p><span class="math display">\[F^ = \dfrac{\frac{SSE(R) - SSE(F)}{df_R - df_F}}{\frac{SSE(F)}{df_F}}\]</span> ANOVA table:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(mod_red3, mod_full3) <span class="sc">%&gt;%</span> <span class="fu">tidy</span>() <span class="sc">%&gt;%</span> <span class="fu">gt</span>() <span class="sc">%&gt;%</span> </span>
-<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">35</span>) <span class="sc">%&gt;%</span> <span class="fu">fmt_number</span>(<span class="at">decimals =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(mod_red3, mod_full3) <span class="sc">|&gt;</span> <span class="fu">tidy</span>() <span class="sc">|&gt;</span> <span class="fu">gt</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">35</span>) <span class="sc">|&gt;</span> <span class="fu">fmt_number</span>(<span class="at">decimals =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="adfaouefia" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#adfaouefia table {
+<div id="xizcszfyxe" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#xizcszfyxe table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#adfaouefia thead, #adfaouefia tbody, #adfaouefia tfoot, #adfaouefia tr, #adfaouefia td, #adfaouefia th {
+#xizcszfyxe thead, #xizcszfyxe tbody, #xizcszfyxe tfoot, #xizcszfyxe tr, #xizcszfyxe td, #xizcszfyxe th {
   border-style: none;
 }
 
-#adfaouefia p {
+#xizcszfyxe p {
   margin: 0;
   padding: 0;
 }
 
-#adfaouefia .gt_table {
+#xizcszfyxe .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -3364,12 +3364,12 @@ H_0 &amp;: \beta_2=\beta_3=0\\
   border-left-color: #D3D3D3;
 }
 
-#adfaouefia .gt_caption {
+#xizcszfyxe .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#adfaouefia .gt_title {
+#xizcszfyxe .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -3381,7 +3381,7 @@ H_0 &amp;: \beta_2=\beta_3=0\\
   border-bottom-width: 0;
 }
 
-#adfaouefia .gt_subtitle {
+#xizcszfyxe .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -3393,7 +3393,7 @@ H_0 &amp;: \beta_2=\beta_3=0\\
   border-top-width: 0;
 }
 
-#adfaouefia .gt_heading {
+#xizcszfyxe .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -3405,13 +3405,13 @@ H_0 &amp;: \beta_2=\beta_3=0\\
   border-right-color: #D3D3D3;
 }
 
-#adfaouefia .gt_bottom_border {
+#xizcszfyxe .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#adfaouefia .gt_col_headings {
+#xizcszfyxe .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3426,7 +3426,7 @@ H_0 &amp;: \beta_2=\beta_3=0\\
   border-right-color: #D3D3D3;
 }
 
-#adfaouefia .gt_col_heading {
+#xizcszfyxe .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3446,7 +3446,7 @@ H_0 &amp;: \beta_2=\beta_3=0\\
   overflow-x: hidden;
 }
 
-#adfaouefia .gt_column_spanner_outer {
+#xizcszfyxe .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3458,15 +3458,15 @@ H_0 &amp;: \beta_2=\beta_3=0\\
   padding-right: 4px;
 }
 
-#adfaouefia .gt_column_spanner_outer:first-child {
+#xizcszfyxe .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#adfaouefia .gt_column_spanner_outer:last-child {
+#xizcszfyxe .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#adfaouefia .gt_column_spanner {
+#xizcszfyxe .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -3478,11 +3478,11 @@ H_0 &amp;: \beta_2=\beta_3=0\\
   width: 100%;
 }
 
-#adfaouefia .gt_spanner_row {
+#xizcszfyxe .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#adfaouefia .gt_group_heading {
+#xizcszfyxe .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3508,7 +3508,7 @@ H_0 &amp;: \beta_2=\beta_3=0\\
   text-align: left;
 }
 
-#adfaouefia .gt_empty_group_heading {
+#xizcszfyxe .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -3523,15 +3523,15 @@ H_0 &amp;: \beta_2=\beta_3=0\\
   vertical-align: middle;
 }
 
-#adfaouefia .gt_from_md > :first-child {
+#xizcszfyxe .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#adfaouefia .gt_from_md > :last-child {
+#xizcszfyxe .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#adfaouefia .gt_row {
+#xizcszfyxe .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3550,7 +3550,7 @@ H_0 &amp;: \beta_2=\beta_3=0\\
   overflow-x: hidden;
 }
 
-#adfaouefia .gt_stub {
+#xizcszfyxe .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3563,7 +3563,7 @@ H_0 &amp;: \beta_2=\beta_3=0\\
   padding-right: 5px;
 }
 
-#adfaouefia .gt_stub_row_group {
+#xizcszfyxe .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3577,15 +3577,15 @@ H_0 &amp;: \beta_2=\beta_3=0\\
   vertical-align: top;
 }
 
-#adfaouefia .gt_row_group_first td {
+#xizcszfyxe .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#adfaouefia .gt_row_group_first th {
+#xizcszfyxe .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#adfaouefia .gt_summary_row {
+#xizcszfyxe .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3595,16 +3595,16 @@ H_0 &amp;: \beta_2=\beta_3=0\\
   padding-right: 5px;
 }
 
-#adfaouefia .gt_first_summary_row {
+#xizcszfyxe .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#adfaouefia .gt_first_summary_row.thick {
+#xizcszfyxe .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#adfaouefia .gt_last_summary_row {
+#xizcszfyxe .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3614,7 +3614,7 @@ H_0 &amp;: \beta_2=\beta_3=0\\
   border-bottom-color: #D3D3D3;
 }
 
-#adfaouefia .gt_grand_summary_row {
+#xizcszfyxe .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3624,7 +3624,7 @@ H_0 &amp;: \beta_2=\beta_3=0\\
   padding-right: 5px;
 }
 
-#adfaouefia .gt_first_grand_summary_row {
+#xizcszfyxe .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3634,7 +3634,7 @@ H_0 &amp;: \beta_2=\beta_3=0\\
   border-top-color: #D3D3D3;
 }
 
-#adfaouefia .gt_last_grand_summary_row_top {
+#xizcszfyxe .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3644,11 +3644,11 @@ H_0 &amp;: \beta_2=\beta_3=0\\
   border-bottom-color: #D3D3D3;
 }
 
-#adfaouefia .gt_striped {
+#xizcszfyxe .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#adfaouefia .gt_table_body {
+#xizcszfyxe .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3657,7 +3657,7 @@ H_0 &amp;: \beta_2=\beta_3=0\\
   border-bottom-color: #D3D3D3;
 }
 
-#adfaouefia .gt_footnotes {
+#xizcszfyxe .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3671,7 +3671,7 @@ H_0 &amp;: \beta_2=\beta_3=0\\
   border-right-color: #D3D3D3;
 }
 
-#adfaouefia .gt_footnote {
+#xizcszfyxe .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -3680,7 +3680,7 @@ H_0 &amp;: \beta_2=\beta_3=0\\
   padding-right: 5px;
 }
 
-#adfaouefia .gt_sourcenotes {
+#xizcszfyxe .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3694,7 +3694,7 @@ H_0 &amp;: \beta_2=\beta_3=0\\
   border-right-color: #D3D3D3;
 }
 
-#adfaouefia .gt_sourcenote {
+#xizcszfyxe .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -3702,72 +3702,72 @@ H_0 &amp;: \beta_2=\beta_3=0\\
   padding-right: 5px;
 }
 
-#adfaouefia .gt_left {
+#xizcszfyxe .gt_left {
   text-align: left;
 }
 
-#adfaouefia .gt_center {
+#xizcszfyxe .gt_center {
   text-align: center;
 }
 
-#adfaouefia .gt_right {
+#xizcszfyxe .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#adfaouefia .gt_font_normal {
+#xizcszfyxe .gt_font_normal {
   font-weight: normal;
 }
 
-#adfaouefia .gt_font_bold {
+#xizcszfyxe .gt_font_bold {
   font-weight: bold;
 }
 
-#adfaouefia .gt_font_italic {
+#xizcszfyxe .gt_font_italic {
   font-style: italic;
 }
 
-#adfaouefia .gt_super {
+#xizcszfyxe .gt_super {
   font-size: 65%;
 }
 
-#adfaouefia .gt_footnote_marks {
+#xizcszfyxe .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#adfaouefia .gt_asterisk {
+#xizcszfyxe .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#adfaouefia .gt_indent_1 {
+#xizcszfyxe .gt_indent_1 {
   text-indent: 5px;
 }
 
-#adfaouefia .gt_indent_2 {
+#xizcszfyxe .gt_indent_2 {
   text-indent: 10px;
 }
 
-#adfaouefia .gt_indent_3 {
+#xizcszfyxe .gt_indent_3 {
   text-indent: 15px;
 }
 
-#adfaouefia .gt_indent_4 {
+#xizcszfyxe .gt_indent_4 {
   text-indent: 20px;
 }
 
-#adfaouefia .gt_indent_5 {
+#xizcszfyxe .gt_indent_5 {
   text-indent: 25px;
 }
 
-#adfaouefia .katex-display {
+#xizcszfyxe .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#adfaouefia div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#xizcszfyxe div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>

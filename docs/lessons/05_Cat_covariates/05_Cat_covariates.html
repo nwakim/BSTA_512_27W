@@ -301,6 +301,11 @@ window.Quarto = {
 </header>
 
 
+<div class="cell">
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: Missing `trust` will be set to FALSE by default for RData in 2.0.0.</code></pre>
+</div>
+</div>
 <section id="learning-objectives" class="level1">
 <h1>Learning Objectives</h1>
 <ol type="1">
@@ -444,14 +449,14 @@ window.Quarto = {
 <div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(gapm, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">fct_reorder</span>(freedom_status, fs_order), <span class="at">y =</span> life_exp)) <span class="sc">+</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Freedom status"</span>, </span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Country life expectancy (years)"</span>,</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Life expectancy vs. Freedom status"</span>) <span class="sc">+</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>), </span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>), </span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(gapm, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">fct_reorder</span>(freedom_status, fs_order), <span class="at">y =</span> life_exp)) <span class="sc">+</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Freedom status"</span>, </span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Country life expectancy (years)"</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Life expectancy vs. Freedom status"</span>) <span class="sc">+</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>), </span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>), </span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -466,16 +471,16 @@ window.Quarto = {
 <div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(gapm, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">fct_reorder</span>(freedom_status, fs_order), <span class="at">y =</span> life_exp)) <span class="sc">+</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">size =</span> <span class="dv">1</span>, <span class="at">alpha =</span> .<span class="dv">6</span>, <span class="at">width =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">"point"</span>, <span class="at">size =</span> <span class="dv">8</span>, <span class="at">shape =</span> <span class="dv">18</span>) <span class="sc">+</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Freedom status"</span>, </span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Country life expectancy (years)"</span>,</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Life expectancy vs. Freedom status"</span>,</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> <span class="st">"Diamonds = FS averages"</span>) <span class="sc">+</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>), </span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>), </span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(gapm, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">fct_reorder</span>(freedom_status, fs_order), <span class="at">y =</span> life_exp)) <span class="sc">+</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">size =</span> <span class="dv">1</span>, <span class="at">alpha =</span> .<span class="dv">6</span>, <span class="at">width =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">"point"</span>, <span class="at">size =</span> <span class="dv">8</span>, <span class="at">shape =</span> <span class="dv">18</span>) <span class="sc">+</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Freedom status"</span>, </span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Country life expectancy (years)"</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Life expectancy vs. Freedom status"</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> <span class="st">"Diamonds = FS averages"</span>) <span class="sc">+</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>), </span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>), </span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -493,14 +498,14 @@ window.Quarto = {
 <div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(gapm, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">fct_reorder</span>(freedom_status, fs_order), <span class="at">y =</span> life_exp)) <span class="sc">+</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Freedom status"</span>, </span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Country life expectancy (years)"</span>,</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Life expectancy vs. Freedom status"</span>) <span class="sc">+</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>), </span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>), </span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(gapm, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">fct_reorder</span>(freedom_status, fs_order), <span class="at">y =</span> life_exp)) <span class="sc">+</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Freedom status"</span>, </span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Country life expectancy (years)"</span>,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Life expectancy vs. Freedom status"</span>) <span class="sc">+</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>), </span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>), </span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -631,9 +636,9 @@ window.Quarto = {
 <div class="columns">
 <div class="column" style="width:50%;">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>means_LE <span class="ot">=</span> gapm <span class="sc">%&gt;%</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(freedom_status) <span class="sc">%&gt;%</span> </span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(life_exp))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>means_LE <span class="ot">&lt;-</span> gapm <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(freedom_status) <span class="sc">|&gt;</span> </span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(life_exp))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li><p>We want to create a function that can map each freedom status to life expectancy</p>
@@ -872,29 +877,29 @@ Mean difference in life expectancy between free and not free countries
 <section id="regression-table-with-lm-function" class="level2">
 <h2 class="anchored" data-anchor-id="regression-table-with-lm-function">Regression table with <code>lm()</code> function</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>model1 <span class="ot">=</span> gapm <span class="sc">%&gt;%</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">lm</span>(<span class="at">formula =</span> life_exp <span class="sc">~</span> freedom_status)</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(model1, <span class="at">conf.int=</span>T) <span class="sc">%&gt;%</span> <span class="fu">gt</span>() <span class="sc">%&gt;%</span> <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">38</span>) <span class="sc">%&gt;%</span> </span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">decimals =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>model1 <span class="ot">&lt;-</span> gapm <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">lm</span>(<span class="at">formula =</span> life_exp <span class="sc">~</span> freedom_status)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(model1, <span class="at">conf.int=</span>T) <span class="sc">|&gt;</span> <span class="fu">gt</span>() <span class="sc">|&gt;</span> <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">38</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">decimals =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="vgrtexwgkz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#vgrtexwgkz table {
+<div id="eioyvjpsku" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#eioyvjpsku table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#vgrtexwgkz thead, #vgrtexwgkz tbody, #vgrtexwgkz tfoot, #vgrtexwgkz tr, #vgrtexwgkz td, #vgrtexwgkz th {
+#eioyvjpsku thead, #eioyvjpsku tbody, #eioyvjpsku tfoot, #eioyvjpsku tr, #eioyvjpsku td, #eioyvjpsku th {
   border-style: none;
 }
 
-#vgrtexwgkz p {
+#eioyvjpsku p {
   margin: 0;
   padding: 0;
 }
 
-#vgrtexwgkz .gt_table {
+#eioyvjpsku .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -920,12 +925,12 @@ Mean difference in life expectancy between free and not free countries
   border-left-color: #D3D3D3;
 }
 
-#vgrtexwgkz .gt_caption {
+#eioyvjpsku .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#vgrtexwgkz .gt_title {
+#eioyvjpsku .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -937,7 +942,7 @@ Mean difference in life expectancy between free and not free countries
   border-bottom-width: 0;
 }
 
-#vgrtexwgkz .gt_subtitle {
+#eioyvjpsku .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -949,7 +954,7 @@ Mean difference in life expectancy between free and not free countries
   border-top-width: 0;
 }
 
-#vgrtexwgkz .gt_heading {
+#eioyvjpsku .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -961,13 +966,13 @@ Mean difference in life expectancy between free and not free countries
   border-right-color: #D3D3D3;
 }
 
-#vgrtexwgkz .gt_bottom_border {
+#eioyvjpsku .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#vgrtexwgkz .gt_col_headings {
+#eioyvjpsku .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -982,7 +987,7 @@ Mean difference in life expectancy between free and not free countries
   border-right-color: #D3D3D3;
 }
 
-#vgrtexwgkz .gt_col_heading {
+#eioyvjpsku .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1002,7 +1007,7 @@ Mean difference in life expectancy between free and not free countries
   overflow-x: hidden;
 }
 
-#vgrtexwgkz .gt_column_spanner_outer {
+#eioyvjpsku .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1014,15 +1019,15 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 4px;
 }
 
-#vgrtexwgkz .gt_column_spanner_outer:first-child {
+#eioyvjpsku .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#vgrtexwgkz .gt_column_spanner_outer:last-child {
+#eioyvjpsku .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#vgrtexwgkz .gt_column_spanner {
+#eioyvjpsku .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1034,11 +1039,11 @@ Mean difference in life expectancy between free and not free countries
   width: 100%;
 }
 
-#vgrtexwgkz .gt_spanner_row {
+#eioyvjpsku .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#vgrtexwgkz .gt_group_heading {
+#eioyvjpsku .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1064,7 +1069,7 @@ Mean difference in life expectancy between free and not free countries
   text-align: left;
 }
 
-#vgrtexwgkz .gt_empty_group_heading {
+#eioyvjpsku .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1079,15 +1084,15 @@ Mean difference in life expectancy between free and not free countries
   vertical-align: middle;
 }
 
-#vgrtexwgkz .gt_from_md > :first-child {
+#eioyvjpsku .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#vgrtexwgkz .gt_from_md > :last-child {
+#eioyvjpsku .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#vgrtexwgkz .gt_row {
+#eioyvjpsku .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1106,7 +1111,7 @@ Mean difference in life expectancy between free and not free countries
   overflow-x: hidden;
 }
 
-#vgrtexwgkz .gt_stub {
+#eioyvjpsku .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1119,7 +1124,7 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 5px;
 }
 
-#vgrtexwgkz .gt_stub_row_group {
+#eioyvjpsku .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1133,15 +1138,15 @@ Mean difference in life expectancy between free and not free countries
   vertical-align: top;
 }
 
-#vgrtexwgkz .gt_row_group_first td {
+#eioyvjpsku .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#vgrtexwgkz .gt_row_group_first th {
+#eioyvjpsku .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#vgrtexwgkz .gt_summary_row {
+#eioyvjpsku .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1151,16 +1156,16 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 5px;
 }
 
-#vgrtexwgkz .gt_first_summary_row {
+#eioyvjpsku .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#vgrtexwgkz .gt_first_summary_row.thick {
+#eioyvjpsku .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#vgrtexwgkz .gt_last_summary_row {
+#eioyvjpsku .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1170,7 +1175,7 @@ Mean difference in life expectancy between free and not free countries
   border-bottom-color: #D3D3D3;
 }
 
-#vgrtexwgkz .gt_grand_summary_row {
+#eioyvjpsku .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1180,7 +1185,7 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 5px;
 }
 
-#vgrtexwgkz .gt_first_grand_summary_row {
+#eioyvjpsku .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1190,7 +1195,7 @@ Mean difference in life expectancy between free and not free countries
   border-top-color: #D3D3D3;
 }
 
-#vgrtexwgkz .gt_last_grand_summary_row_top {
+#eioyvjpsku .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1200,11 +1205,11 @@ Mean difference in life expectancy between free and not free countries
   border-bottom-color: #D3D3D3;
 }
 
-#vgrtexwgkz .gt_striped {
+#eioyvjpsku .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#vgrtexwgkz .gt_table_body {
+#eioyvjpsku .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1213,7 +1218,7 @@ Mean difference in life expectancy between free and not free countries
   border-bottom-color: #D3D3D3;
 }
 
-#vgrtexwgkz .gt_footnotes {
+#eioyvjpsku .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1227,7 +1232,7 @@ Mean difference in life expectancy between free and not free countries
   border-right-color: #D3D3D3;
 }
 
-#vgrtexwgkz .gt_footnote {
+#eioyvjpsku .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1236,7 +1241,7 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 5px;
 }
 
-#vgrtexwgkz .gt_sourcenotes {
+#eioyvjpsku .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1250,7 +1255,7 @@ Mean difference in life expectancy between free and not free countries
   border-right-color: #D3D3D3;
 }
 
-#vgrtexwgkz .gt_sourcenote {
+#eioyvjpsku .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1258,72 +1263,72 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 5px;
 }
 
-#vgrtexwgkz .gt_left {
+#eioyvjpsku .gt_left {
   text-align: left;
 }
 
-#vgrtexwgkz .gt_center {
+#eioyvjpsku .gt_center {
   text-align: center;
 }
 
-#vgrtexwgkz .gt_right {
+#eioyvjpsku .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#vgrtexwgkz .gt_font_normal {
+#eioyvjpsku .gt_font_normal {
   font-weight: normal;
 }
 
-#vgrtexwgkz .gt_font_bold {
+#eioyvjpsku .gt_font_bold {
   font-weight: bold;
 }
 
-#vgrtexwgkz .gt_font_italic {
+#eioyvjpsku .gt_font_italic {
   font-style: italic;
 }
 
-#vgrtexwgkz .gt_super {
+#eioyvjpsku .gt_super {
   font-size: 65%;
 }
 
-#vgrtexwgkz .gt_footnote_marks {
+#eioyvjpsku .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#vgrtexwgkz .gt_asterisk {
+#eioyvjpsku .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#vgrtexwgkz .gt_indent_1 {
+#eioyvjpsku .gt_indent_1 {
   text-indent: 5px;
 }
 
-#vgrtexwgkz .gt_indent_2 {
+#eioyvjpsku .gt_indent_2 {
   text-indent: 10px;
 }
 
-#vgrtexwgkz .gt_indent_3 {
+#eioyvjpsku .gt_indent_3 {
   text-indent: 15px;
 }
 
-#vgrtexwgkz .gt_indent_4 {
+#eioyvjpsku .gt_indent_4 {
   text-indent: 20px;
 }
 
-#vgrtexwgkz .gt_indent_5 {
+#eioyvjpsku .gt_indent_5 {
   text-indent: 25px;
 }
 
-#vgrtexwgkz .katex-display {
+#eioyvjpsku .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#vgrtexwgkz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#eioyvjpsku div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1420,14 +1425,14 @@ Mean difference in life expectancy between free and not free countries
 <li>Requires specification of a <code>newdata</code> “value”</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>newdata <span class="ot">=</span> <span class="fu">data.frame</span>(<span class="at">freedom_status =</span> <span class="fu">c</span>(<span class="st">"NF"</span>, <span class="st">"PF"</span>, <span class="st">"F"</span>)) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>newdata <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">freedom_status =</span> <span class="fu">c</span>(<span class="st">"NF"</span>, <span class="st">"PF"</span>, <span class="st">"F"</span>)) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="columns">
 <div class="column" style="width:50%;">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>(<span class="at">pred =</span> <span class="fu">predict</span>(model1, </span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>                <span class="at">newdata=</span>newdata, </span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">interval=</span><span class="st">"confidence"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>(pred <span class="ot">&lt;-</span> <span class="fu">predict</span>(model1, </span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>                <span class="at">newdata=</span>newdata, </span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">interval=</span><span class="st">"confidence"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       fit      lwr      upr
 1 68.99387 66.66958 71.31816
@@ -1456,28 +1461,28 @@ Mean difference in life expectancy between free and not free countries
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># means of each level of `freedom_status`</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>gapm2_ave <span class="ot">&lt;-</span> gapm <span class="sc">%&gt;%</span> </span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(freedom_status) <span class="sc">%&gt;%</span> </span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">life_ave =</span> <span class="fu">mean</span>(life_exp))</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co"># mean of `africa`</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>mean_NF <span class="ot">&lt;-</span> gapm2_ave <span class="sc">%&gt;%</span> </span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(freedom_status <span class="sc">==</span> <span class="st">"NF"</span>) <span class="sc">%&gt;%</span> </span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(life_ave)</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="co"># differences in means between levels of `freedom_status` and `africa`</span></span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>gapm2_ave_diff <span class="ot">&lt;-</span> gapm2_ave <span class="sc">%&gt;%</span> </span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">`</span><span class="at">Difference with NF</span><span class="st">`</span> <span class="ot">=</span> life_ave <span class="sc">-</span> mean_NF) <span class="sc">%&gt;%</span></span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="st">`</span><span class="at">Freedom status</span><span class="st">`</span> <span class="ot">=</span> freedom_status, </span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>         <span class="st">`</span><span class="at">Average life expectancy</span><span class="st">`</span> <span class="ot">=</span> life_ave)</span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="co"># At the beginning of the Rmd we loaded knitr, which is where the kable command is from</span></span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="co"># library(knitr)</span></span>
-<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>gapm2_ave_diff <span class="sc">%&gt;%</span> <span class="fu">kable</span>(</span>
-<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">digits =</span> <span class="dv">1</span>,</span>
-<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">format =</span> <span class="st">"markdown"</span></span>
-<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>  ) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># means of each level of `freedom_status`</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>gapm2_ave <span class="ot">&lt;-</span> gapm <span class="sc">|&gt;</span> </span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(freedom_status) <span class="sc">|&gt;</span> </span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">life_ave =</span> <span class="fu">mean</span>(life_exp))</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co"># mean of `africa`</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>mean_NF <span class="ot">&lt;-</span> gapm2_ave <span class="sc">|&gt;</span> </span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(freedom_status <span class="sc">==</span> <span class="st">"NF"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(life_ave)</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="co"># differences in means between levels of `freedom_status` and `africa`</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>gapm2_ave_diff <span class="ot">&lt;-</span> gapm2_ave <span class="sc">|&gt;</span> </span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">`</span><span class="at">Difference with NF</span><span class="st">`</span> <span class="ot">=</span> life_ave <span class="sc">-</span> mean_NF) <span class="sc">|&gt;</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="st">`</span><span class="at">Freedom status</span><span class="st">`</span> <span class="ot">=</span> freedom_status, </span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>         <span class="st">`</span><span class="at">Average life expectancy</span><span class="st">`</span> <span class="ot">=</span> life_ave)</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a><span class="co"># At the beginning of the Rmd we loaded knitr, which is where the kable command is from</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a><span class="co"># library(knitr)</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>gapm2_ave_diff <span class="sc">|&gt;</span> <span class="fu">kable</span>(</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">digits =</span> <span class="dv">1</span>,</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">format =</span> <span class="st">"markdown"</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>  ) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -1611,7 +1616,7 @@ Mean difference in life expectancy between free and not free countries
 <li><p>check this with <code>str()</code> or <code>class()</code> or <code>glimpse()</code></p></li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(gapm<span class="sc">$</span>freedom_status) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(gapm<span class="sc">$</span>freedom_status) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> Factor w/ 3 levels "NF","PF","F": 1 2 1 3 2 1 2 2 3 2 ...</code></pre>
 </div>
@@ -1621,16 +1626,16 @@ Mean difference in life expectancy between free and not free countries
 <li><em>Any levels not mentioned will be left in their existing order, after the explicitly mentioned levels.</em></li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>gapm2 <span class="ot">=</span> gapm <span class="sc">%&gt;%</span> </span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a> <span class="fu">mutate</span>(</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>   <span class="at">freedom_status =</span> <span class="fu">fct_relevel</span>(freedom_status, <span class="st">"PF"</span>)</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>     )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>gapm2 <span class="ot">&lt;-</span> gapm <span class="sc">|&gt;</span> </span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a> <span class="fu">mutate</span>(</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>   <span class="at">freedom_status =</span> <span class="fu">fct_relevel</span>(freedom_status, <span class="st">"PF"</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>     )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>Check the order:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(gapm2<span class="sc">$</span>freedom_status)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(gapm2<span class="sc">$</span>freedom_status)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "PF" "NF" "F" </code></pre>
 </div>
@@ -1639,31 +1644,31 @@ Mean difference in life expectancy between free and not free countries
 <section id="r-run-model-with-pf-as-the-reference-level" class="level2">
 <h2 class="anchored" data-anchor-id="r-run-model-with-pf-as-the-reference-level">R: Run model with <code>PF</code> as the reference level</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(gapm2<span class="sc">$</span>freedom_status)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(gapm2<span class="sc">$</span>freedom_status)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "PF" "NF" "F" </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>model2 <span class="ot">=</span> gapm2 <span class="sc">%&gt;%</span> <span class="fu">lm</span>(<span class="at">formula =</span> life_exp <span class="sc">~</span> freedom_status)</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(model2) <span class="sc">%&gt;%</span> <span class="fu">gt</span>() <span class="sc">%&gt;%</span> <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">35</span>) <span class="sc">%&gt;%</span> </span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">decimals =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>model2 <span class="ot">&lt;-</span> gapm2 <span class="sc">|&gt;</span> <span class="fu">lm</span>(<span class="at">formula =</span> life_exp <span class="sc">~</span> freedom_status)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(model2) <span class="sc">|&gt;</span> <span class="fu">gt</span>() <span class="sc">|&gt;</span> <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">35</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">decimals =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="ksymexlngw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ksymexlngw table {
+<div id="tzblsmktwu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#tzblsmktwu table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ksymexlngw thead, #ksymexlngw tbody, #ksymexlngw tfoot, #ksymexlngw tr, #ksymexlngw td, #ksymexlngw th {
+#tzblsmktwu thead, #tzblsmktwu tbody, #tzblsmktwu tfoot, #tzblsmktwu tr, #tzblsmktwu td, #tzblsmktwu th {
   border-style: none;
 }
 
-#ksymexlngw p {
+#tzblsmktwu p {
   margin: 0;
   padding: 0;
 }
 
-#ksymexlngw .gt_table {
+#tzblsmktwu .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1689,12 +1694,12 @@ Mean difference in life expectancy between free and not free countries
   border-left-color: #D3D3D3;
 }
 
-#ksymexlngw .gt_caption {
+#tzblsmktwu .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ksymexlngw .gt_title {
+#tzblsmktwu .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1706,7 +1711,7 @@ Mean difference in life expectancy between free and not free countries
   border-bottom-width: 0;
 }
 
-#ksymexlngw .gt_subtitle {
+#tzblsmktwu .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1718,7 +1723,7 @@ Mean difference in life expectancy between free and not free countries
   border-top-width: 0;
 }
 
-#ksymexlngw .gt_heading {
+#tzblsmktwu .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1730,13 +1735,13 @@ Mean difference in life expectancy between free and not free countries
   border-right-color: #D3D3D3;
 }
 
-#ksymexlngw .gt_bottom_border {
+#tzblsmktwu .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ksymexlngw .gt_col_headings {
+#tzblsmktwu .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1751,7 +1756,7 @@ Mean difference in life expectancy between free and not free countries
   border-right-color: #D3D3D3;
 }
 
-#ksymexlngw .gt_col_heading {
+#tzblsmktwu .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1771,7 +1776,7 @@ Mean difference in life expectancy between free and not free countries
   overflow-x: hidden;
 }
 
-#ksymexlngw .gt_column_spanner_outer {
+#tzblsmktwu .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1783,15 +1788,15 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 4px;
 }
 
-#ksymexlngw .gt_column_spanner_outer:first-child {
+#tzblsmktwu .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ksymexlngw .gt_column_spanner_outer:last-child {
+#tzblsmktwu .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ksymexlngw .gt_column_spanner {
+#tzblsmktwu .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1803,11 +1808,11 @@ Mean difference in life expectancy between free and not free countries
   width: 100%;
 }
 
-#ksymexlngw .gt_spanner_row {
+#tzblsmktwu .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ksymexlngw .gt_group_heading {
+#tzblsmktwu .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1833,7 +1838,7 @@ Mean difference in life expectancy between free and not free countries
   text-align: left;
 }
 
-#ksymexlngw .gt_empty_group_heading {
+#tzblsmktwu .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1848,15 +1853,15 @@ Mean difference in life expectancy between free and not free countries
   vertical-align: middle;
 }
 
-#ksymexlngw .gt_from_md > :first-child {
+#tzblsmktwu .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ksymexlngw .gt_from_md > :last-child {
+#tzblsmktwu .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ksymexlngw .gt_row {
+#tzblsmktwu .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1875,7 +1880,7 @@ Mean difference in life expectancy between free and not free countries
   overflow-x: hidden;
 }
 
-#ksymexlngw .gt_stub {
+#tzblsmktwu .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1888,7 +1893,7 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 5px;
 }
 
-#ksymexlngw .gt_stub_row_group {
+#tzblsmktwu .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1902,15 +1907,15 @@ Mean difference in life expectancy between free and not free countries
   vertical-align: top;
 }
 
-#ksymexlngw .gt_row_group_first td {
+#tzblsmktwu .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ksymexlngw .gt_row_group_first th {
+#tzblsmktwu .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ksymexlngw .gt_summary_row {
+#tzblsmktwu .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1920,16 +1925,16 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 5px;
 }
 
-#ksymexlngw .gt_first_summary_row {
+#tzblsmktwu .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ksymexlngw .gt_first_summary_row.thick {
+#tzblsmktwu .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ksymexlngw .gt_last_summary_row {
+#tzblsmktwu .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1939,7 +1944,7 @@ Mean difference in life expectancy between free and not free countries
   border-bottom-color: #D3D3D3;
 }
 
-#ksymexlngw .gt_grand_summary_row {
+#tzblsmktwu .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1949,7 +1954,7 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 5px;
 }
 
-#ksymexlngw .gt_first_grand_summary_row {
+#tzblsmktwu .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1959,7 +1964,7 @@ Mean difference in life expectancy between free and not free countries
   border-top-color: #D3D3D3;
 }
 
-#ksymexlngw .gt_last_grand_summary_row_top {
+#tzblsmktwu .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1969,11 +1974,11 @@ Mean difference in life expectancy between free and not free countries
   border-bottom-color: #D3D3D3;
 }
 
-#ksymexlngw .gt_striped {
+#tzblsmktwu .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ksymexlngw .gt_table_body {
+#tzblsmktwu .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1982,7 +1987,7 @@ Mean difference in life expectancy between free and not free countries
   border-bottom-color: #D3D3D3;
 }
 
-#ksymexlngw .gt_footnotes {
+#tzblsmktwu .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1996,7 +2001,7 @@ Mean difference in life expectancy between free and not free countries
   border-right-color: #D3D3D3;
 }
 
-#ksymexlngw .gt_footnote {
+#tzblsmktwu .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2005,7 +2010,7 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 5px;
 }
 
-#ksymexlngw .gt_sourcenotes {
+#tzblsmktwu .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2019,7 +2024,7 @@ Mean difference in life expectancy between free and not free countries
   border-right-color: #D3D3D3;
 }
 
-#ksymexlngw .gt_sourcenote {
+#tzblsmktwu .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2027,72 +2032,72 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 5px;
 }
 
-#ksymexlngw .gt_left {
+#tzblsmktwu .gt_left {
   text-align: left;
 }
 
-#ksymexlngw .gt_center {
+#tzblsmktwu .gt_center {
   text-align: center;
 }
 
-#ksymexlngw .gt_right {
+#tzblsmktwu .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ksymexlngw .gt_font_normal {
+#tzblsmktwu .gt_font_normal {
   font-weight: normal;
 }
 
-#ksymexlngw .gt_font_bold {
+#tzblsmktwu .gt_font_bold {
   font-weight: bold;
 }
 
-#ksymexlngw .gt_font_italic {
+#tzblsmktwu .gt_font_italic {
   font-style: italic;
 }
 
-#ksymexlngw .gt_super {
+#tzblsmktwu .gt_super {
   font-size: 65%;
 }
 
-#ksymexlngw .gt_footnote_marks {
+#tzblsmktwu .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ksymexlngw .gt_asterisk {
+#tzblsmktwu .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ksymexlngw .gt_indent_1 {
+#tzblsmktwu .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ksymexlngw .gt_indent_2 {
+#tzblsmktwu .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ksymexlngw .gt_indent_3 {
+#tzblsmktwu .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ksymexlngw .gt_indent_4 {
+#tzblsmktwu .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ksymexlngw .gt_indent_5 {
+#tzblsmktwu .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ksymexlngw .katex-display {
+#tzblsmktwu .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ksymexlngw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#tzblsmktwu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2163,10 +2168,10 @@ Mean difference in life expectancy between free and not free countries
 <section id="fitted-values-are-the-same-as-the-means" class="level2">
 <h2 class="anchored" data-anchor-id="fitted-values-are-the-same-as-the-means">Fitted values are the same as the means</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>m1_aug <span class="ot">&lt;-</span> <span class="fu">augment</span>(model1)</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(m1_aug, <span class="fu">aes</span>(<span class="at">x =</span> freedom_status, <span class="at">y =</span> .fitted)) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">22</span>), <span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">22</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>m1_aug <span class="ot">&lt;-</span> <span class="fu">augment</span>(model1)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(m1_aug, <span class="fu">aes</span>(<span class="at">x =</span> freedom_status, <span class="at">y =</span> .fitted)) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">22</span>), <span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">22</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -2179,8 +2184,8 @@ Mean difference in life expectancy between free and not free countries
 <section id="residual-plots-now-the-spread-within-each-status" class="level2">
 <h2 class="anchored" data-anchor-id="residual-plots-now-the-spread-within-each-status">Residual plots (now the spread within each status)</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(m1_aug, <span class="fu">aes</span>(<span class="at">x=</span>.resid)) <span class="sc">+</span> <span class="fu">geom_histogram</span>() <span class="sc">+</span> </span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">22</span>), <span class="at">title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">22</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(m1_aug, <span class="fu">aes</span>(<span class="at">x=</span>.resid)) <span class="sc">+</span> <span class="fu">geom_histogram</span>() <span class="sc">+</span> </span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">22</span>), <span class="at">title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">22</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>`stat_bin()` using `bins = 30`. Pick better value `binwidth`.</code></pre>
 </div>
@@ -2212,15 +2217,13 @@ Mean difference in life expectancy between free and not free countries
 </div>
 </div><div class="column" style="width:45%;">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>gapm <span class="sc">%&gt;%</span> <span class="fu">count</span>(continent)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>gapm <span class="sc">|&gt;</span> <span class="fu">count</span>(continent)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 × 2
-  continent     n
-  &lt;fct&gt;     &lt;int&gt;
-1 Africa       36
-2 Americas     17
-3 Asia         31
-4 Europe       21</code></pre>
+<pre><code>  continent  n
+1    Africa 36
+2  Americas 17
+3      Asia 31
+4    Europe 21</code></pre>
 </div>
 </div>
 <ul>
@@ -2232,27 +2235,27 @@ Mean difference in life expectancy between free and not free countries
 <section id="regression-with-world-region" class="level2">
 <h2 class="anchored" data-anchor-id="regression-with-world-region">Regression with world region</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>m_region <span class="ot">=</span> <span class="fu">lm</span>(life_exp <span class="sc">~</span> continent, <span class="at">data =</span> gapm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>m_region <span class="ot">&lt;-</span> gapm <span class="sc">|&gt;</span> <span class="fu">lm</span>(<span class="at">formula =</span> life_exp <span class="sc">~</span> continent)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div id="yzolmqmlea" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#yzolmqmlea table {
+<div id="kkrqderqto" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#kkrqderqto table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#yzolmqmlea thead, #yzolmqmlea tbody, #yzolmqmlea tfoot, #yzolmqmlea tr, #yzolmqmlea td, #yzolmqmlea th {
+#kkrqderqto thead, #kkrqderqto tbody, #kkrqderqto tfoot, #kkrqderqto tr, #kkrqderqto td, #kkrqderqto th {
   border-style: none;
 }
 
-#yzolmqmlea p {
+#kkrqderqto p {
   margin: 0;
   padding: 0;
 }
 
-#yzolmqmlea .gt_table {
+#kkrqderqto .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2278,12 +2281,12 @@ Mean difference in life expectancy between free and not free countries
   border-left-color: #D3D3D3;
 }
 
-#yzolmqmlea .gt_caption {
+#kkrqderqto .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#yzolmqmlea .gt_title {
+#kkrqderqto .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2295,7 +2298,7 @@ Mean difference in life expectancy between free and not free countries
   border-bottom-width: 0;
 }
 
-#yzolmqmlea .gt_subtitle {
+#kkrqderqto .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2307,7 +2310,7 @@ Mean difference in life expectancy between free and not free countries
   border-top-width: 0;
 }
 
-#yzolmqmlea .gt_heading {
+#kkrqderqto .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2319,13 +2322,13 @@ Mean difference in life expectancy between free and not free countries
   border-right-color: #D3D3D3;
 }
 
-#yzolmqmlea .gt_bottom_border {
+#kkrqderqto .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#yzolmqmlea .gt_col_headings {
+#kkrqderqto .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2340,7 +2343,7 @@ Mean difference in life expectancy between free and not free countries
   border-right-color: #D3D3D3;
 }
 
-#yzolmqmlea .gt_col_heading {
+#kkrqderqto .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2360,7 +2363,7 @@ Mean difference in life expectancy between free and not free countries
   overflow-x: hidden;
 }
 
-#yzolmqmlea .gt_column_spanner_outer {
+#kkrqderqto .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2372,15 +2375,15 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 4px;
 }
 
-#yzolmqmlea .gt_column_spanner_outer:first-child {
+#kkrqderqto .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#yzolmqmlea .gt_column_spanner_outer:last-child {
+#kkrqderqto .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#yzolmqmlea .gt_column_spanner {
+#kkrqderqto .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2392,11 +2395,11 @@ Mean difference in life expectancy between free and not free countries
   width: 100%;
 }
 
-#yzolmqmlea .gt_spanner_row {
+#kkrqderqto .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#yzolmqmlea .gt_group_heading {
+#kkrqderqto .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2422,7 +2425,7 @@ Mean difference in life expectancy between free and not free countries
   text-align: left;
 }
 
-#yzolmqmlea .gt_empty_group_heading {
+#kkrqderqto .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2437,15 +2440,15 @@ Mean difference in life expectancy between free and not free countries
   vertical-align: middle;
 }
 
-#yzolmqmlea .gt_from_md > :first-child {
+#kkrqderqto .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#yzolmqmlea .gt_from_md > :last-child {
+#kkrqderqto .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#yzolmqmlea .gt_row {
+#kkrqderqto .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2464,7 +2467,7 @@ Mean difference in life expectancy between free and not free countries
   overflow-x: hidden;
 }
 
-#yzolmqmlea .gt_stub {
+#kkrqderqto .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2477,7 +2480,7 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 5px;
 }
 
-#yzolmqmlea .gt_stub_row_group {
+#kkrqderqto .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2491,15 +2494,15 @@ Mean difference in life expectancy between free and not free countries
   vertical-align: top;
 }
 
-#yzolmqmlea .gt_row_group_first td {
+#kkrqderqto .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#yzolmqmlea .gt_row_group_first th {
+#kkrqderqto .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#yzolmqmlea .gt_summary_row {
+#kkrqderqto .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2509,16 +2512,16 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 5px;
 }
 
-#yzolmqmlea .gt_first_summary_row {
+#kkrqderqto .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#yzolmqmlea .gt_first_summary_row.thick {
+#kkrqderqto .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#yzolmqmlea .gt_last_summary_row {
+#kkrqderqto .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2528,7 +2531,7 @@ Mean difference in life expectancy between free and not free countries
   border-bottom-color: #D3D3D3;
 }
 
-#yzolmqmlea .gt_grand_summary_row {
+#kkrqderqto .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2538,7 +2541,7 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 5px;
 }
 
-#yzolmqmlea .gt_first_grand_summary_row {
+#kkrqderqto .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2548,7 +2551,7 @@ Mean difference in life expectancy between free and not free countries
   border-top-color: #D3D3D3;
 }
 
-#yzolmqmlea .gt_last_grand_summary_row_top {
+#kkrqderqto .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2558,11 +2561,11 @@ Mean difference in life expectancy between free and not free countries
   border-bottom-color: #D3D3D3;
 }
 
-#yzolmqmlea .gt_striped {
+#kkrqderqto .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#yzolmqmlea .gt_table_body {
+#kkrqderqto .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2571,7 +2574,7 @@ Mean difference in life expectancy between free and not free countries
   border-bottom-color: #D3D3D3;
 }
 
-#yzolmqmlea .gt_footnotes {
+#kkrqderqto .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2585,7 +2588,7 @@ Mean difference in life expectancy between free and not free countries
   border-right-color: #D3D3D3;
 }
 
-#yzolmqmlea .gt_footnote {
+#kkrqderqto .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2594,7 +2597,7 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 5px;
 }
 
-#yzolmqmlea .gt_sourcenotes {
+#kkrqderqto .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2608,7 +2611,7 @@ Mean difference in life expectancy between free and not free countries
   border-right-color: #D3D3D3;
 }
 
-#yzolmqmlea .gt_sourcenote {
+#kkrqderqto .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2616,72 +2619,72 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 5px;
 }
 
-#yzolmqmlea .gt_left {
+#kkrqderqto .gt_left {
   text-align: left;
 }
 
-#yzolmqmlea .gt_center {
+#kkrqderqto .gt_center {
   text-align: center;
 }
 
-#yzolmqmlea .gt_right {
+#kkrqderqto .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#yzolmqmlea .gt_font_normal {
+#kkrqderqto .gt_font_normal {
   font-weight: normal;
 }
 
-#yzolmqmlea .gt_font_bold {
+#kkrqderqto .gt_font_bold {
   font-weight: bold;
 }
 
-#yzolmqmlea .gt_font_italic {
+#kkrqderqto .gt_font_italic {
   font-style: italic;
 }
 
-#yzolmqmlea .gt_super {
+#kkrqderqto .gt_super {
   font-size: 65%;
 }
 
-#yzolmqmlea .gt_footnote_marks {
+#kkrqderqto .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#yzolmqmlea .gt_asterisk {
+#kkrqderqto .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#yzolmqmlea .gt_indent_1 {
+#kkrqderqto .gt_indent_1 {
   text-indent: 5px;
 }
 
-#yzolmqmlea .gt_indent_2 {
+#kkrqderqto .gt_indent_2 {
   text-indent: 10px;
 }
 
-#yzolmqmlea .gt_indent_3 {
+#kkrqderqto .gt_indent_3 {
   text-indent: 15px;
 }
 
-#yzolmqmlea .gt_indent_4 {
+#kkrqderqto .gt_indent_4 {
   text-indent: 20px;
 }
 
-#yzolmqmlea .gt_indent_5 {
+#kkrqderqto .gt_indent_5 {
   text-indent: 25px;
 }
 
-#yzolmqmlea .katex-display {
+#kkrqderqto .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#yzolmqmlea div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#kkrqderqto div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2804,14 +2807,14 @@ Mean difference in life expectancy between free and not free countries
 <li>Put the income levels in order</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>gapm2 <span class="ot">=</span> gapm2 <span class="sc">%&gt;%</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a> <span class="fu">mutate</span>(<span class="at">income_level_4 =</span> <span class="fu">fct_relevel</span>(</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>          income_level_4, </span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Low income"</span>, </span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Lower middle income"</span>, </span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Upper middle income"</span>, </span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>            <span class="st">"High income"</span></span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a> ))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>gapm2 <span class="ot">&lt;-</span> gapm2 <span class="sc">|&gt;</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a> <span class="fu">mutate</span>(<span class="at">income_level_4 =</span> <span class="fu">fct_relevel</span>(</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>          income_level_4, </span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Low income"</span>, </span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Lower middle income"</span>, </span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Upper middle income"</span>, </span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>            <span class="st">"High income"</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a> ))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li><p>Make the income levels readable</p>
@@ -2827,17 +2830,17 @@ Mean difference in life expectancy between free and not free countries
 <div class="columns">
 <div class="column" style="width:60%;">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(gapm2, <span class="fu">aes</span>(<span class="at">x =</span> income_level_4, <span class="at">y =</span> life_exp)) <span class="sc">+</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">size =</span> <span class="dv">1</span>, <span class="at">alpha =</span> .<span class="dv">6</span>, <span class="at">width =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">"point"</span>, <span class="at">size =</span> <span class="dv">8</span>, <span class="at">shape =</span> <span class="dv">18</span>) <span class="sc">+</span></span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Income levels"</span>, </span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Country life expectancy (years)"</span>,</span>
-<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Life expectancy vs. income levels"</span>,</span>
-<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> <span class="st">"Diamonds = Income level averages"</span>) <span class="sc">+</span></span>
-<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>), </span>
-<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>), </span>
-<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>), </span>
-<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.text.x=</span><span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">20</span>, <span class="at">vjust =</span> <span class="dv">1</span>, <span class="at">hjust=</span><span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(gapm2, <span class="fu">aes</span>(<span class="at">x =</span> income_level_4, <span class="at">y =</span> life_exp)) <span class="sc">+</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">size =</span> <span class="dv">1</span>, <span class="at">alpha =</span> .<span class="dv">6</span>, <span class="at">width =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">"point"</span>, <span class="at">size =</span> <span class="dv">8</span>, <span class="at">shape =</span> <span class="dv">18</span>) <span class="sc">+</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Income levels"</span>, </span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Country life expectancy (years)"</span>,</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Life expectancy vs. income levels"</span>,</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> <span class="st">"Diamonds = Income level averages"</span>) <span class="sc">+</span></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>), </span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>), </span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>), </span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.text.x=</span><span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">20</span>, <span class="at">vjust =</span> <span class="dv">1</span>, <span class="at">hjust=</span><span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:40%;">
 <div class="cell" data-layout-align="center">
@@ -2973,22 +2976,20 @@ Mean difference in life expectancy between free and not free countries
 </table>
 </div><div class="column" style="width:60%;">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>gapm2 <span class="ot">=</span> gapm2 <span class="sc">%&gt;%</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">income_num =</span> <span class="fu">case_when</span>(</span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>    income_level_4 <span class="sc">==</span> <span class="st">"Low income"</span> <span class="sc">~</span> <span class="dv">1</span>,</span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>    income_level_4 <span class="sc">==</span> <span class="st">"Lower middle income"</span> <span class="sc">~</span> <span class="dv">2</span>,</span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>    income_level_4 <span class="sc">==</span> <span class="st">"Upper middle income"</span> <span class="sc">~</span> <span class="dv">3</span>,</span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>    income_level_4 <span class="sc">==</span> <span class="st">"High income"</span> <span class="sc">~</span> <span class="dv">4</span></span>
-<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  ))</span>
-<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>gapm2 <span class="sc">%&gt;%</span> <span class="fu">select</span>(income_level_4, income_num) <span class="sc">%&gt;%</span> </span>
-<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>gapm2 <span class="ot">&lt;-</span> gapm2 <span class="sc">|&gt;</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">income_num =</span> <span class="fu">case_when</span>(</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>    income_level_4 <span class="sc">==</span> <span class="st">"Low income"</span> <span class="sc">~</span> <span class="dv">1</span>,</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>    income_level_4 <span class="sc">==</span> <span class="st">"Lower middle income"</span> <span class="sc">~</span> <span class="dv">2</span>,</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>    income_level_4 <span class="sc">==</span> <span class="st">"Upper middle income"</span> <span class="sc">~</span> <span class="dv">3</span>,</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>    income_level_4 <span class="sc">==</span> <span class="st">"High income"</span> <span class="sc">~</span> <span class="dv">4</span></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>  ))</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>gapm2 <span class="sc">|&gt;</span> <span class="fu">select</span>(income_level_4, income_num) <span class="sc">|&gt;</span> </span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 2
-  income_level_4      income_num
-  &lt;fct&gt;                    &lt;dbl&gt;
-1 Low income                   1
+<pre><code>       income_level_4 income_num
+1          Low income          1
 2 Upper middle income          3
-3 High income                  4
+3         High income          4
 4 Upper middle income          3
 5 Upper middle income          3
 6 Upper middle income          3</code></pre>
@@ -3000,27 +3001,27 @@ Mean difference in life expectancy between free and not free countries
 <section id="run-the-model-with-the-scored-income" class="level2">
 <h2 class="anchored" data-anchor-id="run-the-model-with-the-scored-income">Run the model with the scored income</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>mod_inc2 <span class="ot">=</span> gapm2 <span class="sc">%&gt;%</span> <span class="fu">lm</span>(<span class="at">formula =</span> life_exp <span class="sc">~</span> income_num)</span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(mod_inc2) <span class="sc">%&gt;%</span> <span class="fu">gt</span>() <span class="sc">%&gt;%</span> <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">37</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">decimals =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>mod_inc2 <span class="ot">&lt;-</span> gapm2 <span class="sc">|&gt;</span> <span class="fu">lm</span>(<span class="at">formula =</span> life_exp <span class="sc">~</span> income_num)</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(mod_inc2) <span class="sc">|&gt;</span> <span class="fu">gt</span>() <span class="sc">|&gt;</span> <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">37</span>) <span class="sc">|&gt;</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">decimals =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="wonlqgcagu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#wonlqgcagu table {
+<div id="mvashkfzsl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#mvashkfzsl table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#wonlqgcagu thead, #wonlqgcagu tbody, #wonlqgcagu tfoot, #wonlqgcagu tr, #wonlqgcagu td, #wonlqgcagu th {
+#mvashkfzsl thead, #mvashkfzsl tbody, #mvashkfzsl tfoot, #mvashkfzsl tr, #mvashkfzsl td, #mvashkfzsl th {
   border-style: none;
 }
 
-#wonlqgcagu p {
+#mvashkfzsl p {
   margin: 0;
   padding: 0;
 }
 
-#wonlqgcagu .gt_table {
+#mvashkfzsl .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -3046,12 +3047,12 @@ Mean difference in life expectancy between free and not free countries
   border-left-color: #D3D3D3;
 }
 
-#wonlqgcagu .gt_caption {
+#mvashkfzsl .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#wonlqgcagu .gt_title {
+#mvashkfzsl .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -3063,7 +3064,7 @@ Mean difference in life expectancy between free and not free countries
   border-bottom-width: 0;
 }
 
-#wonlqgcagu .gt_subtitle {
+#mvashkfzsl .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -3075,7 +3076,7 @@ Mean difference in life expectancy between free and not free countries
   border-top-width: 0;
 }
 
-#wonlqgcagu .gt_heading {
+#mvashkfzsl .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -3087,13 +3088,13 @@ Mean difference in life expectancy between free and not free countries
   border-right-color: #D3D3D3;
 }
 
-#wonlqgcagu .gt_bottom_border {
+#mvashkfzsl .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#wonlqgcagu .gt_col_headings {
+#mvashkfzsl .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3108,7 +3109,7 @@ Mean difference in life expectancy between free and not free countries
   border-right-color: #D3D3D3;
 }
 
-#wonlqgcagu .gt_col_heading {
+#mvashkfzsl .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3128,7 +3129,7 @@ Mean difference in life expectancy between free and not free countries
   overflow-x: hidden;
 }
 
-#wonlqgcagu .gt_column_spanner_outer {
+#mvashkfzsl .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3140,15 +3141,15 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 4px;
 }
 
-#wonlqgcagu .gt_column_spanner_outer:first-child {
+#mvashkfzsl .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#wonlqgcagu .gt_column_spanner_outer:last-child {
+#mvashkfzsl .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#wonlqgcagu .gt_column_spanner {
+#mvashkfzsl .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -3160,11 +3161,11 @@ Mean difference in life expectancy between free and not free countries
   width: 100%;
 }
 
-#wonlqgcagu .gt_spanner_row {
+#mvashkfzsl .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#wonlqgcagu .gt_group_heading {
+#mvashkfzsl .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3190,7 +3191,7 @@ Mean difference in life expectancy between free and not free countries
   text-align: left;
 }
 
-#wonlqgcagu .gt_empty_group_heading {
+#mvashkfzsl .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -3205,15 +3206,15 @@ Mean difference in life expectancy between free and not free countries
   vertical-align: middle;
 }
 
-#wonlqgcagu .gt_from_md > :first-child {
+#mvashkfzsl .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#wonlqgcagu .gt_from_md > :last-child {
+#mvashkfzsl .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#wonlqgcagu .gt_row {
+#mvashkfzsl .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3232,7 +3233,7 @@ Mean difference in life expectancy between free and not free countries
   overflow-x: hidden;
 }
 
-#wonlqgcagu .gt_stub {
+#mvashkfzsl .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3245,7 +3246,7 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 5px;
 }
 
-#wonlqgcagu .gt_stub_row_group {
+#mvashkfzsl .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3259,15 +3260,15 @@ Mean difference in life expectancy between free and not free countries
   vertical-align: top;
 }
 
-#wonlqgcagu .gt_row_group_first td {
+#mvashkfzsl .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#wonlqgcagu .gt_row_group_first th {
+#mvashkfzsl .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#wonlqgcagu .gt_summary_row {
+#mvashkfzsl .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3277,16 +3278,16 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 5px;
 }
 
-#wonlqgcagu .gt_first_summary_row {
+#mvashkfzsl .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#wonlqgcagu .gt_first_summary_row.thick {
+#mvashkfzsl .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#wonlqgcagu .gt_last_summary_row {
+#mvashkfzsl .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3296,7 +3297,7 @@ Mean difference in life expectancy between free and not free countries
   border-bottom-color: #D3D3D3;
 }
 
-#wonlqgcagu .gt_grand_summary_row {
+#mvashkfzsl .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3306,7 +3307,7 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 5px;
 }
 
-#wonlqgcagu .gt_first_grand_summary_row {
+#mvashkfzsl .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3316,7 +3317,7 @@ Mean difference in life expectancy between free and not free countries
   border-top-color: #D3D3D3;
 }
 
-#wonlqgcagu .gt_last_grand_summary_row_top {
+#mvashkfzsl .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3326,11 +3327,11 @@ Mean difference in life expectancy between free and not free countries
   border-bottom-color: #D3D3D3;
 }
 
-#wonlqgcagu .gt_striped {
+#mvashkfzsl .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#wonlqgcagu .gt_table_body {
+#mvashkfzsl .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3339,7 +3340,7 @@ Mean difference in life expectancy between free and not free countries
   border-bottom-color: #D3D3D3;
 }
 
-#wonlqgcagu .gt_footnotes {
+#mvashkfzsl .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3353,7 +3354,7 @@ Mean difference in life expectancy between free and not free countries
   border-right-color: #D3D3D3;
 }
 
-#wonlqgcagu .gt_footnote {
+#mvashkfzsl .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -3362,7 +3363,7 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 5px;
 }
 
-#wonlqgcagu .gt_sourcenotes {
+#mvashkfzsl .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3376,7 +3377,7 @@ Mean difference in life expectancy between free and not free countries
   border-right-color: #D3D3D3;
 }
 
-#wonlqgcagu .gt_sourcenote {
+#mvashkfzsl .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -3384,72 +3385,72 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 5px;
 }
 
-#wonlqgcagu .gt_left {
+#mvashkfzsl .gt_left {
   text-align: left;
 }
 
-#wonlqgcagu .gt_center {
+#mvashkfzsl .gt_center {
   text-align: center;
 }
 
-#wonlqgcagu .gt_right {
+#mvashkfzsl .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#wonlqgcagu .gt_font_normal {
+#mvashkfzsl .gt_font_normal {
   font-weight: normal;
 }
 
-#wonlqgcagu .gt_font_bold {
+#mvashkfzsl .gt_font_bold {
   font-weight: bold;
 }
 
-#wonlqgcagu .gt_font_italic {
+#mvashkfzsl .gt_font_italic {
   font-style: italic;
 }
 
-#wonlqgcagu .gt_super {
+#mvashkfzsl .gt_super {
   font-size: 65%;
 }
 
-#wonlqgcagu .gt_footnote_marks {
+#mvashkfzsl .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#wonlqgcagu .gt_asterisk {
+#mvashkfzsl .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#wonlqgcagu .gt_indent_1 {
+#mvashkfzsl .gt_indent_1 {
   text-indent: 5px;
 }
 
-#wonlqgcagu .gt_indent_2 {
+#mvashkfzsl .gt_indent_2 {
   text-indent: 10px;
 }
 
-#wonlqgcagu .gt_indent_3 {
+#mvashkfzsl .gt_indent_3 {
   text-indent: 15px;
 }
 
-#wonlqgcagu .gt_indent_4 {
+#mvashkfzsl .gt_indent_4 {
   text-indent: 20px;
 }
 
-#wonlqgcagu .gt_indent_5 {
+#mvashkfzsl .gt_indent_5 {
   text-indent: 25px;
 }
 
-#wonlqgcagu .katex-display {
+#mvashkfzsl .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#wonlqgcagu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#mvashkfzsl div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3499,27 +3500,27 @@ Mean difference in life expectancy between free and not free countries
 <section id="interpreting-the-model" class="level2">
 <h2 class="anchored" data-anchor-id="interpreting-the-model">Interpreting the model</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>tidy_mod_inc2 <span class="ot">=</span> <span class="fu">tidy</span>(mod_inc2, <span class="at">conf.int=</span>T)</span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>tidy_mod_inc2 <span class="sc">%&gt;%</span> <span class="fu">gt</span>() <span class="sc">%&gt;%</span> <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">37</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">decimals =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>tidy_mod_inc2 <span class="ot">&lt;-</span> <span class="fu">tidy</span>(mod_inc2, <span class="at">conf.int=</span>T)</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>tidy_mod_inc2 <span class="sc">|&gt;</span> <span class="fu">gt</span>() <span class="sc">|&gt;</span> <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">37</span>) <span class="sc">|&gt;</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">decimals =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="hgajxwaadr" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#hgajxwaadr table {
+<div id="fxvhimxbhh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#fxvhimxbhh table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#hgajxwaadr thead, #hgajxwaadr tbody, #hgajxwaadr tfoot, #hgajxwaadr tr, #hgajxwaadr td, #hgajxwaadr th {
+#fxvhimxbhh thead, #fxvhimxbhh tbody, #fxvhimxbhh tfoot, #fxvhimxbhh tr, #fxvhimxbhh td, #fxvhimxbhh th {
   border-style: none;
 }
 
-#hgajxwaadr p {
+#fxvhimxbhh p {
   margin: 0;
   padding: 0;
 }
 
-#hgajxwaadr .gt_table {
+#fxvhimxbhh .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -3545,12 +3546,12 @@ Mean difference in life expectancy between free and not free countries
   border-left-color: #D3D3D3;
 }
 
-#hgajxwaadr .gt_caption {
+#fxvhimxbhh .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#hgajxwaadr .gt_title {
+#fxvhimxbhh .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -3562,7 +3563,7 @@ Mean difference in life expectancy between free and not free countries
   border-bottom-width: 0;
 }
 
-#hgajxwaadr .gt_subtitle {
+#fxvhimxbhh .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -3574,7 +3575,7 @@ Mean difference in life expectancy between free and not free countries
   border-top-width: 0;
 }
 
-#hgajxwaadr .gt_heading {
+#fxvhimxbhh .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -3586,13 +3587,13 @@ Mean difference in life expectancy between free and not free countries
   border-right-color: #D3D3D3;
 }
 
-#hgajxwaadr .gt_bottom_border {
+#fxvhimxbhh .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#hgajxwaadr .gt_col_headings {
+#fxvhimxbhh .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3607,7 +3608,7 @@ Mean difference in life expectancy between free and not free countries
   border-right-color: #D3D3D3;
 }
 
-#hgajxwaadr .gt_col_heading {
+#fxvhimxbhh .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3627,7 +3628,7 @@ Mean difference in life expectancy between free and not free countries
   overflow-x: hidden;
 }
 
-#hgajxwaadr .gt_column_spanner_outer {
+#fxvhimxbhh .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3639,15 +3640,15 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 4px;
 }
 
-#hgajxwaadr .gt_column_spanner_outer:first-child {
+#fxvhimxbhh .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#hgajxwaadr .gt_column_spanner_outer:last-child {
+#fxvhimxbhh .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#hgajxwaadr .gt_column_spanner {
+#fxvhimxbhh .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -3659,11 +3660,11 @@ Mean difference in life expectancy between free and not free countries
   width: 100%;
 }
 
-#hgajxwaadr .gt_spanner_row {
+#fxvhimxbhh .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#hgajxwaadr .gt_group_heading {
+#fxvhimxbhh .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3689,7 +3690,7 @@ Mean difference in life expectancy between free and not free countries
   text-align: left;
 }
 
-#hgajxwaadr .gt_empty_group_heading {
+#fxvhimxbhh .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -3704,15 +3705,15 @@ Mean difference in life expectancy between free and not free countries
   vertical-align: middle;
 }
 
-#hgajxwaadr .gt_from_md > :first-child {
+#fxvhimxbhh .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#hgajxwaadr .gt_from_md > :last-child {
+#fxvhimxbhh .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#hgajxwaadr .gt_row {
+#fxvhimxbhh .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3731,7 +3732,7 @@ Mean difference in life expectancy between free and not free countries
   overflow-x: hidden;
 }
 
-#hgajxwaadr .gt_stub {
+#fxvhimxbhh .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3744,7 +3745,7 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 5px;
 }
 
-#hgajxwaadr .gt_stub_row_group {
+#fxvhimxbhh .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3758,15 +3759,15 @@ Mean difference in life expectancy between free and not free countries
   vertical-align: top;
 }
 
-#hgajxwaadr .gt_row_group_first td {
+#fxvhimxbhh .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#hgajxwaadr .gt_row_group_first th {
+#fxvhimxbhh .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#hgajxwaadr .gt_summary_row {
+#fxvhimxbhh .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3776,16 +3777,16 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 5px;
 }
 
-#hgajxwaadr .gt_first_summary_row {
+#fxvhimxbhh .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#hgajxwaadr .gt_first_summary_row.thick {
+#fxvhimxbhh .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#hgajxwaadr .gt_last_summary_row {
+#fxvhimxbhh .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3795,7 +3796,7 @@ Mean difference in life expectancy between free and not free countries
   border-bottom-color: #D3D3D3;
 }
 
-#hgajxwaadr .gt_grand_summary_row {
+#fxvhimxbhh .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3805,7 +3806,7 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 5px;
 }
 
-#hgajxwaadr .gt_first_grand_summary_row {
+#fxvhimxbhh .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3815,7 +3816,7 @@ Mean difference in life expectancy between free and not free countries
   border-top-color: #D3D3D3;
 }
 
-#hgajxwaadr .gt_last_grand_summary_row_top {
+#fxvhimxbhh .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3825,11 +3826,11 @@ Mean difference in life expectancy between free and not free countries
   border-bottom-color: #D3D3D3;
 }
 
-#hgajxwaadr .gt_striped {
+#fxvhimxbhh .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#hgajxwaadr .gt_table_body {
+#fxvhimxbhh .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3838,7 +3839,7 @@ Mean difference in life expectancy between free and not free countries
   border-bottom-color: #D3D3D3;
 }
 
-#hgajxwaadr .gt_footnotes {
+#fxvhimxbhh .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3852,7 +3853,7 @@ Mean difference in life expectancy between free and not free countries
   border-right-color: #D3D3D3;
 }
 
-#hgajxwaadr .gt_footnote {
+#fxvhimxbhh .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -3861,7 +3862,7 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 5px;
 }
 
-#hgajxwaadr .gt_sourcenotes {
+#fxvhimxbhh .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3875,7 +3876,7 @@ Mean difference in life expectancy between free and not free countries
   border-right-color: #D3D3D3;
 }
 
-#hgajxwaadr .gt_sourcenote {
+#fxvhimxbhh .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -3883,72 +3884,72 @@ Mean difference in life expectancy between free and not free countries
   padding-right: 5px;
 }
 
-#hgajxwaadr .gt_left {
+#fxvhimxbhh .gt_left {
   text-align: left;
 }
 
-#hgajxwaadr .gt_center {
+#fxvhimxbhh .gt_center {
   text-align: center;
 }
 
-#hgajxwaadr .gt_right {
+#fxvhimxbhh .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#hgajxwaadr .gt_font_normal {
+#fxvhimxbhh .gt_font_normal {
   font-weight: normal;
 }
 
-#hgajxwaadr .gt_font_bold {
+#fxvhimxbhh .gt_font_bold {
   font-weight: bold;
 }
 
-#hgajxwaadr .gt_font_italic {
+#fxvhimxbhh .gt_font_italic {
   font-style: italic;
 }
 
-#hgajxwaadr .gt_super {
+#fxvhimxbhh .gt_super {
   font-size: 65%;
 }
 
-#hgajxwaadr .gt_footnote_marks {
+#fxvhimxbhh .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#hgajxwaadr .gt_asterisk {
+#fxvhimxbhh .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#hgajxwaadr .gt_indent_1 {
+#fxvhimxbhh .gt_indent_1 {
   text-indent: 5px;
 }
 
-#hgajxwaadr .gt_indent_2 {
+#fxvhimxbhh .gt_indent_2 {
   text-indent: 10px;
 }
 
-#hgajxwaadr .gt_indent_3 {
+#fxvhimxbhh .gt_indent_3 {
   text-indent: 15px;
 }
 
-#hgajxwaadr .gt_indent_4 {
+#fxvhimxbhh .gt_indent_4 {
   text-indent: 20px;
 }
 
-#hgajxwaadr .gt_indent_5 {
+#fxvhimxbhh .gt_indent_5 {
   text-indent: 25px;
 }
 
-#hgajxwaadr .katex-display {
+#fxvhimxbhh .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#hgajxwaadr div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#fxvhimxbhh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -4004,9 +4005,9 @@ Mean difference in life expectancy between free and not free countries
 <div class="columns">
 <div class="column" style="width:50%;">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">40</span>)</span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>gapm2 <span class="ot">=</span> gapm2 <span class="sc">%&gt;%</span> <span class="fu">rowwise</span>() <span class="sc">%&gt;%</span> </span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">life_exp_sim =</span> <span class="fu">rnorm</span>(<span class="dv">1</span>, <span class="at">mean =</span> <span class="dv">23</span><span class="sc">*</span><span class="fu">log</span>(<span class="dv">8</span><span class="sc">*</span>(income_num<span class="fl">-0.7</span>)), <span class="at">sd=</span><span class="dv">5</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">40</span>)</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>gapm2 <span class="ot">&lt;-</span> gapm2 <span class="sc">|&gt;</span> <span class="fu">rowwise</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">life_exp_sim =</span> <span class="fu">rnorm</span>(<span class="dv">1</span>, <span class="at">mean =</span> <span class="dv">23</span><span class="sc">*</span><span class="fu">log</span>(<span class="dv">8</span><span class="sc">*</span>(income_num<span class="fl">-0.7</span>)), <span class="at">sd=</span><span class="dv">5</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output cell-output-stderr">

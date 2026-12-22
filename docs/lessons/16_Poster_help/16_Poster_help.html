@@ -259,129 +259,7 @@ window.Quarto = {
 
 <div class="cell">
 <div class="cell-output cell-output-stderr">
-<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
-✔ forcats   1.0.1     ✔ readr     2.2.0
-✔ ggplot2   4.0.3     ✔ stringr   1.6.0
-✔ lubridate 1.9.5     ✔ tibble    3.3.1
-✔ purrr     1.2.2     ✔ tidyr     1.3.2
-── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
-✖ dplyr::filter() masks stats::filter()
-✖ dplyr::lag()    masks stats::lag()
-ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors
-
-Attaching package: 'janitor'
-
-
-The following objects are masked from 'package:stats':
-
-    chisq.test, fisher.test
-
-
-
-Attaching package: 'rstatix'
-
-
-The following object is masked from 'package:janitor':
-
-    make_clean_names
-
-
-The following object is masked from 'package:stats':
-
-    filter
-
-
-
-Attaching package: 'gridExtra'
-
-
-The following object is masked from 'package:dplyr':
-
-    combine
-
-
-
-Attaching package: 'plotly'
-
-
-The following object is masked from 'package:ggplot2':
-
-    last_plot
-
-
-The following object is masked from 'package:stats':
-
-    filter
-
-
-The following object is masked from 'package:graphics':
-
-    layout
-
-
-Loading required package: maditr
-
-
-To modify variables or add new variables:
-             let(mtcars, new_var = 42, new_var2 = new_var*hp) %&gt;% head()
-
-
-
-Attaching package: 'maditr'
-
-
-The following object is masked from 'package:purrr':
-
-    transpose
-
-
-The following object is masked from 'package:readr':
-
-    cols
-
-
-The following objects are masked from 'package:dplyr':
-
-    between, coalesce, first, last
-
-
-
-Attaching package: 'expss'
-
-
-The following objects are masked from 'package:gtsummary':
-
-    contains, vars, where
-
-
-The following objects are masked from 'package:gt':
-
-    contains, gt, tab_caption, vars, where
-
-
-The following objects are masked from 'package:stringr':
-
-    fixed, regex
-
-
-The following objects are masked from 'package:purrr':
-
-    keep, modify, modify_if, when
-
-
-The following objects are masked from 'package:tidyr':
-
-    contains, nest
-
-
-The following object is masked from 'package:ggplot2':
-
-    vars
-
-
-The following objects are masked from 'package:dplyr':
-
-    compute, contains, na_if, recode, vars, where</code></pre>
+<pre><code>Warning: Missing `trust` will be set to FALSE by default for RData in 2.0.0.</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning: There was 1 warning in `mutate()`.
@@ -416,7 +294,7 @@ Caused by warning:
 </ul>
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_3f951b85" minutes="2" seconds="0" update-every="1" tabindex="0" style="right:0;bottom:0;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_fcafaae5" minutes="2" seconds="0" update-every="1" tabindex="0" style="right:0;bottom:0;"></countdown-timer>
 </div>
 </div>
 </section>
@@ -431,7 +309,7 @@ Caused by warning:
 </ul>
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_e203b1b6" minutes="8" seconds="0" update-every="1" tabindex="0" style="right:0;bottom:0;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_b5b73748" minutes="8" seconds="0" update-every="1" tabindex="0" style="right:0;bottom:0;"></countdown-timer>
 </div>
 </div>
 </section>
@@ -511,9 +389,9 @@ Caused by warning:
 <div class="columns">
 <div class="column" style="width:60%;">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gtsummary)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(gtsummary)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>gapm2_vars <span class="ot">=</span> gapm2 <span class="sc">%&gt;%</span> </span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>gapm2_vars <span class="ot">&lt;-</span> gapm2 <span class="sc">|&gt;</span> </span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(cell_phones_100, </span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>         vax_rate, </span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>         freedom_status, </span>
@@ -536,9 +414,9 @@ Caused by warning:
 </div>
 </div><div class="column" style="width:40%;">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gtsummary)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(gtsummary)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>gapm2_vars <span class="ot">=</span> gapm2 <span class="sc">%&gt;%</span> </span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>gapm2_vars <span class="ot">&lt;-</span> gapm2 <span class="sc">|&gt;</span> </span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(cell_phones_100, </span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>         vax_rate, </span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>         freedom_status, </span>
@@ -557,27 +435,27 @@ Caused by warning:
 <span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    happiness_score <span class="sc">~</span> <span class="st">"Happiness score"</span></span>
 <span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    ), </span>
 <span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">statistic =</span> <span class="fu">list</span>(<span class="fu">all_continuous</span>() <span class="sc">~</span> <span class="st">"{mean} ({sd})"</span>)</span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span> </span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_gt</span>() <span class="sc">%&gt;%</span> </span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_gt</span>() <span class="sc">|&gt;</span> </span>
 <span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">26</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="tfdzlyizlz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#tfdzlyizlz table {
+<div id="shgwkvgnam" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#shgwkvgnam table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#tfdzlyizlz thead, #tfdzlyizlz tbody, #tfdzlyizlz tfoot, #tfdzlyizlz tr, #tfdzlyizlz td, #tfdzlyizlz th {
+#shgwkvgnam thead, #shgwkvgnam tbody, #shgwkvgnam tfoot, #shgwkvgnam tr, #shgwkvgnam td, #shgwkvgnam th {
   border-style: none;
 }
 
-#tfdzlyizlz p {
+#shgwkvgnam p {
   margin: 0;
   padding: 0;
 }
 
-#tfdzlyizlz .gt_table {
+#shgwkvgnam .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -603,12 +481,12 @@ Caused by warning:
   border-left-color: #D3D3D3;
 }
 
-#tfdzlyizlz .gt_caption {
+#shgwkvgnam .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#tfdzlyizlz .gt_title {
+#shgwkvgnam .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -620,7 +498,7 @@ Caused by warning:
   border-bottom-width: 0;
 }
 
-#tfdzlyizlz .gt_subtitle {
+#shgwkvgnam .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -632,7 +510,7 @@ Caused by warning:
   border-top-width: 0;
 }
 
-#tfdzlyizlz .gt_heading {
+#shgwkvgnam .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -644,13 +522,13 @@ Caused by warning:
   border-right-color: #D3D3D3;
 }
 
-#tfdzlyizlz .gt_bottom_border {
+#shgwkvgnam .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#tfdzlyizlz .gt_col_headings {
+#shgwkvgnam .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -665,7 +543,7 @@ Caused by warning:
   border-right-color: #D3D3D3;
 }
 
-#tfdzlyizlz .gt_col_heading {
+#shgwkvgnam .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -685,7 +563,7 @@ Caused by warning:
   overflow-x: hidden;
 }
 
-#tfdzlyizlz .gt_column_spanner_outer {
+#shgwkvgnam .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -697,15 +575,15 @@ Caused by warning:
   padding-right: 4px;
 }
 
-#tfdzlyizlz .gt_column_spanner_outer:first-child {
+#shgwkvgnam .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#tfdzlyizlz .gt_column_spanner_outer:last-child {
+#shgwkvgnam .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#tfdzlyizlz .gt_column_spanner {
+#shgwkvgnam .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -717,11 +595,11 @@ Caused by warning:
   width: 100%;
 }
 
-#tfdzlyizlz .gt_spanner_row {
+#shgwkvgnam .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#tfdzlyizlz .gt_group_heading {
+#shgwkvgnam .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -747,7 +625,7 @@ Caused by warning:
   text-align: left;
 }
 
-#tfdzlyizlz .gt_empty_group_heading {
+#shgwkvgnam .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -762,15 +640,15 @@ Caused by warning:
   vertical-align: middle;
 }
 
-#tfdzlyizlz .gt_from_md > :first-child {
+#shgwkvgnam .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#tfdzlyizlz .gt_from_md > :last-child {
+#shgwkvgnam .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#tfdzlyizlz .gt_row {
+#shgwkvgnam .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -789,7 +667,7 @@ Caused by warning:
   overflow-x: hidden;
 }
 
-#tfdzlyizlz .gt_stub {
+#shgwkvgnam .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -802,7 +680,7 @@ Caused by warning:
   padding-right: 5px;
 }
 
-#tfdzlyizlz .gt_stub_row_group {
+#shgwkvgnam .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -816,15 +694,15 @@ Caused by warning:
   vertical-align: top;
 }
 
-#tfdzlyizlz .gt_row_group_first td {
+#shgwkvgnam .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#tfdzlyizlz .gt_row_group_first th {
+#shgwkvgnam .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#tfdzlyizlz .gt_summary_row {
+#shgwkvgnam .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -834,16 +712,16 @@ Caused by warning:
   padding-right: 5px;
 }
 
-#tfdzlyizlz .gt_first_summary_row {
+#shgwkvgnam .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#tfdzlyizlz .gt_first_summary_row.thick {
+#shgwkvgnam .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#tfdzlyizlz .gt_last_summary_row {
+#shgwkvgnam .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -853,7 +731,7 @@ Caused by warning:
   border-bottom-color: #D3D3D3;
 }
 
-#tfdzlyizlz .gt_grand_summary_row {
+#shgwkvgnam .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -863,7 +741,7 @@ Caused by warning:
   padding-right: 5px;
 }
 
-#tfdzlyizlz .gt_first_grand_summary_row {
+#shgwkvgnam .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -873,7 +751,7 @@ Caused by warning:
   border-top-color: #D3D3D3;
 }
 
-#tfdzlyizlz .gt_last_grand_summary_row_top {
+#shgwkvgnam .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -883,11 +761,11 @@ Caused by warning:
   border-bottom-color: #D3D3D3;
 }
 
-#tfdzlyizlz .gt_striped {
+#shgwkvgnam .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#tfdzlyizlz .gt_table_body {
+#shgwkvgnam .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -896,7 +774,7 @@ Caused by warning:
   border-bottom-color: #D3D3D3;
 }
 
-#tfdzlyizlz .gt_footnotes {
+#shgwkvgnam .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -910,7 +788,7 @@ Caused by warning:
   border-right-color: #D3D3D3;
 }
 
-#tfdzlyizlz .gt_footnote {
+#shgwkvgnam .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -919,7 +797,7 @@ Caused by warning:
   padding-right: 5px;
 }
 
-#tfdzlyizlz .gt_sourcenotes {
+#shgwkvgnam .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -933,7 +811,7 @@ Caused by warning:
   border-right-color: #D3D3D3;
 }
 
-#tfdzlyizlz .gt_sourcenote {
+#shgwkvgnam .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -941,72 +819,72 @@ Caused by warning:
   padding-right: 5px;
 }
 
-#tfdzlyizlz .gt_left {
+#shgwkvgnam .gt_left {
   text-align: left;
 }
 
-#tfdzlyizlz .gt_center {
+#shgwkvgnam .gt_center {
   text-align: center;
 }
 
-#tfdzlyizlz .gt_right {
+#shgwkvgnam .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#tfdzlyizlz .gt_font_normal {
+#shgwkvgnam .gt_font_normal {
   font-weight: normal;
 }
 
-#tfdzlyizlz .gt_font_bold {
+#shgwkvgnam .gt_font_bold {
   font-weight: bold;
 }
 
-#tfdzlyizlz .gt_font_italic {
+#shgwkvgnam .gt_font_italic {
   font-style: italic;
 }
 
-#tfdzlyizlz .gt_super {
+#shgwkvgnam .gt_super {
   font-size: 65%;
 }
 
-#tfdzlyizlz .gt_footnote_marks {
+#shgwkvgnam .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#tfdzlyizlz .gt_asterisk {
+#shgwkvgnam .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#tfdzlyizlz .gt_indent_1 {
+#shgwkvgnam .gt_indent_1 {
   text-indent: 5px;
 }
 
-#tfdzlyizlz .gt_indent_2 {
+#shgwkvgnam .gt_indent_2 {
   text-indent: 10px;
 }
 
-#tfdzlyizlz .gt_indent_3 {
+#shgwkvgnam .gt_indent_3 {
   text-indent: 15px;
 }
 
-#tfdzlyizlz .gt_indent_4 {
+#shgwkvgnam .gt_indent_4 {
   text-indent: 20px;
 }
 
-#tfdzlyizlz .gt_indent_5 {
+#shgwkvgnam .gt_indent_5 {
   text-indent: 25px;
 }
 
-#tfdzlyizlz .katex-display {
+#shgwkvgnam .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#tfdzlyizlz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#shgwkvgnam div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1105,9 +983,9 @@ Caused by warning:
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    income_level_4 <span class="sc">~</span> <span class="st">"Income level"</span>,</span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    vax_rate <span class="sc">~</span> <span class="st">"Vaccination rate (%)"</span>,</span>
 <span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    happiness_score <span class="sc">~</span> <span class="st">"Happiness score"</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    )) <span class="sc">%&gt;%</span> </span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_gt</span>() <span class="sc">%&gt;%</span> </span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">25</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    )) <span class="sc">|&gt;</span> </span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_gt</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">25</span>) <span class="sc">|&gt;</span></span>
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_width</span>(label <span class="sc">~</span> <span class="fu">px</span>(<span class="dv">250</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:48%;">
@@ -1121,28 +999,28 @@ Caused by warning:
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    income_level_4 <span class="sc">~</span> <span class="st">"Income level"</span>,</span>
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    vax_rate <span class="sc">~</span> <span class="st">"Vaccination rate (%)"</span>,</span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    happiness_score <span class="sc">~</span> <span class="st">"Happiness score"</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    )) <span class="sc">%&gt;%</span> </span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_gt</span>() <span class="sc">%&gt;%</span> </span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">25</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    )) <span class="sc">|&gt;</span> </span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_gt</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">25</span>) <span class="sc">|&gt;</span></span>
 <span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_width</span>(label <span class="sc">~</span> <span class="fu">px</span>(<span class="dv">250</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="uthjwzcpbt" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#uthjwzcpbt table {
+<div id="onwnetteqz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#onwnetteqz table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#uthjwzcpbt thead, #uthjwzcpbt tbody, #uthjwzcpbt tfoot, #uthjwzcpbt tr, #uthjwzcpbt td, #uthjwzcpbt th {
+#onwnetteqz thead, #onwnetteqz tbody, #onwnetteqz tfoot, #onwnetteqz tr, #onwnetteqz td, #onwnetteqz th {
   border-style: none;
 }
 
-#uthjwzcpbt p {
+#onwnetteqz p {
   margin: 0;
   padding: 0;
 }
 
-#uthjwzcpbt .gt_table {
+#onwnetteqz .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1168,12 +1046,12 @@ Caused by warning:
   border-left-color: #D3D3D3;
 }
 
-#uthjwzcpbt .gt_caption {
+#onwnetteqz .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#uthjwzcpbt .gt_title {
+#onwnetteqz .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1185,7 +1063,7 @@ Caused by warning:
   border-bottom-width: 0;
 }
 
-#uthjwzcpbt .gt_subtitle {
+#onwnetteqz .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1197,7 +1075,7 @@ Caused by warning:
   border-top-width: 0;
 }
 
-#uthjwzcpbt .gt_heading {
+#onwnetteqz .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1209,13 +1087,13 @@ Caused by warning:
   border-right-color: #D3D3D3;
 }
 
-#uthjwzcpbt .gt_bottom_border {
+#onwnetteqz .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#uthjwzcpbt .gt_col_headings {
+#onwnetteqz .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1230,7 +1108,7 @@ Caused by warning:
   border-right-color: #D3D3D3;
 }
 
-#uthjwzcpbt .gt_col_heading {
+#onwnetteqz .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1250,7 +1128,7 @@ Caused by warning:
   overflow-x: hidden;
 }
 
-#uthjwzcpbt .gt_column_spanner_outer {
+#onwnetteqz .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1262,15 +1140,15 @@ Caused by warning:
   padding-right: 4px;
 }
 
-#uthjwzcpbt .gt_column_spanner_outer:first-child {
+#onwnetteqz .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#uthjwzcpbt .gt_column_spanner_outer:last-child {
+#onwnetteqz .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#uthjwzcpbt .gt_column_spanner {
+#onwnetteqz .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1282,11 +1160,11 @@ Caused by warning:
   width: 100%;
 }
 
-#uthjwzcpbt .gt_spanner_row {
+#onwnetteqz .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#uthjwzcpbt .gt_group_heading {
+#onwnetteqz .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1312,7 +1190,7 @@ Caused by warning:
   text-align: left;
 }
 
-#uthjwzcpbt .gt_empty_group_heading {
+#onwnetteqz .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1327,15 +1205,15 @@ Caused by warning:
   vertical-align: middle;
 }
 
-#uthjwzcpbt .gt_from_md > :first-child {
+#onwnetteqz .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#uthjwzcpbt .gt_from_md > :last-child {
+#onwnetteqz .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#uthjwzcpbt .gt_row {
+#onwnetteqz .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1354,7 +1232,7 @@ Caused by warning:
   overflow-x: hidden;
 }
 
-#uthjwzcpbt .gt_stub {
+#onwnetteqz .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1367,7 +1245,7 @@ Caused by warning:
   padding-right: 5px;
 }
 
-#uthjwzcpbt .gt_stub_row_group {
+#onwnetteqz .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1381,15 +1259,15 @@ Caused by warning:
   vertical-align: top;
 }
 
-#uthjwzcpbt .gt_row_group_first td {
+#onwnetteqz .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#uthjwzcpbt .gt_row_group_first th {
+#onwnetteqz .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#uthjwzcpbt .gt_summary_row {
+#onwnetteqz .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1399,16 +1277,16 @@ Caused by warning:
   padding-right: 5px;
 }
 
-#uthjwzcpbt .gt_first_summary_row {
+#onwnetteqz .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#uthjwzcpbt .gt_first_summary_row.thick {
+#onwnetteqz .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#uthjwzcpbt .gt_last_summary_row {
+#onwnetteqz .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1418,7 +1296,7 @@ Caused by warning:
   border-bottom-color: #D3D3D3;
 }
 
-#uthjwzcpbt .gt_grand_summary_row {
+#onwnetteqz .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1428,7 +1306,7 @@ Caused by warning:
   padding-right: 5px;
 }
 
-#uthjwzcpbt .gt_first_grand_summary_row {
+#onwnetteqz .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1438,7 +1316,7 @@ Caused by warning:
   border-top-color: #D3D3D3;
 }
 
-#uthjwzcpbt .gt_last_grand_summary_row_top {
+#onwnetteqz .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1448,11 +1326,11 @@ Caused by warning:
   border-bottom-color: #D3D3D3;
 }
 
-#uthjwzcpbt .gt_striped {
+#onwnetteqz .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#uthjwzcpbt .gt_table_body {
+#onwnetteqz .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1461,7 +1339,7 @@ Caused by warning:
   border-bottom-color: #D3D3D3;
 }
 
-#uthjwzcpbt .gt_footnotes {
+#onwnetteqz .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1475,7 +1353,7 @@ Caused by warning:
   border-right-color: #D3D3D3;
 }
 
-#uthjwzcpbt .gt_footnote {
+#onwnetteqz .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1484,7 +1362,7 @@ Caused by warning:
   padding-right: 5px;
 }
 
-#uthjwzcpbt .gt_sourcenotes {
+#onwnetteqz .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1498,7 +1376,7 @@ Caused by warning:
   border-right-color: #D3D3D3;
 }
 
-#uthjwzcpbt .gt_sourcenote {
+#onwnetteqz .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1506,72 +1384,72 @@ Caused by warning:
   padding-right: 5px;
 }
 
-#uthjwzcpbt .gt_left {
+#onwnetteqz .gt_left {
   text-align: left;
 }
 
-#uthjwzcpbt .gt_center {
+#onwnetteqz .gt_center {
   text-align: center;
 }
 
-#uthjwzcpbt .gt_right {
+#onwnetteqz .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#uthjwzcpbt .gt_font_normal {
+#onwnetteqz .gt_font_normal {
   font-weight: normal;
 }
 
-#uthjwzcpbt .gt_font_bold {
+#onwnetteqz .gt_font_bold {
   font-weight: bold;
 }
 
-#uthjwzcpbt .gt_font_italic {
+#onwnetteqz .gt_font_italic {
   font-style: italic;
 }
 
-#uthjwzcpbt .gt_super {
+#onwnetteqz .gt_super {
   font-size: 65%;
 }
 
-#uthjwzcpbt .gt_footnote_marks {
+#onwnetteqz .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#uthjwzcpbt .gt_asterisk {
+#onwnetteqz .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#uthjwzcpbt .gt_indent_1 {
+#onwnetteqz .gt_indent_1 {
   text-indent: 5px;
 }
 
-#uthjwzcpbt .gt_indent_2 {
+#onwnetteqz .gt_indent_2 {
   text-indent: 10px;
 }
 
-#uthjwzcpbt .gt_indent_3 {
+#onwnetteqz .gt_indent_3 {
   text-indent: 15px;
 }
 
-#uthjwzcpbt .gt_indent_4 {
+#onwnetteqz .gt_indent_4 {
   text-indent: 20px;
 }
 
-#uthjwzcpbt .gt_indent_5 {
+#onwnetteqz .gt_indent_5 {
   text-indent: 25px;
 }
 
-#uthjwzcpbt .katex-display {
+#onwnetteqz .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#uthjwzcpbt div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#onwnetteqz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1725,13 +1603,13 @@ Caused by warning:
 <div class="cell">
 <details class="code-fold">
 <summary>Code for forest plot</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom.helpers)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(broom.helpers)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>model_tidy <span class="ot">=</span> <span class="fu">tidy_and_attach</span>(final_model, <span class="at">conf.int=</span>T) <span class="sc">%&gt;%</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy_remove_intercept</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy_add_reference_rows</span>() <span class="sc">%&gt;%</span> <span class="fu">tidy_add_estimate_to_reference_rows</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy_add_term_labels</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">label =</span> <span class="fu">fct_rev</span>(<span class="fu">fct_inorder</span>(label))) <span class="sc">%&gt;%</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>model_tidy <span class="ot">&lt;-</span> <span class="fu">tidy_and_attach</span>(final_model, <span class="at">conf.int=</span>T) <span class="sc">|&gt;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy_remove_intercept</span>() <span class="sc">|&gt;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy_add_reference_rows</span>() <span class="sc">|&gt;</span> <span class="fu">tidy_add_estimate_to_reference_rows</span>() <span class="sc">|&gt;</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy_add_term_labels</span>() <span class="sc">|&gt;</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">label =</span> <span class="fu">fct_rev</span>(<span class="fu">fct_inorder</span>(label))) <span class="sc">|&gt;</span></span>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">var_label =</span> <span class="fu">case_match</span>(var_label, </span>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"BS_q"</span> <span class="sc">~</span> <span class="st">"Basic sanitation"</span>,</span>
 <span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"freedom_status"</span> <span class="sc">~</span> <span class="st">"Freedom status"</span>,</span>
@@ -1740,7 +1618,7 @@ Caused by warning:
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"happiness_score"</span> <span class="sc">~</span> <span class="st">"  "</span>,</span>
 <span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"cell_phones_100"</span> <span class="sc">~</span> <span class="st">"    "</span>,</span>
 <span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>                               <span class="at">.default =</span> var_label</span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>                         )) <span class="sc">%&gt;%</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>                         )) <span class="sc">|&gt;</span></span>
 <span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">label =</span> <span class="fu">case_match</span>(label, </span>
 <span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"vax_rate"</span> <span class="sc">~</span> <span class="st">"Vaccination rate (%)"</span>,</span>
 <span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"happiness_score"</span> <span class="sc">~</span> <span class="st">"Happiness score"</span>,</span>
@@ -1763,55 +1641,41 @@ Caused by warning:
 </div>
 </div><div class="column" style="width:50%;">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom.helpers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>
-Attaching package: 'broom.helpers'</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>The following objects are masked from 'package:expss':
-
-    contains, vars, where</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>The following objects are masked from 'package:gtsummary':
-
-    all_categorical, all_continuous, all_contrasts, all_dichotomous,
-    all_interaction, all_intercepts</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>model_tidy <span class="ot">=</span> <span class="fu">tidy_and_attach</span>(final_model, <span class="at">conf.int=</span>T) <span class="sc">%&gt;%</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy_remove_intercept</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy_add_reference_rows</span>() <span class="sc">%&gt;%</span> <span class="fu">tidy_add_estimate_to_reference_rows</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy_add_term_labels</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">var_label =</span> <span class="fu">case_match</span>(var_label, </span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"BS_q"</span> <span class="sc">~</span> <span class="st">"Basic </span><span class="sc">\n</span><span class="st"> sanitation"</span>,</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"freedom_status"</span> <span class="sc">~</span> <span class="st">"Freedom </span><span class="sc">\n</span><span class="st"> status"</span>,</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"income_level_4"</span> <span class="sc">~</span> <span class="st">"Income </span><span class="sc">\n</span><span class="st"> level"</span>,</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"vax_rate"</span> <span class="sc">~</span> <span class="st">" "</span>,</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"happiness_score"</span> <span class="sc">~</span> <span class="st">"  "</span>,</span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"cell_phones_100"</span> <span class="sc">~</span> <span class="st">"    "</span>,</span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>                               <span class="at">.default =</span> var_label</span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>                         )) <span class="sc">%&gt;%</span></span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">label =</span> <span class="fu">case_match</span>(label, </span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"vax_rate"</span> <span class="sc">~</span> <span class="st">"Vaccination rate (%)"</span>,</span>
-<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"happiness_score"</span> <span class="sc">~</span> <span class="st">"Happiness score"</span>,</span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"cell_phones_100"</span> <span class="sc">~</span> <span class="st">"Cell phones per </span><span class="sc">\n</span><span class="st"> 100 people "</span>,</span>
-<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>                               <span class="at">.default =</span> label</span>
-<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>                         )) <span class="sc">%&gt;%</span></span>
-<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">label =</span> <span class="fu">fct_rev</span>(<span class="fu">fct_inorder</span>(label)))</span>
-<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data=</span>model_tidy, <span class="fu">aes</span>(<span class="at">y=</span>label, <span class="at">x=</span>estimate, <span class="at">xmin=</span>conf.low, <span class="at">xmax=</span>conf.high)) <span class="sc">+</span> </span>
-<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_grid</span>(<span class="at">rows =</span> <span class="fu">vars</span>(var_label), <span class="at">scales =</span> <span class="st">"free"</span>,</span>
-<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>             <span class="at">space=</span><span class="st">'free_y'</span>, <span class="at">switch =</span> <span class="st">"y"</span>) <span class="sc">+</span> </span>
-<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span>  <span class="fu">geom_errorbarh</span>(<span class="at">height=</span>.<span class="dv">2</span>) <span class="sc">+</span> </span>
-<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept=</span><span class="dv">0</span>, <span class="at">color=</span><span class="st">'#C2352F'</span>, <span class="at">linetype=</span><span class="st">'dashed'</span>, <span class="at">alpha=</span><span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>() <span class="sc">+</span></span>
-<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Beta"</span>, <span class="at">y =</span> <span class="st">"Variables"</span>) <span class="sc">+</span></span>
-<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">16</span>), <span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">16</span>), </span>
-<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">16</span>), <span class="at">strip.placement =</span> <span class="st">"outside"</span>, </span>
-<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.text.y.left =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">16</span>, <span class="at">angle =</span> <span class="dv">0</span>), </span>
-<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.background =</span> <span class="fu">element_blank</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(broom.helpers)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>model_tidy <span class="ot">&lt;-</span> <span class="fu">tidy_and_attach</span>(final_model, <span class="at">conf.int=</span>T) <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy_remove_intercept</span>() <span class="sc">|&gt;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy_add_reference_rows</span>() <span class="sc">|&gt;</span> <span class="fu">tidy_add_estimate_to_reference_rows</span>() <span class="sc">|&gt;</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy_add_term_labels</span>() <span class="sc">|&gt;</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">var_label =</span> <span class="fu">case_match</span>(var_label, </span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"BS_q"</span> <span class="sc">~</span> <span class="st">"Basic </span><span class="sc">\n</span><span class="st"> sanitation"</span>,</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"freedom_status"</span> <span class="sc">~</span> <span class="st">"Freedom </span><span class="sc">\n</span><span class="st"> status"</span>,</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"income_level_4"</span> <span class="sc">~</span> <span class="st">"Income </span><span class="sc">\n</span><span class="st"> level"</span>,</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"vax_rate"</span> <span class="sc">~</span> <span class="st">" "</span>,</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"happiness_score"</span> <span class="sc">~</span> <span class="st">"  "</span>,</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"cell_phones_100"</span> <span class="sc">~</span> <span class="st">"    "</span>,</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>                               <span class="at">.default =</span> var_label</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>                         )) <span class="sc">|&gt;</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">label =</span> <span class="fu">case_match</span>(label, </span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"vax_rate"</span> <span class="sc">~</span> <span class="st">"Vaccination rate (%)"</span>,</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"happiness_score"</span> <span class="sc">~</span> <span class="st">"Happiness score"</span>,</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"cell_phones_100"</span> <span class="sc">~</span> <span class="st">"Cell phones per </span><span class="sc">\n</span><span class="st"> 100 people "</span>,</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>                               <span class="at">.default =</span> label</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>                         )) <span class="sc">|&gt;</span></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">label =</span> <span class="fu">fct_rev</span>(<span class="fu">fct_inorder</span>(label)))</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data=</span>model_tidy, <span class="fu">aes</span>(<span class="at">y=</span>label, <span class="at">x=</span>estimate, <span class="at">xmin=</span>conf.low, <span class="at">xmax=</span>conf.high)) <span class="sc">+</span> </span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_grid</span>(<span class="at">rows =</span> <span class="fu">vars</span>(var_label), <span class="at">scales =</span> <span class="st">"free"</span>,</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>             <span class="at">space=</span><span class="st">'free_y'</span>, <span class="at">switch =</span> <span class="st">"y"</span>) <span class="sc">+</span> </span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span>  <span class="fu">geom_errorbarh</span>(<span class="at">height=</span>.<span class="dv">2</span>) <span class="sc">+</span> </span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept=</span><span class="dv">0</span>, <span class="at">color=</span><span class="st">'#C2352F'</span>, <span class="at">linetype=</span><span class="st">'dashed'</span>, <span class="at">alpha=</span><span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>() <span class="sc">+</span></span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Beta"</span>, <span class="at">y =</span> <span class="st">"Variables"</span>) <span class="sc">+</span></span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">16</span>), <span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">16</span>), </span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">16</span>), <span class="at">strip.placement =</span> <span class="st">"outside"</span>, </span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.text.y.left =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">16</span>, <span class="at">angle =</span> <span class="dv">0</span>), </span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.background =</span> <span class="fu">element_blank</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning: `geom_errorbarh()` was deprecated in ggplot2 4.0.0.
 ℹ Please use the `orientation` argument of `geom_errorbar()` instead.</code></pre>

@@ -4283,7 +4283,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">November 25, 2026</p>
+      <p class="date-modified">December 21, 2026</p>
     </div>
   </div>
     
@@ -4388,8 +4388,8 @@ Tip
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>grp1 <span class="ot">=</span> <span class="fu">c</span>(<span class="fl">69.25</span>, <span class="fl">72.80</span>, <span class="fl">68.73</span>, <span class="fl">72.01</span>, <span class="fl">70.36</span>, <span class="fl">71.49</span>, <span class="fl">72.73</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>grp2 <span class="ot">=</span> <span class="fu">c</span>(<span class="fl">67.54</span>, <span class="fl">68.51</span>, <span class="fl">71.84</span>, <span class="fl">70.59</span>, <span class="fl">71.52</span>, <span class="fl">71.50</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>grp1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">69.25</span>, <span class="fl">72.80</span>, <span class="fl">68.73</span>, <span class="fl">72.01</span>, <span class="fl">70.36</span>, <span class="fl">71.49</span>, <span class="fl">72.73</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>grp2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">67.54</span>, <span class="fl">68.51</span>, <span class="fl">71.84</span>, <span class="fl">70.59</span>, <span class="fl">71.52</span>, <span class="fl">71.50</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="question-4" class="level3">
@@ -4407,23 +4407,19 @@ Tip
 <h3 class="anchored" data-anchor-id="question-5">Question 5</h3>
 <p><a href="https://dplyr.tidyverse.org/reference/">Visit this site on dplyr.</a></p>
 <p>For one of the functions that we have not discussed in class, please use it on the <code>dds.discr</code> dataset. Please write in words what you would like to perform, then write the code.</p>
-<p>Note: the <code>dds.discr</code> dataset is an <code>.Rda</code> file. Instead of using <code>read_csv()</code> or <code>read_excel()</code>, you can use <code>load()</code>.</p>
+<p>Note: the <code>dds.discr</code> dataset is an <code>.rda</code> file. You can load it with <code>import()</code> from the <code>rio</code> package, just like any other data file.</p>
 </section>
 <section id="question-6" class="level3">
 <h3 class="anchored" data-anchor-id="question-6">Question 6</h3>
 <p>The accompanying data <code>CH05Q01</code> gives the dry weights (Y) of 11 chick embryos ranging in age from 6 to 16 days (X ). Also given in the data are the values of the common logarithms of the weights (Z).</p>
 <ul>
-<li>Load the dataset using the <code>readxl</code> package.
-<ul>
-<li>This <code>readxl</code> package was installed as a part of the tidyverse, however it does not get loaded when you load the tidyverse package and thus you need to do that separately.</li>
-<li>Use the command <code>read_excel()</code>, as shown below</li>
-</ul></li>
+<li>Load the dataset using <code>import()</code> from the <code>rio</code> package, as shown below</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(rio, here)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># you might need to update the location of the data file</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># you can choose whatever name you like for the tibble when loading it into R&#39;s workspace </span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>ch05q01 <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">&quot;./data/CH05Q01.xls&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>ch05q01 <span class="ot">&lt;-</span> <span class="fu">import</span>(<span class="fu">here</span>(<span class="st">&quot;data&quot;</span>, <span class="st">&quot;CH05Q01.xls&quot;</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="part-a-2" class="level4">
 <h4 class="anchored" data-anchor-id="part-a-2">Part a</h4>
