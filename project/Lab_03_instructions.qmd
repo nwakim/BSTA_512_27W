@@ -2,7 +2,7 @@
 title: "Lab 3 Instructions"
 author: "Nicky Wakim"
 subtitle: "BSTA 512/612"
-description: "Due: February 21, 2027 at 11pm"
+description: "Due: February 18, 2027 at 11pm"
 date-modified: "today"
 format: 
   html:

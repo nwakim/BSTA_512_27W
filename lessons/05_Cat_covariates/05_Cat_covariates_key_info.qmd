@@ -33,4 +33,4 @@ editor_options:
 
 - Quiz 1 opens on 1/27
   - Closes on 1/31
-- Homework 2 due 1/31 at 11pm
+- Homework 2 due 1/28 at 11pm
