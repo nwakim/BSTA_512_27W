@@ -46,44 +46,62 @@ Grading will be done as a check/no check for turning in your work. If you are st
 
 ### Question 1
 
-Please upload a picture of yourself to Brightspace. **Make sure your face is visible in this picture.** It will help me and the TAs identify you. 
+Please upload a picture of yourself to Brightspace. **Make sure your face is the focus of the picture and is visibly large.** It will help me and the TAs recognize you.
 
 Please follow the below steps to add a picture of yourself in Brightspace:
 
-1.  Click on your name in the top right corner of your Brightspace page.
+1.  Click on your name in the top right corner on your Brightspace page. If you do not have a picture already, your initials will be showing.
 2.  Click "Profile."
-3.  Once in your profile, click "Change Picture."
+3.  Click "Change picture" under your name.
 4.  Upload a picture file of yourself.
+5.  Click "Save and Close" at the bottom of the page.
 
 *Please include the picture you used below. This will make sure we are all able to insert a picture within Quarto. It will also make sure I can see the photo within the `.html` file.*
 
 ### Question 2
 
-Provide a pronunciation of your name: Please follow the below steps to add an audio and written pronunciation of your name in Brightspace:
+Provide a pronunciation of your name: Please follow the below steps to add a written pronunciation of your name in Brightspace. *Unfortunately, Brightspace does not allow you to record your name, so I will likely ask everyone privately, in-person, to confirm I have your pronunciation right.*
 
-1.  Click on the top right circle on your Brightspace page. If you do not have a picture already, your initials will be showing.
+1.  Click on your name in the top right corner on your Brightspace page. If you do not have a picture already, your initials will be showing.
 2.  Click "Profile."
-3. Hover over the section "Name Pronunciation and Pronouns." Click the edit button that should appear in the top right corner of the section.
-4. Add a recording of your name pronunciation.
-5. OPTIONAL You may also edit the phonetic pronunciation of your name. I realize that doing this is may require a lot of time researching phonetics.
-6. OPTIONAL If you are comfortable sharing your pronouns, please change these as well.
+3.  Under "Tagline," please write: "Pronunciation:" followed by a phonetic pronunciation of your name.
+4.  Click "Save and Close" at the bottom of the page.
 
+::: callout-note
+How to write a phonetic pronunciation:
+
+-   I don't really know how to, haha
+-   But I can Google!
+-   I googled "phonetic pronunciation of Nicky Wakim" and it gave me a pretty good answer: "The name Nicky Wakim is pronounced 'NIH-kee wah-KEEM'."
+-   So I would start there!
+:::
 
 ### Question 3
 
-Please complete the [following whenisgood poll](https://whenisgood.net/dmb59c7) so that we can schedule office hours. Please use a unique identifier (does not have to be your name), so that I can make sure each student can attend at least one office hour.
+(OPTIONAL) If you are comfortable sharing your pronouns, please change these as well.
+
+Here's how:
+
+1.  Click on your name in the top right corner on your Brightspace page. If you do not have a picture already, your initials will be showing.
+2.  Click "Account Settings."
+3.  Under "Pronouns," you can opt to "Allow others to see my pronouns" and then click either what the organization has on record or different ones.
+4.  Click "Save and Close" at the bottom of the page.
 
 ### Question 4
 
-Go to the [OneDrive folder](https://ohsuitg-my.sharepoint.com/:f:/r/personal/wakim_ohsu_edu/Documents/Teaching/Classes/BSTA_512_26W/Student_BSTA_512?csf=1&web=1&e=L3pUbf) and make sure you have request access. If you do not, please email Nicky to request access.
+Please complete the [following whenisgood poll](https://whenisgood.net/dmb59c7) so that we can schedule office hours. Please use a unique identifier (does not have to be your name), so that I can make sure each student can attend at least one office hour.
 
 ### Question 5
+
+Go to the [OneDrive folder](https://ohsuitg-my.sharepoint.com/:f:/r/personal/wakim_ohsu_edu/Documents/Teaching/Classes/BSTA_512_26W/Student_BSTA_512?csf=1&web=1&e=L3pUbf) and make sure you have request access. If you do not, please email Nicky to request access.
+
+### Question 6
 
 If you are submitting a late homework or informing me about an extension, who should be included in the email? 
 
 (See Syllabus for answer)
 
 
-### Question 6
+### Question 7
 
 Completion of this question is only necessary if you have accommodations. If you have any learning accommodations, please email me about your needs. I should receive a direct email from the Office of Student Access, but it is important that we discuss how accommodations will translate to our class.
