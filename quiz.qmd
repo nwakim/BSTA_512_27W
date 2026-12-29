@@ -33,7 +33,7 @@ More information specific to each quiz will be posted below.
 3.  No cheating will be tolerated. Cheating includes:
 
     -   Using ChatGPT or any other AI software
-    -   Copy and pasting the question from Sakai to any search engine.
+    -   Copy and pasting the question from Brightspace to any search engine.
     -   Using question and answer threads typically seen on sites like StackExchange, WikiHow, Quora, Reddit, StackOverflow, Chegg, etc.
     -   Asking other students, sharing quiz work or sharing quiz results.
 

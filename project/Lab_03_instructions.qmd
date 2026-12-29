@@ -44,7 +44,7 @@ load(here("../Project/data/iat_2024_comp_clean_factor_2026-02-05.rda"))
 
 ## Directions
 
-Please turn in your `.html` file on Sakai. Please let me know if you greatly prefer to submit a physical copy.
+Please turn in your `.html` file on Brightspace. Please let me know if you greatly prefer to submit a physical copy.
 
 [You can download the `.qmd` file for this lab here.](https://github.com/nwakim/BSTA_512_27W/blob/main/project/Lab_03.qmd) Please use the linked qmd file and not this one! (This is specifically the instructions.)
 

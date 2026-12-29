@@ -13,7 +13,7 @@ editor_options:
 - TA emails are up!
   - Their office hours are posted: I need to decide on mine tonight
   - Check out the instructor page for more info on the office hours
-- If you are submitting a late assignment, the Sakai submission will be closed
+- If you are submitting a late assignment, the Brightspace submission will be closed
   - You will need to email me AND THE TAs!!!
   - The TAs grade your work, so it's better that you don't have to wait for me to check my email and forward it to the TAs
 - Questions on course logistics (like assignments or grades) are best put in an email, not the exit ticket!! 

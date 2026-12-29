@@ -30,13 +30,13 @@ Here are the instructions for downloading and submitting your homework:
 
 6.  Edit the document with your explanations and code. If you are writing out an answer or calculating by hand, you can take a picture of your work and embed it within the `.qmd` file. The pictures will be viewable on the `.html` file.
 
-7.  Please upload your homework to this Sakai assignment. **Upload both your `.qmd` code file and the rendered `.html` file**.
+7.  Please upload your homework to this Brightspace assignment. **Upload both your `.qmd` code file and the rendered `.html` file**.
 
 These instructions will not appear on every homework. You may come back to this page for reference.
 
 ### Purpose
 
-This homework is meant to introduce yourself to me. I'd like you to share some information over Sakai. If you have taken a class with me before, you may have already done some of these steps. No need to complete them again. 
+This homework is meant to introduce yourself to me. I'd like you to share some information over Brightspace. If you have taken a class with me before, you may have already done some of these steps. No need to complete them again. 
 
 ### Grading
 
@@ -46,22 +46,22 @@ Grading will be done as a check/no check for turning in your work. If you are st
 
 ### Question 1
 
-Please upload a picture of yourself to Sakai. **Make sure your face is visible in this picture.** It will help me and the TAs identify you. 
+Please upload a picture of yourself to Brightspace. **Make sure your face is visible in this picture.** It will help me and the TAs identify you. 
 
-Please follow the below steps to add a picture of yourself in Sakai:
+Please follow the below steps to add a picture of yourself in Brightspace:
 
-1.  Click on the top right circle on your Sakai page. If you do not have a picture already, your initials will be showing.
+1.  Click on your name in the top right corner of your Brightspace page.
 2.  Click "Profile."
-3.  Once in your profile, hover over the square then click "Change picture."
+3.  Once in your profile, click "Change Picture."
 4.  Upload a picture file of yourself.
 
 *Please include the picture you used below. This will make sure we are all able to insert a picture within Quarto. It will also make sure I can see the photo within the `.html` file.*
 
 ### Question 2
 
-Provide a pronunciation of your name: Please follow the below steps to add an audio and written pronunciation of your name in Sakai:
+Provide a pronunciation of your name: Please follow the below steps to add an audio and written pronunciation of your name in Brightspace:
 
-1.  Click on the top right circle on your Sakai page. If you do not have a picture already, your initials will be showing.
+1.  Click on the top right circle on your Brightspace page. If you do not have a picture already, your initials will be showing.
 2.  Click "Profile."
 3. Hover over the section "Name Pronunciation and Pronouns." Click the edit button that should appear in the top right corner of the section.
 4. Add a recording of your name pronunciation.

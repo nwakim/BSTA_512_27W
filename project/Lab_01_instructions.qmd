@@ -18,7 +18,7 @@ Ready to go!
 
 ## Directions
 
-Please turn in your `.html` file on Sakai. 
+Please turn in your `.html` file on Brightspace. 
 
 This document is the instructions for the lab. You will use a cleaner version to fill in your work. [You can download the `.qmd` file for this lab here.](https://github.com/nwakim/BSTA_512_27W/blob/main/project/Lab_01.qmd) 
 

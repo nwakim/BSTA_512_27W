@@ -71,7 +71,7 @@ pacman::p_load(tidyverse)
     - Checking OneDrive access
     - Completing whenisgood for office hours
 
--   Highly suggest that you make an appointment with a learning specialist through [Student Academic Support Services](https://sakai.ohsu.edu/portal/site/Student_Support)!
+-   Highly suggest that you make an appointment with a learning specialist through Student Academic Support Services!
 
 ```{r}
 #| echo: false

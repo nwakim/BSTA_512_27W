@@ -18,4 +18,4 @@ editor_options:
 ## Key Dates
 
 - Homework 0 due this Thursday at 11pm
-  - Let me know if you have issues with this on Sakai
+  - Let me know if you have issues with this on Brightspace
