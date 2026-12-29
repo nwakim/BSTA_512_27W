@@ -16,12 +16,12 @@ editor_options:
 - If an assignment on Brightspace is closed or you are submitting late work, **please email me AND the TAs your work**
 - If you are emailing for an extension, please email me AND the TAs.
 - Latework policy
-  - For homework: can be turned in any time before course ends, but you will not receive feedback on late work
+  - For homework: can be turned in any time through March 19, but you will not receive feedback on late work
   - For labs: one "no questions asked" 3-day extension. After you have used it, late labs lose 1 point for every day late
   - For quizzes: no late quizzes unless you have extenuating circumstances
 - **Attendance policy:** attend at least 11 of the 19 classes in person, and fill out an exit ticket for every class
   - There are **FIVE mandatory in-person attendance days** (4 lab discussions and 1 project poster day), which count towards the 11
-- The class will end on March 15, 2027. **All coursework MUST be completed by March 19, 2027 at 11pm.**
+- The class will end on March 16, 2027, when the project is due. **All coursework MUST be completed by March 19, 2027 at 11pm.**
 
 ## Description
 
@@ -168,7 +168,7 @@ This class will use a combination of formative and summative assessments to buil
 
 Letter grades will be assigned roughly according to the following scheme: A (\>=93%), A- (90-92%), B+ (88-89%), B(83-87%), B- (82-80%), C+(78-79%), C(73-77%), C- (70-72%), D (60 -- 69%), F(\<60%).
 
-Grades will be based on homework assignments, midterm exam, class "attendance", and final exam, as follows:
+Grades will be based on homework assignments, quizzes, project labs, lab discussion and poster day participation, the project poster, and class "attendance", as follows:
 
 +-------------------------------------------+------------------------+--------------------------+------------------------------------------+------------------------------------------+
 |                                           |                        |                          |                                          |                                          |
@@ -187,7 +187,7 @@ Grades will be based on homework assignments, midterm exam, class "attendance", 
 +-------------------------------------------+------------------------+--------------------------+------------------------------------------+------------------------------------------+
 | Exit tickets (Attendance)                 | N/A                    | Twice Weekly             | 5%                                       | 5%                                       |
 +-------------------------------------------+------------------------+--------------------------+------------------------------------------+------------------------------------------+
-| 613 Readings                              | Formative              | Approx. every other week | 0%                                       | 5%                                       |
+| 612 Readings                              | Formative              | Approx. every other week | 0%                                       | 5%                                       |
 +-------------------------------------------+------------------------+--------------------------+------------------------------------------+------------------------------------------+
 
 ### Homework grading
@@ -283,11 +283,11 @@ If you would like any other course resources explained in this format, please re
 
 I encourage you to make your best effort to submit all assignments on time, but I understand circumstances arise that are beyond our control. Please see this [Swansea University's page on extenuating circumstances](https://myuni.swansea.ac.uk/academic-life/extenuating-circumstances/#how-can-the-university-support-me-and-what-should-i-do=is-expanded&what-are-extenuating-circumstances=is-expanded&what-isnt-an-extenuating-circumstance=is-expanded&what-supporting-evidence-is-required=is-expanded&who-should-i-contact-to-make-an-extenuating-circumstances-application=is-expanded&who-will-make-a-decision-on-my-application=is-expanded) for some examples. Not all circumstances are covered here, so please reach out if you have questions. 
 
-- The class will end on March 19, 2027. **All coursework is expected to be completed by then.** If you have *extenuating circumstances*, and need additional time to complete class assignments, please contact me. Together, we will come up with a plan for completion and to sort out registrar logistics.
+- The class will end on March 16, 2027, when the project is due. **You can turn in all coursework through March 19, 2027 at 11pm.** If you have *extenuating circumstances*, and need additional time to complete class assignments, please contact me. Together, we will come up with a plan for completion and to sort out registrar logistics.
 
 - If you have extenuating circumstances that may jeopardize your ability to do work for several weeks, please contact me. We will come up with a plan to keep you on track in the course and prevent any delay in your education.
 
-- For homework, there is a due date posted, but you may turn in the assignment any time before the class ends. I will give you the check regardless of when you submit the assignment. **However, if you would like feedback on the homework, you must turn it in on time OR email me and the TAs asking for feedback for your late homework.**
+- For homework, there is a due date posted, but you may turn in the assignment any time through March 19. I will give you the check regardless of when you submit the assignment. **However, if you would like feedback on the homework, you must turn it in on time OR email me and the TAs asking for feedback for your late homework.**
 
 - For labs, you will have ONE no-questions-asked, 3-day extension. Please use this wisely! You just need to send me a quick email saying "I am using my no-questions-asked extension for Lab \_\_."
 
