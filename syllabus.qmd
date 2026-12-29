@@ -13,13 +13,14 @@ editor_options:
 
 ## Key Course Info
 
-- If an assignment on Sakai is closed or you are submitting late work, **please email me AND the TAs your work**
+- If an assignment on Brightspace is closed or you are submitting late work, **please email me AND the TAs your work**
 - If you are emailing for an extension, please email me AND the TAs.
 - Latework policy
   - For homework: can be turned in any time before course ends, but you will not receive feedback on late work
-  - For labs: one "no questions asked" extension
-- **Attendance policy:** attend in person and fill out exit tickets for 12 out of the 19 classes
-  - There are **FIVE mandatory in-person attendance days** (4 lab discussions and 1 project poster day)
+  - For labs: one "no questions asked" 3-day extension. After you have used it, late labs lose 1 point for every day late
+  - For quizzes: no late quizzes unless you have extenuating circumstances
+- **Attendance policy:** attend at least 11 of the 19 classes in person, and fill out an exit ticket for every class
+  - There are **FIVE mandatory in-person attendance days** (4 lab discussions and 1 project poster day), which count towards the 11
 - The class will end on March 15, 2027. **All coursework MUST be completed by March 19, 2027 at 11pm.**
 
 ## Description
@@ -75,7 +76,7 @@ In lieu of a formally published textbook, we will be referencing the following t
 
 #### Brightspace
 
-While most course materials will be delivered online through this website, assignments will be turned in through [Brightspace](https://ohsu.brightspace.com/d2l/login), OHSU's course management system. I will include a link on this website to the Sakai assignment page. 
+While most course materials will be delivered online through this website, assignments will be turned in through [Brightspace](https://ohsu.brightspace.com/d2l/login), OHSU's course management system. I will include a link on this website to the Brightspace assignment page. 
 
 #### Webex
 
@@ -144,11 +145,11 @@ The course is structured around the following four components:
 +===========================+==============+========================+====================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================+
 | **Component**             | **Modality** | **Frequency**          | **Description**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 +---------------------------+--------------+------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Lecture                   | In person    | Twice, Weekly          | Course content is provided through in-person lectures. Lectures will consist of didactic lessons, interactive examples, and PollEverywhere questions. Sessions will be recorded through Explain Everything and posted to Sakai. **Attending or viewing the lecture within 7 days of the original lecture date is mandatory.** Class attendance will be taken through an Exit Ticket. If viewing the lecture asynchronously, you must take the Exit Ticket to verify your attendance.                                                                                                                                               |
+| Lecture                   | In person    | Twice, Weekly          | Course content is provided through in-person lectures. Lectures will consist of didactic lessons, interactive examples, and PollEverywhere questions. Sessions will be recorded through Explain Everything and posted to Brightspace. **You must attend at least 11 classes in person. For the rest, you must attend or view the lecture within 7 days of the original lecture date.** Class attendance will be taken through an Exit Ticket. If viewing the lecture asynchronously, you must take the Exit Ticket to verify your attendance.                                                                                      |
 +---------------------------+--------------+------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | Homework                  | Online       | Biweekly               | The course includes 6 homework assignments (HW 0 to HW 5). They are an opportunity for you to engage with important concepts, practice coding, and apply calculating skills. Homework assignments should be submitted online, and will be graded by me. Students are encouraged to work in groups for homework assignments, but each person should do their own summary and hand in their work. **Homework assignments will be due on Thursday at 11 PM.**                                                                                                                                                                         |
 +---------------------------+--------------+------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Quizzes                   | Online       | Every 3 weeks          | The purpose of the quizzes is to assess how well you have achieved the learning objectives through questions covering important concepts, conducting statistical processes, and interpreting output. **We will have our quizzes on Brightspace, and it will be open book.** Quizzes will open after class on designated Wednesdays and close on Sundays. Students must work on the quizzes independently.                                                                                                                                                                                                                          |
+| Quizzes                   | Online       | Every 3 weeks          | The purpose of the quizzes is to assess how well you have achieved the learning objectives through questions covering important concepts, conducting statistical processes, and interpreting output. **We will have our quizzes on Brightspace, and it will be open book.** Quizzes will open after class on designated Wednesdays and close on Sundays. Students must work on the quizzes independently. **Quizzes cannot be turned in late unless you have extenuating circumstances.**                                                                                                                                          |
 +---------------------------+--------------+------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | Project (Labs and Poster) | Online       | 4 labs, 1 final poster | The project will be a combination of submitted labs that will span the quarter and one final poster submitted at the end of the quarter. This is meant to translate the tools learned in the course to the work one may do in the workforce. This will help instill the procedure for shaping research goals, model selection, analyzing data, and interpreting meaningful results. Labs will guide you through the needed analysis and background for the project. The final poster will summarize your work over the labs by giving context and results to your research question. Students will work independently on each lab. |
 +---------------------------+--------------+------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -197,17 +198,17 @@ If you turn in the homework on time, the TAs will give you feedback (on one or m
 
 ### Attendance grading
 
-Please see the attendance policy section below (@sec-attend-policy). For most classes, you have options for how to "attend" class. For those classes, you must attend 12 classes. There are four classes where attendance is mandatory in person that will contribute to "Lab Discussion and Poster Day participation". You will receive full points for attendance if you meet these requirements.
+Please see the attendance policy section below (@sec-attend-policy). You must attend at least 11 classes in person. This includes the five classes where in-person attendance is mandatory (4 lab discussions and 1 poster day), which also contribute to "Lab Discussion + Poster Day Participation". For the remaining classes, you have options for how to "attend" class. You will receive full points for attendance if you meet these requirements.
 
 ### Viewing Grades in Brightspace
 
-Points you receive for graded activities will be posted to the Brightspace Gradebook. Click on the Gradebook link on the left navigation to view your points.
+Points you receive for graded activities will be posted to Brightspace. Click on "Grades" in the course navigation to view your points.
 
 ## Course & Instructor Evaluations
 
 ### Ongoing Course Feedback
 
-Throughout the duration of the course, you are also welcome to informally and anonymously submit your feedback through [this Microsoft Form](https://forms.office.com/Pages/ResponsePage.aspx?id=V3lz4rj6fk2U9pvWr59xWFMopmPUjRtDiHLswhgacNhUNzREUDMyODZZSE83WURFSlo1M01YR05WTy4u) or Class Exit Tickets. This form will be available on Sakai. Students can submit feedback at any time and this form will be reviewed regularly by me. Your responses will be anonymous unless you elect to leave your email address. If I have done anything to make you feel uncomfortable, please give me feedback so I can change my behavior. **Ultimately, this class is for you, and my individual social identity/behavior should not inhibit your learning.** Thank you for your help making BSTA 512/612 a more successful class! Examples of ongoing feedback are:
+Throughout the duration of the course, you are also welcome to informally and anonymously submit your feedback through [this Microsoft Form](https://forms.office.com/Pages/ResponsePage.aspx?id=V3lz4rj6fk2U9pvWr59xWFMopmPUjRtDiHLswhgacNhUNzREUDMyODZZSE83WURFSlo1M01YR05WTy4u) or Class Exit Tickets. This form will be available on Brightspace. Students can submit feedback at any time and this form will be reviewed regularly by me. Your responses will be anonymous unless you elect to leave your email address. If I have done anything to make you feel uncomfortable, please give me feedback so I can change my behavior. **Ultimately, this class is for you, and my individual social identity/behavior should not inhibit your learning.** Thank you for your help making BSTA 512/612 a more successful class! Examples of ongoing feedback are:
 
 - Nicky talks a little fast during lecture time. May you speak slower?
 - During Office Hours, Dr. Wakim made a face when I asked a question. This face made me feel self-conscious about my question.
@@ -239,9 +240,9 @@ Every professor has different expectations when assigning certain work or provid
 +---------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | Textbooks                       | Written and published material that explains concepts, steps through calculations, provides examples, and provides practice problems. The listed textbooks is the basis for this course. While I am to cover all topics in class, the textbook provides alternative explanations and additional examples.                 | While coming to class having read the accompanying textbook chapters helps understanding during class, I do not expect students to have read it. I see the textbook as a good resource if you are struggling with a specific topic after class, in need of an example while working on homework, or want additional practice when studying for the exam.                                                                                                                                      |
 +---------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Website                         | The course website is designed by me so that you have access to all the course materials in a more organized and flexible way. All resources delivered from me to you will be available on the website. Any assignments turned in will be through Sakai.                                                                  | You can navigate through different course resources and information using the left-side tabs or top navigation bar. Course materials, like lecture notes, homework, data examples, and recordings, can be found under each week's page under the schedule tab. You can also find the individual resources under the "Course Materials" tab on the left. Links to turn in assignments through Sakai will be given on the website. Please explore the tabs and get a sense of the organization. |
+| Website                         | The course website is designed by me so that you have access to all the course materials in a more organized and flexible way. All resources delivered from me to you will be available on the website. Any assignments turned in will be through Brightspace.                                                            | You can navigate through different course resources and information using the left-side tabs or top navigation bar. Course materials, like lecture notes, homework, data examples, and recordings, can be found under each week's page under the schedule tab. You can also find the individual resources under the "Course Materials" tab on the left. Links to turn in assignments in Brightspace will be on the website. Please explore the tabs and get a sense of the organization.      |
 +---------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Sakai                           | Sakai is a learning management system for higher ed. This is the university sanctioned LMS where we will submit assignments.                                                                                                                                                                                              | You will turn in assignments through Sakai under the "Submissions" tab. Generally, there will be a link to each assignment on the course website. You can also view your grades under "Gradebook" and links to Webex under "Webex."                                                                                                                                                                                                                                                           |
+| Brightspace                     | Brightspace is a learning management system for higher ed. This is the university sanctioned LMS where we will submit assignments.                                                                                                                                                                                        | You will turn in assignments through Brightspace under the "Assignments" tab. Generally, there will be a link to each assignment on the course website. You can also view your grades under "Grades" and links to Webex under "Webex."                                                                                                                                                                                                                                                        |
 +---------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 ### Assignments
@@ -290,7 +291,11 @@ I encourage you to make your best effort to submit all assignments on time, but 
 
 - For labs, you will have ONE no-questions-asked, 3-day extension. Please use this wisely! You just need to send me a quick email saying "I am using my no-questions-asked extension for Lab \_\_."
 
-  - Beyond the one no-questions-asked, 3-day extension, I ask you to email me directly. You can explain your circumstances and may ask me for an extension, but I won't necessarily grant one.
+  - Once you have used your extension, **you will lose 1 point for every day that a lab is late.**
+
+  - If you have extenuating circumstances, please email me directly. You can explain your circumstances and ask me for another extension, but I won't necessarily grant one.
+
+- For quizzes, **late submissions are not accepted unless you have extenuating circumstances.** Each quiz is open from Wednesday to Sunday, so please plan ahead. If something comes up, email me as soon as you are able.
 
 - If you have a emergency involving your self, family, pet, friend, classmate, or anything/one deemed important to you, please do not worry about immediately contacting me. We can work something out after your emergency. If I contact you during an emergency, it is only because I am worried, and you do NOT need to respond until you are able. 
 
@@ -300,9 +305,13 @@ If you think a question was incorrectly graded, first compare your answer to the
 
 ### Attendance Policy {#sec-attend-policy}
 
-You are expected to attend class, participate in-class polls, and complete the exit ticket. For students who miss class or need a review, I will make video and audio recordings of lectures available. **There are no guarantees against technical or other challenges for the recording availability or quality.**
+I want to give you flexibility in how you attend class, but being in person is really helpful for understanding the material. You can ask questions in the moment, work through examples with your classmates, and participate in the polls.
 
-You have three options to attend class:
+**You need to attend at least 11 of our 19 classes in person.** This includes the five required in-person days (4 lab discussions and 1 project poster day), so you can choose the other six. You are welcome to come in person to more than 11!
+
+For students who miss class or need a review, I will make video and audio recordings of lectures available. **There are no guarantees against technical or other challenges for the recording availability or quality.**
+
+For classes that are not required in-person days, you have three options to attend. Only the first counts towards your 11 in-person classes:
 
 1.  Attend in-person synchronously and fill out exit ticket
 
@@ -359,12 +368,12 @@ I appreciate straightforward feedback from you regarding how well the class is m
 I will monitor email as well as the discussion board daily and try respond to all messages within 24 hours Monday-Friday.
 
 [*Clear guidelines and prompt feedback on assignments*]{.underline}\
-I will provide clear instructions for all assignments, and a grading rubric when applicable. I will provide detailed feedback on your submissions and will update grades promptly in Sakai.
+I will provide clear instructions for all assignments, and a grading rubric when applicable. I will provide detailed feedback on your submissions and will update grades promptly in Brightspace.
 
 ### Student Expectations and Resources
 
 [*Attend class*]{.underline}**\**
-You are expected to attend all scheduled class meetings synchronously or watch the recording within 7 days. Attendance is taken through exit tickets. If you have issues accessing the poll on a specific day, please let me know. 
+You are expected to attend at least 11 classes in person, including the five required in-person days. For all other classes, you may attend in person, join online, or watch the recording within 7 days. Attendance is taken through exit tickets. If you have issues accessing the poll on a specific day, please let me know. 
 
 [*Participate**\***]{.underline}
 I encourage you to participate actively in class and online discussions. I will expect all students, and all instructors, to be respectful of each other's contributions, whether I agree with them or not. Professional interactions are expected.
@@ -373,7 +382,7 @@ I encourage you to participate actively in class and online discussions. I will 
 If you find that you have any trouble keeping up with assignments or other aspects of the course, make sure you let me know as early as possible. As you will find, building rapport and effective relationships are key to becoming an effective professional. Make sure that you are proactive in informing me when difficulties arise during the quarter so that I can help you find a solution.
 
 [*Complete assignments*]{.underline}\
-All assignments for this course will be submitted electronically through Sakai unless otherwise instructed.  I encourage you to make your best effort to submit all assignments on time, but I understand that sometimes circumstances arise that are beyond our control. If you need an extension, please contact me in congruence with the Late Policy.
+All assignments for this course will be submitted electronically through Brightspace unless otherwise instructed.  I encourage you to make your best effort to submit all assignments on time, but I understand that sometimes circumstances arise that are beyond our control. If you need an extension, please contact me in congruence with the Late Policy.
 
 [*Seek help if you need it*]{.underline}**\**
 I believe it is important to support the physical and emotional well‐being of my students. If you are experiencing physical or mental health issues, I encourage you to use the resources on campus such as those listed below. If you have a health issue that is affecting your performance or participation in the course, and/or if you need help connecting with these resources, please contact me.
@@ -394,11 +403,11 @@ Cheating and other forms of academic misconduct will not be tolerated in this co
 
 ## Course Communications
 
-**Sakai announcements\**
-For important/urgent matters, I will communicate with you using announcements via Sakai that will be delivered to your OHSU Email account as well as displayed in the Sakai course site Announcements section.
+**Brightspace announcements\**
+For important/urgent matters, I will communicate with you using announcements via Brightspace that will be delivered to your OHSU Email account as well as displayed in the Brightspace course site Announcements section.
 
 **E-mail**\
-E-mail should be used only for messages that are private in nature. Please send private messages to my OHSU email address (wakim\@ohsu.edu). **Messages sent through Sakai Inbox will not be answered.**
+E-mail should be used only for messages that are private in nature. Please send private messages to my OHSU email address (wakim\@ohsu.edu). **Messages sent through Brightspace will not be answered.**
 
 ## Further Student Resources
 
@@ -507,7 +516,7 @@ For more information related accessibility and accommodations, please see the "
 
 ### Technical Support
 
-The [OHSU ITG Help Desk](http://www.ohsu.edu/xd/about/services/information-technology/contact-us/index.cfm "OHSU ITG Help Desk") is available to assist students with email account or network account access issues between 6 a.m. and 6 p.m., Monday through Friday at 503-494-2222. For technical support in using the Sakai Course Management System, please contact the [Sakai Help Desk ](https://www.ohsu.edu/xd/education/teaching-and-learning-center/tools-and-services/sakai.cfm "Sakai Help Desk")at 877-972-5249 or email us at [sakai\@ohsu.edu](mailto:sakai@ohsu.edu "Email the Sakai help desk")
+The [OHSU ITG Help Desk](http://www.ohsu.edu/xd/about/services/information-technology/contact-us/index.cfm "OHSU ITG Help Desk") is available to assist students with email account or network account access issues between 6 a.m. and 6 p.m., Monday through Friday at 503-494-2222. For technical support in using Brightspace, please contact the Brightspace Help Desk at 877-972-5249 or [brightspace\@smomail.ohsu.edu](mailto:brightspace@smomail.ohsu.edu "Email the Brightspace Help Desk")
 
 ## OHSU Competencies
 
@@ -547,7 +556,7 @@ Course evaluation results are extremely important and used to help improve cours
 
 Copyright laws and fair use policies protect the rights of those who have produced the material. The copy in this course has been provided for private study, scholarship, or research. Other uses may require permission from the copyright holder. The user of this work is responsible for adhering to copyright law of the U.S. (Title 17, U.S. Code). To help you familiarize yourself with copyright and fair use policies, the University encourages you to visit its [Copyright Web Page](https://www.ohsu.edu/xd/education/library/services/copyright/ "Copyright Web Page")
 
-Sakai course web sites contain material protected by copyrights held by the instructor, other individuals or institutions. Such material is used for educational purposes in accord with copyright law and/or with permission given by the owners of the original material. You may download one copy of the materials on any single computer for non-commercial, personal, or educational purposes only, provided that you (1) do not modify it, (2) use it only for the duration of this course, and (3) include both this notice and any copyright notice originally included with the material. Beyond this use, no material from the course web site may be copied, reproduced, re-published, uploaded, posted, transmitted, or distributed in any way without the permission of the original copyright holder. The instructor assumes no responsibility for individuals who improperly use copyrighted material placed on the web site.
+Brightspace course web sites contain material protected by copyrights held by the instructor, other individuals or institutions. Such material is used for educational purposes in accord with copyright law and/or with permission given by the owners of the original material. You may download one copy of the materials on any single computer for non-commercial, personal, or educational purposes only, provided that you (1) do not modify it, (2) use it only for the duration of this course, and (3) include both this notice and any copyright notice originally included with the material. Beyond this use, no material from the course web site may be copied, reproduced, re-published, uploaded, posted, transmitted, or distributed in any way without the permission of the original copyright holder. The instructor assumes no responsibility for individuals who improperly use copyrighted material placed on the web site.
 
 ### Syllabi Changes and Retention
 
@@ -583,16 +592,16 @@ Mackenzie Hall, Rm. 1120\
 Regular staff hours are 6 a.m. to 6 p.m., Monday through Friday, but phones are answered seven days a week, 24 hours a day. Call 503 494-2222.
 
 **Teaching and Learning Center**\
-Academic Support Counseling and Sakai Course Management System, please contact the TLC Help Desk at 877-972-5249 or email [TLC Help Desk](mailto:sakai@ohsu.edu "TLC Help Desk")
+For Academic Support Counseling and Brightspace, please contact the TLC Help Desk at 877-972-5249 or email [TLC Help Desk](mailto:brightspace@smomail.ohsu.edu "TLC Help Desk")
 
 **Student Academic Support Services\**
-For resources on improving student's study strategies, time management, motivation, test-taking skills and more, Please access the [Student Academic Support Services Sakai page](https://sakai.ohsu.edu/portal/site/Student_Support "Student Academic Support"). For one-on-one appointments or to arrange a workshop for students, please contact [Emily Hillhouse](mailto:learningsupport@ohsu.edu "Learning Support").
+For resources on improving student's study strategies, time management, motivation, test-taking skills and more, please contact Student Academic Support Services. For one-on-one appointments or to arrange a workshop for students, please contact [Emily Hillhouse](mailto:learningsupport@ohsu.edu "Learning Support").
 
 **Confidential Advocacy Program\**
 Support for OHSU employees, students, and volunteers who have experienced any form of sexual misconduct, including sexual harassment, sexual assault, intimate-partner violence, stalking, relationship/dating violence, and other forms --- regardless of when or where it took place. [Contact Us.](https://www.ohsu.edu/confidential-advocacy-program "CAP")
 
 **Concourse Syllabus Management\**
-For help with accessing your Concourse Syllabus:  Please contact the Sakai help Desk for all other Concourse inquiries please visit the [Concourse Support - Sakai](https://sakai.ohsu.edu/portal/site/concourse-syllabus-support "Concourse Support - Sakai") or please contact the Mark Rivera at [rivermar\@ohsu.edu ](mailto:rivermar@ohsu.edu "rivermar@ohsu.edu")or call 503-494-0934
+For help with accessing your Concourse Syllabus:  Please contact Mark Rivera at [rivermar\@ohsu.edu ](mailto:rivermar@ohsu.edu "rivermar@ohsu.edu")or call 503-494-0934
 
 **Public Safety\
 [OHSU Public Safety-Portland Campus (Marquam Hill and South Waterfront)](https://www.ohsu.edu/xd/about/services/public-safety/ "https://www.ohsu.edu/xd/about/services/public-safety/")**
