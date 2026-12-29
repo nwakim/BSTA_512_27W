@@ -14,13 +14,13 @@ editor_options:
 
 ## Directions
 
-**This homework must be turned into Sakai. I want to make sure we are all familiar with the process of downloading a `.qmd`** file, editing it, and resubmitting an `.html` and `.qmd` file.
+**This homework must be turned into Brightspace. I want to make sure we are all familiar with the process of downloading a `.qmd`** file, editing it, and resubmitting an `.html` and `.qmd` file.
 
 Here are the instructions for downloading and submitting your homework:
 
 1.  Go to [this github site](https://github.com/nwakim/BSTA_512_27W/blob/main/homework/HW_00.qmd) to download the homework's `.qmd` file.
 
-2.  When you reach the site, it should look like this (from my 2023 class):![](hw_images/HW0_github.png)
+2.  When you reach the site, it should look something like this (from my 2023 class):![](hw_images/HW0_github.png)
 
 3.  Click the "Download raw file" icon (![](hw_images/download_icon.png){width="25"}) to download the `.qmd` file. This will likely download the file into your "Downloads" folder. It is up to you to move the file into the appropriate folder.
 
